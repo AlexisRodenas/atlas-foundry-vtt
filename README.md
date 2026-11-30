@@ -12,11 +12,11 @@
 
 > **Status: version 0.1.0, in testing.** The rules are finished; step 1 of the code ("playable") is written and still has to be tried in Foundry.
 
-- **Target Foundry version:** v14
-- **Design decisions:** [docs/conception.md](docs/conception.md)
-- **Rules:** [docs/regles.md](docs/regles.md)
-- **Currently being tested:** [docs/points-a-voir.md](docs/points-a-voir.md)
-- **Set aside for later:** [docs/plus-tard.md](docs/plus-tard.md)
+- Target Foundry version: v14
+- Design decisions: [docs/conception.md](docs/conception.md)
+- Rules: [docs/regles.md](docs/regles.md)
+- Currently being tested: [docs/points-a-voir.md](docs/points-a-voir.md)
+- Set aside for later: [docs/plus-tard.md](docs/plus-tard.md)
 
 The rules and the game interface are written in French.
 
@@ -46,11 +46,11 @@ The tests of the numeric rules run with Node: `node tests/regles.test.mjs`.
 
 > **État : version 0.1.0, en test.** Les règles sont finies ; l'étape 1 du code (« jouable ») est écrite et doit encore être essayée dans Foundry.
 
-- **Version de Foundry visée :** v14
-- **Décisions :** [docs/conception.md](docs/conception.md)
-- **Règles :** [docs/regles.md](docs/regles.md)
-- **Ce qu'on teste en ce moment :** [docs/points-a-voir.md](docs/points-a-voir.md)
-- **Mis de côté pour plus tard :** [docs/plus-tard.md](docs/plus-tard.md)
+- Version de Foundry visée : v14
+- Décisions : [docs/conception.md](docs/conception.md)
+- Règles : [docs/regles.md](docs/regles.md)
+- Ce qu'on teste en ce moment : [docs/points-a-voir.md](docs/points-a-voir.md)
+- Mis de côté pour plus tard : [docs/plus-tard.md](docs/plus-tard.md)
 
 ### Ce que fait la version 0.1.0
 
@@ -72,5 +72,5 @@ Les tests des règles chiffrées se lancent avec Node : `node tests/regles.test.
 
 ## License · Licence
 
-- **Code** (everything except the `docs` folder · tout sauf le dossier `docs`): MIT, see [LICENSE](LICENSE).
-- **Rules text** (`docs` folder · texte des règles): CC BY-NC-SA 4.0, see [LICENSE-REGLES.md](LICENSE-REGLES.md).
+- Code (everything except the `docs` folder · tout sauf le dossier `docs`): MIT, see [LICENSE](LICENSE).
+- Rules text (`docs` folder · texte des règles): CC BY-NC-SA 4.0, see [LICENSE-REGLES.md](LICENSE-REGLES.md).
