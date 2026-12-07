@@ -10,7 +10,7 @@
   "authors": [
     { "name": "AlexisRodenas", "url": "https://github.com/AlexisRodenas" }
   ],
-  "url": "https://github.com/AlexisRodenas/foundry-systeme-jdr",
+  "url": "https://github.com/AlexisRodenas/atlas-foundry-vtt",
   "license": "LICENSE",
   "readme": "README.md",
   "esmodules": ["module/atlas.mjs"],

@@ -12,7 +12,7 @@ Ce document sépare ce qui est **décidé**, ce qui est **à choisir** et ce qui
 
 | Sujet | Décision |
 | --- | --- |
-| Nom | **A.T.L.A.S.** : Autorité de Traitement et de Localisation des Anomalies Surnaturelles. Identifiant Foundry : `atlas`. Le nom ne change aucune règle : le MJ garde l'organisation qu'il veut. |
+| Nom | **A.T.L.A.S.** : Autorité de Traitement et de Localisation des Anomalies Surnaturelles ; en anglais, Authority for Tracking, Locating and Apprehending the Supernatural. Identifiant Foundry : `atlas`, dépôt `atlas-foundry-vtt`. Le nom ne change aucune règle : le MJ garde l'organisation qu'il veut. |
 | Ambiance | Dark fantasy / moderne / horreur |
 | Univers | Un seul, qui mélange les trois |
 | Cadre | Une organisation secrète qui règle le paranormal sans se faire remarquer |

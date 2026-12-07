@@ -8,7 +8,7 @@
 
 ## English
 
-**Autorité de Traitement et de Localisation des Anomalies Surnaturelles** (Authority for the Processing and Location of Supernatural Anomalies). An original role-playing game system for [Foundry Virtual Tabletop](https://foundryvtt.com/), between dark fantasy, the modern world and horror: a d100 roll that must beat 100, stamina for every action, and sanity as a second health bar.
+**Authority for Tracking, Locating and Apprehending the Supernatural** (in French: *Autorité de Traitement et de Localisation des Anomalies Surnaturelles*). An original role-playing game system for [Foundry Virtual Tabletop](https://foundryvtt.com/), between dark fantasy, the modern world and horror: a d100 roll that must beat 100, stamina for every action, and sanity as a second health bar.
 
 > **Status: version 0.1.0, in testing.** The rules are finished; step 1 of the code ("playable") is written and still has to be tried in Foundry.
 
@@ -42,7 +42,7 @@ The tests of the numeric rules run with Node: `node tests/regles.test.mjs`.
 
 ## Français
 
-**Autorité de Traitement et de Localisation des Anomalies Surnaturelles.** Un système de jeu de rôle original pour [Foundry Virtual Tabletop](https://foundryvtt.com/), entre dark fantasy, monde moderne et horreur : un jet d100 à faire dépasser 100, de l'endurance pour chaque geste, la santé mentale comme deuxième barre de vie.
+**Autorité de Traitement et de Localisation des Anomalies Surnaturelles** (en anglais : *Authority for Tracking, Locating and Apprehending the Supernatural*). Un système de jeu de rôle original pour [Foundry Virtual Tabletop](https://foundryvtt.com/), entre dark fantasy, monde moderne et horreur : un jet d100 à faire dépasser 100, de l'endurance pour chaque geste, la santé mentale comme deuxième barre de vie.
 
 > **État : version 0.1.0, en test.** Les règles sont finies ; l'étape 1 du code (« jouable ») est écrite et doit encore être essayée dans Foundry.
 
