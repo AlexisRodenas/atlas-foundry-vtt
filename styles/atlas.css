@@ -41,7 +41,12 @@
 
 /* Onglets et contenu */
 .atlas.fiche .window-content { gap: 0.6rem; }
-.atlas .tab { display: grid; gap: 0.6rem; align-content: start; padding: 0.2rem 0.1rem 1rem; }
+/* Foundry 14 range son CSS dans des couches (@layer) : une règle du système passe toujours devant la sienne.
+   « display » sur .tab annulait donc la règle qui cache les onglets inactifs. Seul l'onglet actif s'affiche, et c'est lui qui défile. */
+.atlas .tab { display: none; }
+.atlas .tab.active { display: flex; flex-direction: column; gap: 0.6rem; padding: 0.2rem 0.1rem 1rem; flex: 1; min-height: 0; overflow-y: auto; }
+.atlas .tab.active > * { flex-shrink: 0; }
+.atlas .atlas-monstre { flex: 1; min-height: 0; overflow-y: auto; }
 .atlas h3 { margin: 0.6rem 0 0.2rem; font-size: 1.1rem; display: flex; align-items: center; gap: 0.6rem; border-bottom: 1px solid var(--color-border); padding-bottom: 0.15rem; }
 .atlas h3 .ajouter { margin-left: auto; width: auto; flex: none; font-size: 0.85rem; padding: 0 0.5rem; line-height: 1.6; }
 .atlas .aide { margin: 0; color: var(--color-form-hint); font-size: 0.85rem; }
