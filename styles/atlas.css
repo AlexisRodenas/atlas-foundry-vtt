@@ -118,3 +118,159 @@
 .atlas-carte.catastrophe, .atlas-carte.superCatastrophe { border-left-color: #8e1b1b; }
 .atlas-carte.catastrophe .total span, .atlas-carte.superCatastrophe .total span { color: #c0392b; }
 .atlas-carte.annonce { border-left-color: #6f73e0; }
+
+/* Fiche d'agent : le terminal de l'agence.
+   Un seul aspect, sombre, quel que soit le thème de Foundry. Les variables de formulaire de Foundry sont
+   redéfinies ici pour que ses champs et cases suivent. */
+.atlas.agent {
+  --t-fond: #070d10;
+  --t-champ: #04090b;
+  --t-ligne: #1c3137;
+  --t-ligne-vive: #2e5b63;
+  --t-texte: #cfe5e2;
+  --t-pale: #6f908d;
+  --t-cyan: #46d3c6;
+  --t-rouge: #ff5263;
+  --t-ambre: #f0b33f;
+  --t-violet: #9d8dff;
+  --t-vert: #3fd99a;
+  --t-mono: "Cascadia Mono", "JetBrains Mono", Consolas, "SF Mono", Menlo, "Liberation Mono", monospace;
+  --t-titre: "Bruno Ace", "Cascadia Mono", Consolas, monospace;
+  --atlas-crit: var(--t-ambre);
+  --atlas-ko: var(--t-rouge);
+  --atlas-ok: var(--t-vert);
+  --color-text-primary: var(--t-texte);
+  --color-text-secondary: var(--t-pale);
+  --color-form-hint: var(--t-pale);
+  --color-border: var(--t-ligne);
+  --input-background-color: var(--t-champ);
+  --input-text-color: var(--t-texte);
+  --input-border-color: var(--t-ligne);
+  --input-focus-outline-color: var(--t-cyan);
+  --input-placeholder-color: var(--t-pale);
+  --checkbox-background-color: var(--t-champ);
+  --checkbox-checked-color: var(--t-cyan);
+  --checkbox-checkmark-color: #03201c;
+  background: var(--t-fond);
+  color: var(--t-texte);
+  font-family: var(--t-mono);
+  border: 1px solid var(--t-ligne-vive);
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px #000, 0 0 28px rgba(70, 211, 198, 0.12), 0 14px 40px rgba(0, 0, 0, 0.6);
+}
+.atlas.agent .window-header {
+  background: #03070a; color: var(--t-cyan); border-bottom: 1px solid var(--t-ligne-vive);
+  font-family: var(--t-mono); text-transform: uppercase; letter-spacing: 0.1em;
+}
+.atlas.agent .window-header .window-title { font-size: 0.78rem; }
+.atlas.agent .window-header .header-control { color: var(--t-pale); }
+.atlas.agent .window-header .header-control:hover { color: var(--t-cyan); }
+.atlas.agent .window-content {
+  position: relative; gap: 0.7rem;
+  background: radial-gradient(ellipse at 50% -10%, rgba(70, 211, 198, 0.08), transparent 60%), var(--t-fond);
+}
+/* Lignes de balayage de l'écran, fixes pendant que l'onglet défile */
+.atlas.agent .window-content::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.22) 0 1px, transparent 1px 3px);
+}
+
+/* Entête : photo d'identité, nom, jauges */
+.atlas.agent .atlas-entete { gap: 1.1rem; padding: 0 0 0.9rem; border-bottom: 1px solid var(--t-ligne); }
+.atlas.agent .atlas-entete .portrait {
+  width: 104px; height: 128px; border: 1px solid var(--t-ligne-vive); border-radius: 0; background: var(--t-champ);
+  box-shadow: 0 0 0 3px var(--t-fond), 0 0 0 4px var(--t-ligne);
+  filter: grayscale(0.85) contrast(1.15); transition: filter 0.2s;
+}
+.atlas.agent .atlas-entete .portrait:hover { filter: none; }
+.atlas.agent .atlas-console { margin: 0; font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--t-pale); }
+.atlas.agent .atlas-console b { color: var(--t-cyan); font-weight: 600; }
+.atlas.agent .atlas-entete .nom {
+  font-family: var(--t-titre); font-size: 1.7rem; font-weight: 400; color: var(--t-cyan);
+  background: transparent; border: none; border-bottom: 1px solid var(--t-ligne-vive); border-radius: 0;
+  padding: 0.1rem 0; box-shadow: none; text-shadow: 0 0 12px rgba(70, 211, 198, 0.35);
+}
+.atlas.agent .atlas-entete .nom:focus { border-bottom-color: var(--t-cyan); }
+.atlas.agent .sous-titre { gap: 0.2rem 0.6rem; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--t-pale); }
+.atlas.agent .sous-titre span + span::before { content: "/"; margin-right: 0.6rem; color: var(--t-ligne-vive); }
+
+.atlas.agent .barre.pv { --c: var(--t-rouge); }
+.atlas.agent .barre.sm { --c: var(--t-violet); }
+.atlas.agent .barre.endurance { --c: var(--t-vert); }
+.atlas.agent .barre .haut { font-weight: 400; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--t-pale); }
+.atlas.agent .barre .chiffres { color: var(--t-pale); }
+.atlas.agent .barre .chiffres input {
+  width: 3rem; height: 1.6rem; padding: 0 0.2rem; font-size: 1rem; font-weight: 700; color: var(--c);
+  background: transparent; border-color: transparent; box-shadow: none;
+}
+.atlas.agent .barre .chiffres input:hover, .atlas.agent .barre .chiffres input:focus { border-color: var(--t-ligne-vive); }
+/* Jauges en segments, comme un affichage d'appareil */
+.atlas.agent .barre .piste {
+  height: 0.8rem; border-radius: 0;
+  background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--c) 16%, transparent) 0 7px, transparent 7px 9px);
+}
+.atlas.agent .barre .piste i {
+  background: repeating-linear-gradient(90deg, var(--c) 0 7px, transparent 7px 9px);
+  filter: drop-shadow(0 0 4px var(--c));
+}
+.atlas.agent .barre .piste u { width: 2px; background: var(--t-fond); }
+
+.atlas.agent .fatigue { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--t-pale); }
+.atlas.agent .fatigue input { width: 2.6rem; height: 1.6rem; }
+.atlas.agent .fatigue .crans i { width: 0.7rem; height: 0.7rem; border-radius: 0; border-color: color-mix(in srgb, var(--t-ambre) 45%, transparent); }
+.atlas.agent .fatigue .crans i.on { background: var(--t-ambre); border-color: var(--t-ambre); box-shadow: 0 0 6px var(--t-ambre); }
+
+/* Onglets */
+.atlas.agent nav.sheet-tabs { margin: 0; padding: 0; gap: 0; border-top: 1px solid var(--t-ligne); border-bottom: 1px solid var(--t-ligne); }
+.atlas.agent nav.sheet-tabs a {
+  padding: 0.45rem 0.2rem; font-family: var(--t-mono); font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.12em;
+  color: var(--t-pale); text-shadow: none; border: none;
+}
+.atlas.agent nav.sheet-tabs a:hover { color: var(--t-texte); text-shadow: none; }
+.atlas.agent nav.sheet-tabs a.active { color: var(--t-cyan); background: linear-gradient(0deg, rgba(70, 211, 198, 0.13), transparent); box-shadow: inset 0 -2px 0 var(--t-cyan); }
+.atlas.agent nav.sheet-tabs a.active span::before { content: "[ "; }
+.atlas.agent nav.sheet-tabs a.active span::after { content: " ]"; }
+
+/* Contenu des onglets */
+.atlas.agent h3 {
+  margin-top: 0.8rem; padding-bottom: 0.25rem; gap: 0.5rem; border-bottom: 1px dashed var(--t-ligne-vive);
+  font-family: var(--t-mono); font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; color: var(--t-cyan);
+}
+.atlas.agent h3::before { content: "//"; color: var(--t-pale); font-weight: 400; }
+.atlas.agent .aide { font-size: 0.74rem; color: var(--t-pale); }
+.atlas.agent input[type="text"], .atlas.agent input[type="number"], .atlas.agent textarea, .atlas.agent select {
+  font-family: var(--t-mono); border-radius: 0; background: var(--t-champ); color: var(--t-texte); border: 1px solid var(--t-ligne);
+}
+.atlas.agent input:focus, .atlas.agent textarea:focus, .atlas.agent select:focus {
+  outline: none; border-color: var(--t-cyan); box-shadow: 0 0 0 1px var(--t-cyan), 0 0 8px rgba(70, 211, 198, 0.3);
+}
+.atlas.agent button.jet {
+  height: auto; min-height: 1.8rem; border-radius: 0; background: transparent; border: 1px solid var(--t-ligne); box-shadow: none;
+  font-family: var(--t-mono); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--t-texte);
+}
+.atlas.agent button.jet i { color: var(--t-cyan); }
+.atlas.agent button.jet:hover { color: var(--t-cyan); background: rgba(70, 211, 198, 0.1); border-color: var(--t-cyan); box-shadow: 0 0 10px rgba(70, 211, 198, 0.25); }
+.atlas.agent h3 .ajouter {
+  border-radius: 0; background: transparent; border: 1px solid var(--t-ligne-vive); color: var(--t-cyan); box-shadow: none;
+  font-family: var(--t-mono); font-size: 0.7rem; letter-spacing: 0.1em;
+}
+.atlas.agent h3 .ajouter:hover { background: rgba(70, 211, 198, 0.1); border-color: var(--t-cyan); }
+
+.atlas.agent .lignes li { padding: 0.15rem 0; border-bottom: 1px dashed var(--t-ligne); }
+.atlas.agent .lignes input { font-size: 1rem; font-weight: 700; color: var(--t-cyan); }
+.atlas.agent .kv dt, .atlas.agent .kv dd { padding: 0.18rem 0; border-bottom: 1px dashed var(--t-ligne); }
+.atlas.agent .kv dt { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--t-pale); }
+.atlas.agent .kv dd { color: var(--t-cyan); }
+.atlas.agent .tableau th { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--t-pale); border-bottom: 1px solid var(--t-ligne-vive); }
+.atlas.agent .tableau td { border-bottom: 1px dashed var(--t-ligne); }
+.atlas.agent .tableau thead tr, .atlas.agent .tableau tbody tr { background: transparent; }
+.atlas.agent .tableau tbody tr:hover td { background: rgba(70, 211, 198, 0.05); }
+.atlas.agent .tableau .score { font-size: 1rem; color: var(--t-cyan); }
+.atlas.agent .cases label { font-size: 0.82rem; }
+.atlas.agent .objets li { font-size: 0.82rem; border-bottom: 1px dashed var(--t-ligne); }
+.atlas.agent .objets img { filter: grayscale(1) brightness(1.3); }
+.atlas.agent .objets .outils a { color: var(--t-pale); }
+.atlas.agent .objets .outils a:hover { color: var(--t-cyan); text-shadow: none; }
+.atlas.agent .objets li.vide { color: var(--t-pale); }
+.atlas.agent .champs label, .atlas.agent label.bloc { font-weight: 400; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--t-pale); }
+.atlas.agent .champs input, .atlas.agent label.bloc textarea { font-size: 0.9rem; text-transform: none; letter-spacing: 0; color: var(--t-texte); }

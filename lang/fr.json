@@ -4,6 +4,7 @@
     "Item": { "arme": "Arme", "armure": "Armure", "objet": "Objet" }
   },
   "ATLAS": {
+    "Terminal": { "dossier": "Dossier d'agent" },
     "Fiche": { "agent": "Fiche d'agent A.T.L.A.S.", "monstre": "Fiche de monstre A.T.L.A.S.", "objet": "Fiche d'objet A.T.L.A.S." },
     "Onglet": { "agent": "Agent", "talents": "Talents", "combat": "Combat", "classe": "Classe et dons", "notes": "Notes" },
     "Nouveau": { "arme": "Nouvelle arme", "armure": "Nouvelle armure", "objet": "Nouvel objet" },
