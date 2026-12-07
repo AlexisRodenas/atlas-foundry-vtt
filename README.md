@@ -10,7 +10,7 @@
 
 **Authority for Tracking, Locating and Apprehending the Supernatural** (in French: *Autorité de Traitement et de Localisation des Anomalies Surnaturelles*). An original role-playing game system for [Foundry Virtual Tabletop](https://foundryvtt.com/), between dark fantasy, the modern world and horror: a d100 roll that must beat 100, stamina for every action, and sanity as a second health bar.
 
-> **Status: version 0.1.0, in testing.** The rules are finished; step 1 of the code ("playable") is written and still has to be tried in Foundry.
+> **Status: version 0.1.1, in testing.** The rules are finished; step 1 of the code ("playable") is written and still has to be tried in Foundry.
 
 - Target Foundry version: v14
 - Design decisions: [docs/conception.md](docs/conception.md)
@@ -20,7 +20,7 @@
 
 The rules and the game interface are written in French.
 
-### What version 0.1.0 does
+### What version 0.1.1 does
 
 - Agent sheet in five tabs, with hit points, sanity, stamina, Dodge and passive Perception computed automatically.
 - One-click roll on an attribute, a skill or a domain: difficulty, advantage dice, criticals and catastrophes; a successful skill gets ticked.
@@ -44,7 +44,7 @@ The tests of the numeric rules run with Node: `node tests/regles.test.mjs`.
 
 **Autorité de Traitement et de Localisation des Anomalies Surnaturelles** (en anglais : *Authority for Tracking, Locating and Apprehending the Supernatural*). Un système de jeu de rôle original pour [Foundry Virtual Tabletop](https://foundryvtt.com/), entre dark fantasy, monde moderne et horreur : un jet d100 à faire dépasser 100, de l'endurance pour chaque geste, la santé mentale comme deuxième barre de vie.
 
-> **État : version 0.1.0, en test.** Les règles sont finies ; l'étape 1 du code (« jouable ») est écrite et doit encore être essayée dans Foundry.
+> **État : version 0.1.1, en test.** Les règles sont finies ; l'étape 1 du code (« jouable ») est écrite et doit encore être essayée dans Foundry.
 
 - Version de Foundry visée : v14
 - Décisions : [docs/conception.md](docs/conception.md)
@@ -52,7 +52,7 @@ The tests of the numeric rules run with Node: `node tests/regles.test.mjs`.
 - Ce qu'on teste en ce moment : [docs/points-a-voir.md](docs/points-a-voir.md)
 - Mis de côté pour plus tard : [docs/plus-tard.md](docs/plus-tard.md)
 
-### Ce que fait la version 0.1.0
+### Ce que fait la version 0.1.1
 
 - Fiche d'agent en cinq onglets, avec les PV, la santé mentale, l'endurance, l'Esquive et la Perception passive calculés.
 - Jet d'un clic sur une caractéristique, un talent ou un domaine : difficulté, dés d'avantage, critiques et catastrophes ; un talent réussi se coche.
