@@ -1,0 +1,31 @@
+<section class="tab {{tab.cssClass}}" data-group="primary" data-tab="dossier">
+  <div class="cols">
+    <div>
+      <h3 class="titre">{{localize "ATLAS.Identite"}}</h3>
+      <div class="lignes">
+        <label class="ligne"><span>{{localize "ATLAS.Matricule"}}</span><input type="text" name="system.matricule" value="{{system.matricule}}" placeholder="{{matricule}}"></label>
+        <label class="ligne"><span>{{localize "ATLAS.Espece"}}</span><input type="text" name="system.espece" value="{{system.espece}}"></label>
+        <label class="ligne"><span>{{localize "ATLAS.Metier"}}</span><input type="text" name="system.metier" value="{{system.metier}}"></label>
+        <label class="ligne"><span>{{localize "ATLAS.Classe"}}</span><input type="text" name="system.classe" value="{{system.classe}}" placeholder="{{localize 'ATLAS.Aide.ClasseExemple'}}"></label>
+        <label class="ligne"><span>{{localize "ATLAS.NiveauTitre"}}</span><input type="number" name="system.niveau" value="{{system.niveau}}" min="1" max="20"></label>
+        <label class="ligne"><span>{{localize "ATLAS.Vitesse"}}</span><input type="number" name="system.vitesse" value="{{system.vitesse}}" min="0" max="300"></label>
+        <label class="ligne"><span>{{localize "ATLAS.BonusPV"}}</span><input type="number" name="system.bonus.pv" value="{{system.bonus.pv}}"></label>
+        <label class="ligne"><span>{{localize "ATLAS.BonusEsquive"}}</span><input type="number" name="system.bonus.esquive" value="{{system.bonus.esquive}}"></label>
+        <label class="ligne"><span>{{localize "ATLAS.BonusInitiative"}}</span><input type="number" name="system.bonus.initiative" value="{{system.bonus.initiative}}" min="0" max="100"></label>
+      </div>
+    </div>
+    <div>
+      <h3 class="titre">{{localize "ATLAS.Dons"}}</h3>
+      <textarea name="system.dons" rows="5" placeholder="{{localize 'ATLAS.Aide.DonsExemple'}}" aria-label="{{localize 'ATLAS.Dons'}}">{{system.dons}}</textarea>
+      <h3 class="titre">{{localize "ATLAS.Techniques"}}</h3>
+      <textarea name="system.techniques" rows="5" placeholder="{{localize 'ATLAS.Aide.TechniquesExemple'}}" aria-label="{{localize 'ATLAS.Techniques'}}">{{system.techniques}}</textarea>
+    </div>
+  </div>
+  <h3 class="titre">{{localize "ATLAS.Notes"}}</h3>
+  <textarea name="system.notes" rows="6" aria-label="{{localize 'ATLAS.Notes'}}">{{system.notes}}</textarea>
+  <p class="aide">{{localize "ATLAS.Aide.ClasseTexte"}}</p>
+
+  <h3 class="titre">{{localize "ATLAS.FinMission.Bouton"}}</h3>
+  <div class="actions"><button type="button" data-action="finMission">{{localize "ATLAS.FinMission.Bouton"}}</button></div>
+  <p class="aide">{{localize "ATLAS.FinMission.Aide"}}</p>
+</section>

@@ -1,0 +1,38 @@
+<section class="tab {{tab.cssClass}}" data-group="primary" data-tab="sac">
+  <div class="sac-grille">
+    <div>
+      <p class="etiquette"><label>{{localize "ATLAS.Sac.Poches"}}
+        <select name="system.equipement.poches">{{selectOptions config.niveauxPoches selected=system.equipement.poches localize=true}}</select></label></p>
+      <div class="plateau poches" data-plateau="poches" data-acteur="{{sac.poches.acteur}}" style="--cols: {{sac.poches.cols}}; --rows: {{sac.poches.rows}}">{{{sac.poches.html}}}</div>
+      {{> "systems/atlas/templates/partials/detail-objet.hbs" detail=sac.detail}}
+    </div>
+    <div>
+      <p class="etiquette"><label>{{localize "ATLAS.Sac.Sac"}}
+        <select name="system.equipement.sac">{{selectOptions config.modelesSac selected=system.equipement.sac localize=true}}</select></label></p>
+      <div class="plateau" data-plateau="sac" data-acteur="{{sac.sac.acteur}}" style="--cols: {{sac.sac.cols}}; --rows: {{sac.sac.rows}}">{{{sac.sac.html}}}</div>
+    </div>
+  </div>
+
+  <div class="poids{{#if sac.poids.malus}} trop{{/if}}">
+    <span>{{localize "ATLAS.Sac.Poids"}}</span>
+    <span class="piste"><i style="width: {{sac.poids.pct}}%"></i></span>
+    <b>{{sac.poids.total}} / {{sac.poids.max}} kg</b>
+  </div>
+  {{#if sac.poids.malus}}<p class="alerte">{{localize "ATLAS.Sac.Surcharge"}} {{sac.poids.trop}} kg : −{{sac.poids.malus}} {{localize "ATLAS.Sac.ALaJauge"}}</p>{{/if}}
+
+  <h3 class="titre">{{localize "ATLAS.Sac.HorsGrille"}}</h3>
+  <div class="lignes hors-grille" data-plateau="" data-acteur="{{actor.uuid}}">
+    {{#each sac.horsGrille}}
+    <div class="ligne" data-item-id="{{id}}">
+      <button type="button" class="glisser" data-glisser data-action="objet" data-op="choisir" data-item-id="{{id}}">{{nom}} <small>{{#if porte}}{{localize "ATLAS.Sac.Porte"}}{{else}}{{localize "ATLAS.Sac.ARanger"}}{{/if}}</small></button>
+      <span>{{poids}} kg {{#unless porte}}<a data-action="objet" data-op="ranger" data-item-id="{{id}}">{{localize "ATLAS.Sac.Action.ranger"}}</a>{{/unless}}</span>
+    </div>
+    {{else}}
+    <p class="texte">{{localize "ATLAS.Sac.RienHors"}}</p>
+    {{/each}}
+  </div>
+
+  <div class="legende">{{#each sac.legende}}<span class="cat-{{k}}"><i></i>{{localize label}}</span>{{/each}}</div>
+  <div class="actions"><button type="button" data-action="creerObjet" data-type="objet">{{localize "ATLAS.Nouveau.objet"}}</button></div>
+  <p class="aide">{{localize "ATLAS.Sac.Aide"}}</p>
+</section>

@@ -85,3 +85,67 @@ ATLAS.attaques = {
 };
 
 ATLAS.categories = { I: "I", II: "II", III: "III", IV: "IV", V: "V" };
+
+/** Les zones du corps humain, dans l'ordre du d10 (R92). */
+ATLAS.zones = {
+  tete: { label: "ATLAS.Zone.tete", d10: "1" },
+  torse: { label: "ATLAS.Zone.torse", d10: "2-5" },
+  brasG: { label: "ATLAS.Zone.brasG", d10: "6" },
+  brasD: { label: "ATLAS.Zone.brasD", d10: "7" },
+  jambeG: { label: "ATLAS.Zone.jambeG", d10: "8" },
+  jambeD: { label: "ATLAS.Zone.jambeD", d10: "9" }
+};
+
+ATLAS.saignements = { 0: "ATLAS.Saigne.aucun", 1: "ATLAS.Saigne.leger", 2: "ATLAS.Saigne.grave" };
+
+ATLAS.protheses = { "": "ATLAS.Prothese.aucune", technologique: "ATLAS.Prothese.technologique", surnaturelle: "ATLAS.Prothese.surnaturelle" };
+
+/** Viser une zone avec une arme (R46) : le nombre de dés de désavantage. */
+ATLAS.visees = {
+  aucune: { label: "ATLAS.Visee.aucune", des: 0 },
+  jambes: { label: "ATLAS.Visee.jambes", des: 1 },
+  bras: { label: "ATLAS.Visee.bras", des: 1 },
+  tete: { label: "ATLAS.Visee.tete", des: 2 }
+};
+
+ATLAS.modelesSac = { sacoche: "ATLAS.Sac.sacoche", sacADos: "ATLAS.Sac.sacADos", grandSac: "ATLAS.Sac.grandSac" };
+ATLAS.niveauxPoches = { base: "ATLAS.Poches.base", gilet: "ATLAS.Poches.gilet", harnais: "ATLAS.Poches.harnais" };
+
+/** La catégorie d'un objet : sa couleur dans le sac. Les objets de mission restent sur l'agent. */
+ATLAS.categoriesObjet = {
+  divers: "ATLAS.CategorieObjet.divers",
+  munition: "ATLAS.CategorieObjet.munition",
+  soin: "ATLAS.CategorieObjet.soin",
+  gadget: "ATLAS.CategorieObjet.gadget",
+  mission: "ATLAS.CategorieObjet.mission",
+  anomalie: "ATLAS.CategorieObjet.anomalie"
+};
+
+/** Ce qu'un objet permet de soigner, pour l'onglet Corps. */
+ATLAS.usages = { "": "ATLAS.Usage.aucun", bandage: "ATLAS.Usage.bandage", garrot: "ATLAS.Usage.garrot", trousse: "ATLAS.Usage.trousse" };
+
+/** Les accessoires d'arme (R228) : posés sur l'arme, ils l'agrandissent d'une case. */
+ATLAS.accessoires = {
+  "": { label: "ATLAS.Accessoire.aucun" },
+  silencieux: { label: "ATLAS.Accessoire.silencieux", bruit: -3 },
+  lunette: { label: "ATLAS.Accessoire.lunette" },
+  lampe: { label: "ATLAS.Accessoire.lampe" },
+  chargeurLong: { label: "ATLAS.Accessoire.chargeurLong", balles: 2 }
+};
+
+/** Les fêlures (R80 à R89) : ce qu'elles changent, et ce qu'on fait sans contrôle. */
+ATLAS.felures = {
+  paranoiaque: "ATLAS.Felure.paranoiaque",
+  egoiste: "ATLAS.Felure.egoiste",
+  defaitiste: "ATLAS.Felure.defaitiste",
+  peureux: "ATLAS.Felure.peureux",
+  cruel: "ATLAS.Felure.cruel",
+  violent: "ATLAS.Felure.violent",
+  temeraire: "ATLAS.Felure.temeraire",
+  muet: "ATLAS.Felure.muet",
+  obsede: "ATLAS.Felure.obsede",
+  hallucine: "ATLAS.Felure.hallucine"
+};
+
+/** Les familles de pertes de santé mentale (R253). */
+ATLAS.famillesSM = { surnaturel: "ATLAS.SMFamille.surnaturel", violence: "ATLAS.SMFamille.violence", impuissance: "ATLAS.SMFamille.impuissance", autre: "ATLAS.SMFamille.autre" };

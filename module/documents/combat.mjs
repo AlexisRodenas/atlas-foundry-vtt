@@ -1,4 +1,4 @@
-import { avancerJauge, tempsAvantTour } from "../regles.mjs";
+import { avancerJauge, formuleInitiative, tempsAvantTour } from "../regles.mjs";
 
 /**
  * Le combat sans rounds : chaque combattant a une jauge (son « initiative ») qui se remplit de 50 + Vitesse.
@@ -46,10 +46,10 @@ export class AtlasCombat extends foundry.documents.Combat {
     await this.updateEmbeddedDocuments("Combatant", Object.entries(jauges).map(([_id, initiative]) => ({ _id, initiative })), { turnEvents: false });
   }
 
-  /** Commencer : les jauges partent de leur valeur (0 par défaut), puis on avance jusqu'au premier à jouer. */
+  /** Commencer : ceux qui n'ont pas encore de jauge lancent leur jet de départ, puis on avance jusqu'au premier à jouer. */
   async startCombat() {
-    const zero = this.combatants.filter(c => c.initiative === null).map(c => ({ _id: c.id, initiative: 0 }));
-    if ( zero.length ) await this.updateEmbeddedDocuments("Combatant", zero, { turnEvents: false });
+    const sans = this.combatants.filter(c => c.initiative === null).map(c => c.id);
+    if ( sans.length ) await this.rollInitiative(sans);
     await this.#avancer({ retirerActif: false });
     return super.startCombat();
   }
@@ -87,19 +87,37 @@ export class AtlasCombat extends foundry.documents.Combat {
     return this.previousTurn();
   }
 
-  /** Pas de jet d'initiative : une jauge qui n'existe pas encore part de 0. */
+  /**
+   * La jauge de départ (R250) : 1d50 + Agilité ÷ 2, plus le bonus d'initiative (Vigilant +20) ;
+   * un monstre lance 1d50 + (Esquive − 50) ÷ 2. Un camp surpris (R251) se met à 0 à la main.
+   */
   async rollInitiative(ids, { updateTurn = true } = {}) {
     ids = typeof ids === "string" ? [ids] : ids;
-    const updates = ids.map(id => this.combatants.get(id)).filter(c => c && (c.initiative === null)).map(c => ({ _id: c.id, initiative: 0 }));
-    if ( updates.length ) await this.updateEmbeddedDocuments("Combatant", updates);
+    const updates = [], lignes = [], rolls = [];
+    for ( const c of ids.map(id => this.combatants.get(id)).filter(Boolean) ) {
+      const s = c.actor?.system ?? {};
+      const formule = (c.actor?.type === "agent")
+        ? formuleInitiative({ agilite: s.caracs.agilite, bonus: s.bonus?.initiative ?? 0 })
+        : formuleInitiative({ esquive: s.esquive ?? 80 });
+      const roll = await new foundry.dice.Roll(formule).evaluate();
+      rolls.push(roll);
+      updates.push({ _id: c.id, initiative: roll.total });
+      lignes.push(`${foundry.utils.escapeHTML(c.name)} : ${roll.formula} = <b>${roll.total}</b>`);
+    }
+    if ( updates.length ) await this.updateEmbeddedDocuments("Combatant", updates, { turnEvents: false });
+    if ( lignes.length ) {
+      const content = await foundry.applications.handlebars.renderTemplate("systems/atlas/templates/chat/annonce.hbs",
+        { texte: `${game.i18n.localize("ATLAS.Chat.JaugeDepart")}<br>${lignes.join("<br>")}` });
+      await foundry.documents.ChatMessage.create({ content, rolls });
+    }
     return this;
   }
 
-  /** Au début de son tour, le combattant récupère son endurance. */
+  /** Au début de son tour, le combattant récupère son endurance, et ses saignements coulent. */
   async _onStartTurn(combatant, context) {
     await super._onStartTurn(combatant, context);
     if ( context?.skipped ) return;
-    await combatant?.actor?.recupererEndurance();
+    await combatant?.actor?.debutDeTour();
   }
 }
 

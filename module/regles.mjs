@@ -45,7 +45,7 @@ export function maitrise(niveau) {
 export function valeursAgent(c, niveau, { vitesse = 30, esquiveEquipement = 0, perception = 0, pvBonus = 0 } = {}) {
   const n = Math.max(1, niveau) - 1;
   return {
-    pvMax: 12 + bas(c.constitution, 5) + n * (3 + bas(c.constitution, 20)) + pvBonus,
+    pvMax: 12 + bas(c.constitution, 5) + n * (1 + bas(c.constitution, 20)) + pvBonus,
     smMax: 5 + bas(c.esprit, 2) + n,
     enduranceMax: 6 + bas(c.stamina, 10),
     recuperation: 4 + bas(c.stamina, 20),
@@ -69,17 +69,17 @@ export function malusFatigue(fatigue) {
  * @param {number} total  Le total du jet
  * @param {number} seuil  Le seuil à dépasser
  * @returns {{reussi: boolean, extreme: string|null}}
- *   extreme vaut "superCatastrophe" (1), "catastrophe" (2 à 5), "critique" (96 à 99), "superCritique" (100) ou null.
+ *   extreme vaut "superCatastrophe" (1), "catastrophe" (2 à 5, si le total ne dépasse pas non plus le seuil),
+ *   "critique" (96 à 99), "superCritique" (100) ou null. De 2 à 5, le jet rate toujours (R3).
  */
 export function lireJet(d100, total, seuil) {
   let extreme = null;
   if ( d100 === 1 ) extreme = "superCatastrophe";
-  else if ( d100 <= 5 ) extreme = "catastrophe";
+  else if ( (d100 <= 5) && (total <= seuil) ) extreme = "catastrophe";
   else if ( d100 === 100 ) extreme = "superCritique";
   else if ( d100 >= 96 ) extreme = "critique";
-  let reussi = total > seuil;
+  let reussi = (total > seuil) && (d100 > 5);
   if ( (extreme === "critique") || (extreme === "superCritique") ) reussi = true;
-  if ( (extreme === "catastrophe") || (extreme === "superCatastrophe") ) reussi = false;
   return { reussi, extreme };
 }
 
@@ -107,13 +107,15 @@ export function formuleJet(score, avantages = 0, modif = 0) {
  * @param {boolean} [o.encaisser]    La cible encaisse : l'armure compte double
  * @param {number} [o.constitution]  Sans armure, encaisser retire Constitution ÷ 10
  * @param {boolean} [o.superCritique] L'armure ne compte pas
+ * @param {boolean} [o.sansArmure]   Un tir à la tête (R46) : l'armure du torse ne compte pas, encaisser retire Constitution ÷ 10
  * @returns {{pertes: number, armureUtilisee: number, armureTraversee: boolean}}
  */
-export function degatsSubis({ degats, armure = 0, encaisser = false, constitution = 0, superCritique = false }) {
-  let protection = superCritique ? 0 : armure;
-  if ( encaisser && !superCritique ) protection = armure > 0 ? armure * 2 : bas(constitution, 10);
+export function degatsSubis({ degats, armure = 0, encaisser = false, constitution = 0, superCritique = false, sansArmure = false }) {
+  const porte = sansArmure ? 0 : armure;
+  let protection = superCritique ? 0 : porte;
+  if ( encaisser && !superCritique ) protection = porte > 0 ? porte * 2 : bas(constitution, 10);
   const pertes = Math.max(0, degats - protection);
-  return { pertes, armureUtilisee: protection, armureTraversee: (armure > 0) && (pertes > 0) };
+  return { pertes, armureUtilisee: protection, armureTraversee: (porte > 0) && (pertes > 0) };
 }
 
 /**
@@ -143,4 +145,163 @@ export function avancerJauge(combattants) {
 /** Le temps qu'il faut à une jauge pour atteindre 100 (pour trier le suivi de combat). */
 export function tempsAvantTour(jauge, vitesse) {
   return Math.max(0, 100 - (jauge || 0)) / (50 + Math.max(0, vitesse || 0));
+}
+
+/**
+ * Les chances de réussite d'un jet, en % (R1 à R3) : 1d100 + score ± d10 + modificateur, contre le seuil.
+ * 96 à 100 réussissent toujours, 1 à 5 ratent toujours.
+ * @param {number} score
+ * @param {number} [avantages]  Positif : avantages ; négatif : désavantages (trois au plus)
+ * @param {number} [modif]      Fatigue comprise
+ * @param {number} [seuil]
+ * @returns {number} Un entier de 0 à 100
+ */
+export function chanceReussite(score, avantages = 0, modif = 0, seuil = 100) {
+  const n = Math.max(-3, Math.min(3, Math.trunc(avantages) || 0));
+  let dist = new Map([[0, 1]]);
+  for ( let i = 0; i < Math.abs(n); i++ ) {
+    const suite = new Map();
+    for ( const [v, p] of dist ) for ( let k = 1; k <= 10; k++ ) suite.set(v + k, (suite.get(v + k) ?? 0) + (p / 10));
+    dist = suite;
+  }
+  const signe = Math.sign(n);
+  let ok = 0;
+  for ( let d = 1; d <= 100; d++ ) {
+    if ( d >= 96 ) { ok += 1; continue; }
+    if ( d <= 5 ) continue;
+    for ( const [v, p] of dist ) if ( (d + score + (signe * v) + modif) > seuil ) ok += p;
+  }
+  return Math.round(ok);
+}
+
+/** Le seuil du jet de survie (R96, R99) : Constitution contre 80, plus 10 par chute déjà subie dans la mission. */
+export function seuilSurvie(chutesAvant) {
+  return 80 + (10 * Math.max(0, chutesAvant || 0));
+}
+
+/**
+ * Lire un jet de survie à 0 PV (R96).
+ * @returns {{releve: boolean, reussites: number, echecs: number}}
+ *   96 à 100 : on se relève à 1 PV. 1 à 5 : deux échecs d'un coup. Sinon une réussite ou un échec.
+ */
+export function lireSurvie(d100, total, seuil) {
+  if ( d100 >= 96 ) return { releve: true, reussites: 0, echecs: 0 };
+  if ( d100 <= 5 ) return { releve: false, reussites: 0, echecs: 2 };
+  return total > seuil ? { releve: false, reussites: 1, echecs: 0 } : { releve: false, reussites: 0, echecs: 1 };
+}
+
+/** Les six zones du corps humain. */
+export const ZONES = ["tete", "torse", "brasG", "brasD", "jambeG", "jambeD"];
+
+/** La zone touchée sur la table humaine (R92) ; null sur un 10, au choix de l'attaquant. */
+export function zoneHumaine(d10) {
+  if ( d10 === 1 ) return "tete";
+  if ( d10 <= 5 ) return "torse";
+  return { 6: "brasG", 7: "brasD", 8: "jambeG", 9: "jambeD" }[d10] ?? null;
+}
+
+/** tete, torse, bras ou jambe. */
+export function genreZone(zone) {
+  if ( zone.startsWith("bras") ) return "bras";
+  if ( zone.startsWith("jambe") ) return "jambe";
+  return zone;
+}
+
+/**
+ * L'effet d'une blessure sur une zone (R92, R101 à R103).
+ * @param {object} etat    L'état de la zone : {sonne, fracture, perdu, prothese, abime, saigne}
+ * @param {string} zone    Une des ZONES
+ * @param {boolean} grave  Effet grave (super critique) ou léger
+ * @returns {{etat: object, effet: string}} Le nouvel état, et ce qui s'est passé :
+ *   sonne, assomme, saignementLeger, saignementGrave, lache, tombe, fracture, membrePerdu,
+ *   protheseAbimee, protheseEncaisse ou absent.
+ */
+export function effetZone(etat, zone, grave) {
+  const e = { sonne: false, fracture: false, perdu: false, prothese: "", abime: false, saigne: 0, ...etat };
+  const genre = genreZone(zone);
+  if ( e.perdu && e.prothese ) {
+    if ( grave ) return { etat: { ...e, abime: true }, effet: "protheseAbimee" };
+    return { etat: e, effet: "protheseEncaisse" };
+  }
+  if ( e.perdu ) return { etat: e, effet: "absent" };
+  if ( genre === "tete" ) return grave ? { etat: e, effet: "assomme" } : { etat: { ...e, sonne: true }, effet: "sonne" };
+  if ( genre === "torse" ) {
+    return { etat: { ...e, saigne: Math.max(e.saigne, grave ? 2 : 1) }, effet: grave ? "saignementGrave" : "saignementLeger" };
+  }
+  if ( !grave ) return { etat: e, effet: genre === "bras" ? "lache" : "tombe" };
+  if ( e.fracture ) return { etat: { ...e, fracture: false, perdu: true, saigne: 2 }, effet: "membrePerdu" };
+  return { etat: { ...e, fracture: true }, effet: "fracture" };
+}
+
+/** Les PV perdus par les saignements en un tour (R102) : 1 par saignement léger, 1d6 par saignement grave. */
+export function pertesSaignements(corps, d6 = []) {
+  let i = 0, total = 0;
+  for ( const z of ZONES ) {
+    const s = corps?.[z]?.saigne ?? 0;
+    if ( s === 1 ) total += 1;
+    else if ( s === 2 ) total += d6[i++] ?? 0;
+  }
+  return total;
+}
+
+/** Le nombre de saignements graves, pour lancer autant de d6. */
+export function saignementsGraves(corps) {
+  return ZONES.filter(z => corps?.[z]?.saigne === 2).length;
+}
+
+/**
+ * Le poids en trop (R227) : 10 + Stamina ÷ 2 kg ; chaque tranche de 5 kg en trop retire 10 à la jauge de tour.
+ * @returns {{trop: number, malus: number}}
+ */
+export function surcharge(poids, max) {
+  const trop = Math.max(0, Math.round((poids - max) * 100) / 100);
+  return { trop, malus: Math.max(0, Math.ceil((trop / 5) - 1e-9)) * 10 };
+}
+
+/** L'endurance qui ne revient pas à cause de la fatigue (R33) : rien jusqu'à 2 crans, puis 1 par cran au-delà. */
+export function perteFatigue(fatigue) {
+  return Math.max(0, Math.min(5, fatigue || 0) - 2);
+}
+
+/** La formule de la jauge de départ (R250) : 1d50 + Agilité ÷ 2 ; un monstre : 1d50 + (Esquive − 50) ÷ 2. */
+export function formuleInitiative({ agilite = null, esquive = null, bonus = 0 } = {}) {
+  const base = (agilite !== null) ? bas(agilite, 2) : Math.max(0, bas((esquive ?? 80) - 50, 2));
+  return `1d50 + ${base + bonus}`;
+}
+
+/** Le coût pour forcer un jet (R6), selon le nombre de jets déjà forcés dans la mission. */
+export function coutForcer(dejaForces) {
+  const n = Math.max(0, dejaForces || 0);
+  return n === 0 ? { endurance: 3, sm: 0 } : { endurance: 0, sm: 3 * n };
+}
+
+/**
+ * La portée d'une arme à distance (R252).
+ * @returns {number|null} Les dés de désavantage (0 ou 1), ou null si la cible est trop loin.
+ */
+export function desPortee(distance, portee) {
+  if ( !portee || (distance === null) || (distance === undefined) ) return 0;
+  if ( distance <= portee ) return 0;
+  if ( distance <= 2 * portee ) return 1;
+  return null;
+}
+
+/** Les paliers de santé mentale (R70) franchis en descendant, en % du maximum : 75, 50, 25. */
+export function paliersFranchis(avant, apres, max) {
+  if ( !max ) return [];
+  return [75, 50, 25].filter(p => ((100 * avant) / max >= p) && ((100 * apres) / max < p));
+}
+
+/** Le risque de perdre le contrôle à un déclencheur (R70) : 10 % sous 50 %, 25 % sous 25 %. */
+export function risqueControle(valeur, max) {
+  if ( !max ) return 0;
+  const pct = (100 * valeur) / max;
+  if ( pct < 25 ) return 25;
+  if ( pct < 50 ) return 10;
+  return 0;
+}
+
+/** Le jet de progression d'un talent coché (R19) : au-dessus du double du bonus, il monte de 1d6. */
+export function progresse(d100, bonus) {
+  return d100 > (2 * bonus);
 }

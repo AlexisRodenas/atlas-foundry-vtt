@@ -1,8 +1,9 @@
 <div class="atlas-carte attaque {{verdict.classe}}">
-  <header><b>{{arme}}</b><span>{{typeAttaque}} · {{cout}} {{localize "ATLAS.DEndurance"}}</span></header>
+  <header><b>{{arme}}</b><span>{{typeAttaque}}</span></header>
   <p class="cible">{{#if cible}}<i class="fa-solid fa-bullseye" inert></i> {{cible}} · {{localize "ATLAS.Esquive"}} {{esquive}}{{else}}{{localize "ATLAS.Jet.PasDeCible"}}{{/if}}</p>
   <div class="total"><b>{{total}}</b><span>{{verdict.texte}}</span></div>
-  <p class="detail">d100 : {{d100}} · {{localize "ATLAS.Score"}} {{score}}{{#each d10}} · d10 : {{this}}{{/each}}{{#if modif}} · {{modif}}{{/if}}</p>
+  <p class="detail">d100 : {{d100}} · {{localize "ATLAS.Score"}} {{score}}{{#each d10}} · d10 : {{#if (lt ../des 0)}}−{{else}}+{{/if}}{{this}}{{/each}}{{#if modif}} · {{modif}}{{/if}}</p>
+  {{#each notes}}<p class="note">{{{this}}}</p>{{/each}}
   {{#if superCritique}}<p class="note">{{localize "ATLAS.Chat.SuperCritique"}}</p>{{else if critique}}<p class="note">{{localize "ATLAS.Chat.Critique"}}</p>{{/if}}
   {{#if catastrophe}}<p class="note">{{localize "ATLAS.Chat.Catastrophe"}}</p>{{/if}}
   {{#if bruit}}<p class="note discret">{{localize "ATLAS.Bruit"}} {{bruit}}</p>{{/if}}

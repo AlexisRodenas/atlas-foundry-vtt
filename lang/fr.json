@@ -1,55 +1,179 @@
 {
   "TYPES": {
-    "Actor": { "agent": "Agent", "monstre": "Monstre ou ennemi" },
-    "Item": { "arme": "Arme", "armure": "Armure", "objet": "Objet" }
+    "Actor": {
+      "agent": "Agent",
+      "monstre": "Monstre ou ennemi",
+      "coffre": "Coffre"
+    },
+    "Item": {
+      "arme": "Arme",
+      "armure": "Armure",
+      "objet": "Objet"
+    }
   },
   "ATLAS": {
-    "Terminal": { "dossier": "Dossier d'agent" },
-    "Fiche": { "agent": "Fiche d'agent A.T.L.A.S.", "monstre": "Fiche de monstre A.T.L.A.S.", "objet": "Fiche d'objet A.T.L.A.S." },
-    "Onglet": { "agent": "Agent", "talents": "Talents", "combat": "Combat", "classe": "Classe et dons", "notes": "Notes" },
-    "Nouveau": { "arme": "Nouvelle arme", "armure": "Nouvelle armure", "objet": "Nouvel objet" },
-
+    "Terminal": {
+      "dossier": "Dossier d'agent",
+      "acces": "Diffusion restreinte"
+    },
+    "Theme": {
+      "nom": "Thème de l'écran",
+      "aide": "Les couleurs de la fiche d'agent, de la fenêtre de jet et des cartes du chat, sur ton poste seulement.",
+      "changer": "Changer le thème de l'écran",
+      "couleurs": "Couleurs (Vidéotex)",
+      "agence": "Agence (noir, blanc, cyan et rouge)",
+      "gris": "Noir et blanc (Minitel 1)"
+    },
+    "Touche": {
+      "sommaire": {
+        "nom": "SOMMAIRE",
+        "role": "agent"
+      },
+      "annulation": {
+        "nom": "ANNULATION",
+        "role": "effacer"
+      },
+      "retour": {
+        "nom": "RETOUR",
+        "role": "◄ onglet"
+      },
+      "repetition": {
+        "nom": "RÉPÉTITION",
+        "role": "relancer"
+      },
+      "guide": {
+        "nom": "GUIDE",
+        "role": "aide"
+      },
+      "suite": {
+        "nom": "SUITE",
+        "role": "onglet ►"
+      },
+      "envoi": {
+        "nom": "ENVOI",
+        "role": "lancer"
+      }
+    },
+    "Statut": {
+      "accueil": "Clique sur une ligne pour lancer un jet. GUIDE : l'aide.",
+      "guide": "Clic sur une ligne : la fenêtre de jet · ↑ ↓ choisir une ligne, Entrée ou ENVOI la lance · Pg↑ Pg↓ changent d'onglet · RÉPÉTITION relance le dernier jet · ANNULATION efface le choix · Sac : glisser pour ranger, R ou clic droit pour tourner.",
+      "annule": "Annulé.",
+      "rienARelancer": "Rien à relancer pour l'instant.",
+      "choisir": "Choisis d'abord une ligne : caractéristique, talent ou arme.",
+      "resultat": "{label} : {resultat}. Le détail est dans le chat.",
+      "envoye": "{label} : le jet est dans le chat.",
+      "secret": "{label} : jet secret, envoyé au MJ.",
+      "recharge": "{arme} rechargé."
+    },
+    "Fiche": {
+      "agent": "Fiche d'agent A.T.L.A.S.",
+      "monstre": "Fiche de monstre A.T.L.A.S.",
+      "objet": "Fiche d'objet A.T.L.A.S.",
+      "coffre": "Coffre A.T.L.A.S."
+    },
+    "Onglet": {
+      "agent": "Agent",
+      "talents": "Talents",
+      "combat": "Combat",
+      "corps": "Corps",
+      "sac": "Sac",
+      "dossier": "Dossier"
+    },
+    "Nouveau": {
+      "arme": "Nouvelle arme",
+      "armure": "Nouvelle armure",
+      "objet": "Nouvel objet"
+    },
     "Carac": {
-      "force": "Force", "agilite": "Agilité", "constitution": "Constitution", "stamina": "Stamina",
-      "intelligence": "Intelligence", "esprit": "Esprit", "presence": "Présence"
+      "titre": "Carac.",
+      "force": "Force",
+      "agilite": "Agilité",
+      "constitution": "Constitution",
+      "stamina": "Stamina",
+      "intelligence": "Intelligence",
+      "esprit": "Esprit",
+      "presence": "Présence"
     },
     "Talent": {
       "titre": "Talent",
-      "athletisme": "Athlétisme", "discretion": "Discrétion", "adresse": "Adresse", "acrobatie": "Acrobatie",
-      "investigation": "Investigation", "perception": "Perception", "instinct": "Instinct", "survie": "Survie",
-      "persuasion": "Persuasion", "tromperie": "Tromperie"
+      "athletisme": "Athlétisme",
+      "discretion": "Discrétion",
+      "adresse": "Adresse",
+      "acrobatie": "Acrobatie",
+      "investigation": "Investigation",
+      "perception": "Perception",
+      "instinct": "Instinct",
+      "survie": "Survie",
+      "persuasion": "Persuasion",
+      "tromperie": "Tromperie"
     },
     "Domaine": {
       "titre": "Domaine",
-      "biologie": "Biologie", "chimie": "Chimie", "physique": "Physique",
-      "mecanique": "Mécanique", "electronique": "Électronique", "informatique": "Informatique"
+      "biologie": "Biologie",
+      "chimie": "Chimie",
+      "physique": "Physique",
+      "mecanique": "Mécanique",
+      "electronique": "Électronique",
+      "informatique": "Informatique"
     },
     "Difficulte": {
       "titre": "Difficulté",
-      "facile": "Facile (80)", "normal": "Normal (100)", "dur": "Dur (120)",
-      "tresDur": "Très dur (140)", "presqueImpossible": "Presque impossible (160)"
+      "facile": "Facile (80)",
+      "normal": "Normal (100)",
+      "dur": "Dur (120)",
+      "tresDur": "Très dur (140)",
+      "presqueImpossible": "Presque impossible (160)"
     },
     "Famille": {
       "titre": "Famille",
-      "lames": "Lames", "contondantes": "Armes contondantes", "poing": "Armes de poing",
-      "epaule": "Armes d'épaule", "lourdes": "Armes lourdes et explosifs", "jet": "Armes de jet et arcs"
+      "lames": "Lames",
+      "contondantes": "Armes contondantes",
+      "poing": "Armes de poing",
+      "epaule": "Armes d'épaule",
+      "lourdes": "Armes lourdes et explosifs",
+      "jet": "Armes de jet et arcs"
     },
-    "Portee": { "titre": "Portée", "melee": "Corps à corps (Force)", "distance": "À distance (Agilité)" },
+    "Portee": {
+      "titre": "Portée",
+      "melee": "Corps à corps (Force)",
+      "distance": "À distance (Agilité)"
+    },
     "Degats": {
-      "titre": "Dégâts", "type": "Type de dégâts",
-      "perforant": "perforant", "tranchant": "tranchant", "contondant": "contondant", "feu": "feu", "froid": "froid",
-      "electrique": "électrique", "acide": "acide", "toxique": "toxique", "radiation": "radiation",
-      "sonique": "sonique", "necrose": "nécrose", "mental": "mental"
+      "titre": "Dégâts",
+      "type": "Type de dégâts",
+      "perforant": "perforant",
+      "tranchant": "tranchant",
+      "contondant": "contondant",
+      "feu": "feu",
+      "froid": "froid",
+      "electrique": "électrique",
+      "acide": "acide",
+      "toxique": "toxique",
+      "radiation": "radiation",
+      "sonique": "sonique",
+      "necrose": "nécrose",
+      "mental": "mental"
     },
-    "Reaction": { "eviter": "Éviter", "parer": "Parer", "encaisser": "Encaisser" },
+    "Reaction": {
+      "eviter": "Éviter",
+      "parer": "Parer",
+      "encaisser": "Encaisser"
+    },
     "Attaque": {
       "titre": "Attaque",
-      "legere": "Légère (2 d'endurance)", "normale": "Normale (3 d'endurance)", "lourde": "Lourde (5 d'endurance)"
+      "legere": "Légère (2 d'endurance)",
+      "normale": "Normale (3 d'endurance)",
+      "lourde": "Lourde (5 d'endurance)"
     },
     "Resultat": {
-      "reussi": "Réussi", "rate": "Raté", "touche": "Touché", "manque": "Manqué",
-      "critique": "Critique !", "superCritique": "Super critique !",
-      "catastrophe": "Catastrophe", "superCatastrophe": "Super catastrophe",
+      "reussi": "Réussi",
+      "rate": "Raté",
+      "touche": "Touché",
+      "manque": "Manqué",
+      "critique": "Critique !",
+      "superCritique": "Super critique !",
+      "catastrophe": "Catastrophe",
+      "superCatastrophe": "Super catastrophe",
       "sansCible": "À comparer avec l'Esquive de la cible"
     },
     "Jet": {
@@ -59,11 +183,32 @@
       "PasDeCible": "Aucune cible visée : vise un jeton (touche T) pour comparer avec son Esquive.",
       "Avantages": "Dés d'avantage",
       "AideAvantages": "+1 à +3 : un d10 en plus par avantage. −1 à −3 : un d10 en moins par désavantage.",
-      "Modificateur": "Modificateur"
+      "Modificateur": "Modificateur",
+      "Viser": "Viser",
+      "Mode": "Jet",
+      "Public": "public",
+      "Secret": "secret, pour le MJ",
+      "Aucun": "aucun",
+      "NAvantages": "+{n}D10 (avantage)",
+      "NDesavantages": "−{n}D10 (désavantage)",
+      "Contre": "contre",
+      "Chance": "Chances de réussite : {n} %",
+      "ChanceInconnue": "Chances : vise un jeton pour les connaître.",
+      "Sonne": "Sonné",
+      "CoutTitre": "Coût",
+      "Cout": "{n} d'endurance",
+      "Seuil": "Seuil",
+      "AlerteBras": "{zone} cassé : 1 dé de désavantage si tu t'en sers.",
+      "AlerteJambe": "{zone} cassée : bouger coûte double.",
+      "AlerteSM": "Santé mentale sous 25 % : 2 dés de désavantage.",
+      "AlertePortee": "Cible à {distance} cases, portée {portee} : 1 dé de désavantage."
     },
     "Monstre": {
-      "attaque": "Attaque principale", "vue": "Le voir (perte de santé mentale)",
-      "resistances": "Résistances et immunités", "faiblesses": "Faiblesses", "briques": "Briques"
+      "attaque": "Attaque principale",
+      "vue": "Le voir (perte de santé mentale)",
+      "resistances": "Résistances et immunités",
+      "faiblesses": "Faiblesses",
+      "briques": "Briques"
     },
     "Chat": {
       "Appliquer": "Appliquer les dégâts",
@@ -75,18 +220,64 @@
       "PareRate": "{nom} rate sa parade : {total} contre {attaque}.",
       "Degats": "{nom} perd {pertes} PV ({avant} → {apres}), armure retirée : {armure}.",
       "ArmureUsee": "{armure} est traversée et perd 1 (reste {valeur}).",
-      "Tiers": "Un tiers des PV ou plus d'un coup : 1d10 sur la table du corps, effet léger.",
       "ZeroPV": "{nom} tombe à 0 PV : inconscient. Jets de survie (Constitution contre 80) à chaque tour.",
       "Coche": "Talent coché pour la fin de mission.",
       "Critique": "Critique : dés de dégâts doublés, et 1d10 sur la table du corps (effet léger).",
       "SuperCritique": "Super critique : dés doublés, l'armure ne compte pas, et 1d10 sur la table du corps (effet grave).",
-      "Catastrophe": "Catastrophe : l'arme s'enraye (3 d'endurance pour la débloquer), on tombe, ou on fait du bruit."
+      "Catastrophe": "Catastrophe : l'arme s'enraye (3 d'endurance pour la débloquer), on tombe, ou on fait du bruit.",
+      "ZeroPVAgent": "{nom} tombe à 0 PV : inconscient. Jet de survie à chaque tour, Constitution contre {seuil}.",
+      "Saignements": "{nom} saigne : −{pertes} PV ({avant} → {apres}).",
+      "RappelSurvie": "{nom} est à terre : jet de survie (Constitution contre {seuil}), onglet 4 Corps.",
+      "ATerre": "{nom} est touché à terre : un échec au jet de survie.",
+      "ATerreCritique": "{nom} est touché à terre par un critique : deux échecs au jet de survie.",
+      "Mort": "Trois échecs : {nom} est mort.",
+      "Stable": "Trois réussites : {nom} est stable, toujours inconscient.",
+      "SeReleve": "96 à 100 : {nom} se relève à 1 PV.",
+      "DeuxEchecs": "1 à 5 : deux échecs d'un coup.",
+      "Survie": "Réussites {ok} · Échecs {ko}",
+      "PasDeSurvie": "Pas de jet de survie à faire.",
+      "Sonne": "Sonné : 1 dé de désavantage compté.",
+      "PlusSonne": "Il n'est plus sonné.",
+      "Visee": {
+        "tete": "Tête visée : +1d6 de dégâts, l'armure du torse ne compte pas.",
+        "bras": "Bras visé : la cible lâche ce qu'elle tient.",
+        "jambes": "Jambes visées : la cible paie double pour bouger."
+      },
+      "RaisonCritique": "Critique :",
+      "RaisonSuperCritique": "Super critique :",
+      "RaisonTiers": "Un tiers des PV d'un coup :",
+      "ZoneVisee": "la zone visée, {zone}.",
+      "ZoneD10": "1d10 = {d}, {zone}.",
+      "ZoneChoix": "1d10 = {d}, l'attaquant choisit la zone.",
+      "ZoneChoisie": "zone choisie, {zone}.",
+      "EffetLeger": "Effet léger : {effet}",
+      "EffetGrave": "Effet grave : {effet}",
+      "Soin": {
+        "bandage": "{nom} pose un bandage ({zone}) : saignement léger arrêté. Bandage {ou}, {cout} d'endurance.",
+        "garrot": "{nom} pose un garrot ({zone}) : saignement grave arrêté. Garrot {ou}, {cout} d'endurance."
+      },
+      "SaignementArrete": "Saignement grave arrêté ({zone}).",
+      "SaigneToujours": "Le saignement continue.",
+      "ProtheseReparee": "Prothèse réparée.",
+      "ProtheseToujours": "La prothèse reste abîmée.",
+      "TrousseReussie": "{nom} regagne {n} PV ({formule}) : {avant} → {apres}.",
+      "TrousseRatee": "Pas de nouvel essai de trousse sur ce blessé avant la prochaine scène.",
+      "InfectionRalentie": "Ralentie : le MJ repousse le compteur.",
+      "InfectionContinue": "L'infection suit son cours.",
+      "Force": "Jet forcé.",
+      "MalusSM": "Santé mentale sous 25 % : 2 dés de désavantage comptés.",
+      "Recharge": "{nom} recharge {arme} avec {munition} ({cout} d'endurance) : {balles} balles.",
+      "JaugeDepart": "Jauges de départ (1d50 + Agilité ÷ 2) :"
     },
     "Avis": {
       "PasAssezEndurance": "{nom} n'a que {reste} d'endurance : il en faut {cout} pour « {raison} ».",
       "PlusDeBalles": "{arme} n'a plus de balles : il faut recharger (2 d'endurance).",
       "CibleIntrouvable": "La cible de cette attaque n'existe plus.",
-      "PasProprietaire": "Seul le MJ ou le joueur de {nom} peut faire ça."
+      "PasProprietaire": "Seul le MJ ou le joueur de {nom} peut faire ça.",
+      "ChoixAttaquant": "C'est à l'attaquant (ou au MJ) de choisir la zone.",
+      "TropLoin": "{arme} : cible à {distance} cases, plus du double de la portée ({portee}).",
+      "PasDeMunition": "Pas de munition de calibre {calibre} dans les poches pour {arme}. Range-la d'abord dans les poches.",
+      "ChoisirAgent": "Choisis ton agent : contrôle son jeton, ou associe-le à ton compte."
     },
     "Aide": {
       "Caracs": "Clique sur un nom pour lancer la caractéristique seule (quand aucun talent ne colle).",
@@ -99,21 +290,60 @@
       "ClasseTexte": "Pour l'instant, la classe, les dons et les techniques sont écrits ici ; le MJ applique leurs effets à la main.",
       "DonsExemple": "Secouriste : soigner avec du matériel rend 1d6 PV de plus et coûte 1 d'endurance de moins.",
       "TechniquesExemple": "Niveau 3 : Savoir des entités…",
-      "Notes": "En attendant l'étape 2 : blessures, fêlures et phobies se notent ici.",
-      "BlessuresExemple": "Bras gauche : fracture. Phobie : le noir. Fêlure : peureux.",
+      "Couts": "Attaque légère 2 · normale 3 · lourde 5 · recharger 2 · sortir un objet à portée 1 · fouiller le sac 4 · soigner ou calmer 3 · se déplacer 1 pour 3 m.",
+      "BlessuresExemple": "Fêlure : peureux. Phobie : le noir.",
       "Categorie": "Changer la catégorie remplit les valeurs de départ (PV, Esquive, attaque, dégâts, endurance). Tu peux ensuite tout modifier.",
       "ResistancesExemple": "froid (moitié)",
       "FaiblessesExemple": "argent (double)",
       "BriquesExemple": "Régénération : 2 PV par tour, sauf après du feu. Repaire.",
       "ArmesMonstre": "Facultatif : l'attaque principale suffit pour la plupart des monstres.",
       "Arme": "Dégâts : le dé de l'arme (par exemple 1d8, ou 2d6 pour une arme militaire). Au corps à corps, Force ÷ 10 s'ajoute tout seul.",
-      "Armure": "Armure : ce qu'elle retire à chaque coup ; elle perd 1 quand un coup la traverse. Esquive : +10 bouclier, +5 protections souples, −10 armure lourde."
+      "Armure": "Armure : ce qu'elle retire à chaque coup ; elle perd 1 quand un coup la traverse. Esquive : +10 bouclier, +5 protections souples, −10 armure lourde.",
+      "Objet": "Les objets du même nom s'empilent jusqu'à la pile maximale. Un objet de mission reste sur l'agent. Un accessoire posé sur une arme s'y monte.",
+      "Forme": "Forme : « # » pour une case, lignes séparées par des virgules : « ##,#. » fait un L. Cases dans les poches : 0 s'il n'y va pas."
     },
-
     "PV": "PV",
-    "SM": "Santé mentale",
+    "SM": {
+      "Titre": "Santé mentale",
+      "Endurci": "Endurci à la {famille} : la perte tombe à 1.",
+      "SEndurcit": "{nom} s'endurcit à la {famille} : ces pertes ne seront plus que de 1, mais sa Présence perd 5.",
+      "Perte": "{nom} perd {n} de santé mentale ({avant} → {apres}). {raison}",
+      "Palier": "{nom} passe sous {palier} % de santé mentale : une fêlure.",
+      "PerdControle": "{nom} perd le contrôle ({raison}) : 1d100 = {d}, risque {risque} %.",
+      "SansFelure": "Sans fêlure : il se fige jusqu'à son prochain tour.",
+      "CriseZero": "{nom} tombe à 0 de santé mentale : crise. Jet d'Esprit dur (120).",
+      "CriseChoc": "{nom} perd un tiers de sa santé mentale d'un coup : crise. Jet d'Esprit dur (120).",
+      "BoutonCrise": "Jet de crise",
+      "Crise": "Crise",
+      "SeReprend": "{nom} se reprend et récupère {n} de santé mentale.",
+      "Craque": "{nom} craque.",
+      "Suite": {
+        "phobie": "Suite : une phobie, au choix du MJ.",
+        "manie": "Suite : une manie, au choix du MJ."
+      },
+      "Voir": "Voir : {nom}",
+      "VuReussi": "Réussi : la moitié de {formule} ({total}), soit {perte}.",
+      "VuRate": "Raté : {formule} = {perte}.",
+      "Apparait": "Il apparaît : jets de santé mentale",
+      "CarteVue": "{nom} apparaît. Chaque agent qui le voit lance Esprit : raté, il perd {formule} de santé mentale ; réussi, la moitié.",
+      "BoutonVue": "Jet d'Esprit",
+      "PerteTitre": "Perte de santé mentale",
+      "Famille": "Famille",
+      "Formule": "Perte",
+      "Raison": "Ce qui arrive",
+      "AidePerte": "Violence : blesser gravement 1d4, tuer 1d6, voir un massacre 1d8. Impuissance : de 1d4 à 1d8. Le surnaturel passe par le bouton de la fiche de l'entité.",
+      "PerteBouton": "Perte de santé mentale",
+      "Aide": "Chaque palier franchi (75, 50, 25 %) donne une fêlure. Sous 50 %, chaque perte ou blessure grave peut faire perdre le contrôle ; sous 25 %, 2 dés de désavantage partout. À 0, ou en perdant un tiers d'un coup : une crise.",
+      "AucuneFelure": "Aucune fêlure.",
+      "EndurciA": "Endurci :",
+      "SansControleCourt": "Sans contrôle :",
+      "Soignee": "Soignée à la base",
+      "Declencheur": {
+        "blessure": "blessure grave",
+        "perte": "perte de santé mentale"
+      }
+    },
     "Endurance": "Endurance",
-    "DEndurance": "d'endurance",
     "Fatigue": "Fatigue",
     "AuxJets": "aux jets",
     "AuJet": "au jet",
@@ -121,6 +351,14 @@
     "ChangerImage": "Changer l'image",
     "Nom": "Nom",
     "Niveau": "niveau",
+    "NiveauTitre": "Niveau",
+    "Matricule": "Matricule",
+    "Identite": "Identité",
+    "Etat": "État",
+    "Onglets": "Onglets de la fiche",
+    "Arme": "Arme",
+    "END": "END",
+    "CoutsEndurance": "Coûts en endurance",
     "Caracteristiques": "Caractéristiques",
     "ValeursCalculees": "Valeurs calculées",
     "Esquive": "Esquive",
@@ -159,11 +397,370 @@
     "BonusEsquive": "Bonus d'Esquive",
     "Dons": "Dons",
     "Techniques": "Techniques et améliorations",
-    "Blessures": "Blessures, fêlures, phobies",
+    "Blessures": "Fêlures, phobies, manies",
     "Notes": "Notes",
     "Categorie": "Catégorie",
     "Combat": "Combat",
     "Quantite": "Quantité",
-    "Description": "Description"
+    "Description": "Description",
+    "Visee": {
+      "aucune": "aucune zone",
+      "jambes": "les jambes",
+      "bras": "les bras",
+      "tete": "la tête"
+    },
+    "Zone": {
+      "tete": "Tête",
+      "torse": "Torse",
+      "brasG": "Bras gauche",
+      "brasD": "Bras droit",
+      "jambeG": "Jambe gauche",
+      "jambeD": "Jambe droite"
+    },
+    "Saigne": {
+      "aucun": "aucun",
+      "leger": "léger (1 PV par tour)",
+      "grave": "grave (1d6 PV par tour)"
+    },
+    "Prothese": {
+      "aucune": "aucune",
+      "technologique": "Technologique",
+      "surnaturelle": "Surnaturelle"
+    },
+    "Corps": {
+      "Silhouette": "Le corps de l'agent, vu de face",
+      "D": "D",
+      "G": "G",
+      "VueDeFace": "vue de face",
+      "Zones": "Zones · 1D10",
+      "AuChoix": "au choix de l'attaquant",
+      "Zone": "Zone",
+      "ZoneAucune": "—",
+      "Modifier": "Modifier l'état à la main",
+      "Champ": {
+        "sonne": "Sonné",
+        "fracture": "Fracture",
+        "perdu": "Membre perdu",
+        "saigne": "Saignement",
+        "prothese": "Prothèse",
+        "abime": "Prothèse abîmée"
+      },
+      "Etat": {
+        "intact": "intact",
+        "intactF": "intacte",
+        "perdu": "perdu",
+        "perduF": "perdue",
+        "sonne": "sonné",
+        "sonneF": "sonnée",
+        "fracture": "fracture",
+        "saigne": "saigne",
+        "saigneGrave": "saigne (grave)",
+        "prothese": "prothèse",
+        "protheseAbimee": "prothèse abîmée"
+      },
+      "Detail": {
+        "prothese": "Prothèse {type} : elle ne saigne pas et ne casse pas. Un effet grave l'abîme ; on la répare en Mécanique.",
+        "perdu": {
+          "bras": "Bras perdu. Une prothèse technologique ou surnaturelle peut le remplacer (entre deux missions).",
+          "jambe": "Jambe perdue. Une prothèse technologique ou surnaturelle peut la remplacer (entre deux missions)."
+        },
+        "fracture": {
+          "bras": "Fracture : 1 dé de désavantage avec ce bras. Une blessure grave de plus et il est perdu.",
+          "jambe": "Fracture : bouger coûte double. Une blessure grave de plus et elle est perdue."
+        },
+        "sonne": "Sonné : 1 dé de désavantage au prochain jet (la fenêtre de jet le compte toute seule).",
+        "saigne": "Saignement léger : 1 PV par tour. Un bandage l'arrête.",
+        "saigneGrave": "Saignement grave : 1d6 PV par tour. Un jet de Biologie l'arrête.",
+        "saigneGraveMembre": "Saignement grave : 1d6 PV par tour. Un garrot ou un jet de Biologie l'arrête."
+      },
+      "Table": "Table : critique → {leger} · super critique → {grave}.",
+      "Effets": {
+        "tete": {
+          "leger": "sonné, 1 dé de désavantage au prochain jet",
+          "grave": "assommé, sa jauge retombe à 0"
+        },
+        "torse": {
+          "leger": "saignement léger",
+          "grave": "saignement grave"
+        },
+        "bras": {
+          "leger": "lâche ce qu'il tient",
+          "grave": "fracture (perdu s'il était déjà cassé)"
+        },
+        "jambe": {
+          "leger": "tombe",
+          "grave": "fracture (perdue si elle était déjà cassée)"
+        }
+      },
+      "Action": {
+        "bandage": "Bandage",
+        "garrot": "Garrot",
+        "biologie": "Biologie",
+        "reparer": "Réparer",
+        "trousse": "Trousse de soins",
+        "ralentir": "Ralentir",
+        "infection": "Ajouter une infection"
+      },
+      "PasDe": {
+        "bandage": "Pas de bandage dans les poches ni le sac.",
+        "garrot": "Pas de garrot dans les poches ni le sac.",
+        "trousse": "Pas de trousse de soins dans les poches ni le sac."
+      },
+      "DesPoches": "pris dans les poches",
+      "DuSac": "cherché dans le sac",
+      "Fait": "Fait : {cout} d'endurance.",
+      "Saignements": "Saignements",
+      "SaigneLegerTour": "léger · 1 PV par tour",
+      "SaigneGraveTour": "grave · 1d6 par tour",
+      "AucunSaignement": "Aucun saignement.",
+      "A0PV": "À 0 PV",
+      "JetSurvie": "Jet de survie",
+      "Survie": "Survie",
+      "Reussites": "Réussites",
+      "Echecs": "Échecs",
+      "Mort": "Trois échecs : mort.",
+      "Stable": "Trois réussites : stable, toujours inconscient.",
+      "Debout": "Debout. À 0 PV : jet de Constitution à chaque tour, contre",
+      "Soins": "Soins",
+      "Trousse": "Trousse de soins sur {nom}",
+      "AideTrousse": "Jet de Biologie : 1d6 PV, 2d6 sur un critique. Vise le jeton d'un allié pour le soigner, sinon tu te soignes. Une fois par blessé et par scène.",
+      "Infections": "Infections",
+      "Infection": "Infection",
+      "NouvelleInfection": "Morsure",
+      "Heures": "Heures restantes",
+      "AucuneInfection": "Aucune infection.",
+      "Ralentir": "Ralentir : {nom}",
+      "Dur": "Dur",
+      "AideRalentir": "Biologie dure (120)",
+      "Aide": "Les coups critiques et les grosses pertes changent ces états tout seuls, depuis le chat. Les saignements coulent au début de chacun de tes tours.",
+      "AucuneBlessure": "Aucune blessure.",
+      "VoirDetail": "Le détail dans l'onglet 4 Corps",
+      "Drapeau": {
+        "sonne": "SONNÉ",
+        "saigne": "SAIGNE",
+        "aTerre": "À TERRE",
+        "mort": "MORT"
+      },
+      "Normal": "Normal"
+    },
+    "Sac": {
+      "sacoche": "Sacoche 6×4",
+      "sacADos": "Sac à dos 8×5",
+      "grandSac": "Grand sac 10×6",
+      "Poches": "Poches",
+      "Sac": "Sac",
+      "Poids": "Poids",
+      "Surcharge": "Surcharge de",
+      "ALaJauge": "à la jauge de tour.",
+      "Drapeau": "SURCHARGE −{n}",
+      "HorsGrille": "Sur soi, hors du sac",
+      "Porte": "porté",
+      "ARanger": "à ranger",
+      "RienHors": "Rien hors du sac.",
+      "APortee": "À portée (poches)",
+      "PochesVides": "Poches vides.",
+      "Objet": "Objet",
+      "Choisir": "Clique sur un objet pour le voir. Fais-le glisser pour le ranger.",
+      "Cases": "{n} case(s)",
+      "Kg": "{n} kg",
+      "PileDe": "pile de {n}",
+      "PasDansPoches": "trop gros pour les poches",
+      "Accessoires": "accessoires : {liste}",
+      "Lieu": {
+        "aucun": "sur soi",
+        "poches": "poches",
+        "sac": "sac",
+        "coffre": "coffre"
+      },
+      "Action": {
+        "tourner": "Tourner",
+        "separer": "Séparer",
+        "demonter": "Démonter",
+        "sortir": "Sortir",
+        "ranger": "Ranger",
+        "ouvrir": "Fiche"
+      },
+      "Aide": "Glisser pour ranger · R ou clic droit pour tourner, même en portant l'objet · flèches pour déplacer l'objet choisi · un objet posé sur le même s'empile · un accessoire posé sur une arme s'y monte · le glisser marche aussi vers un coffre ouvert.",
+      "PoserIci": "Pose l'objet dans les poches, le sac ou un coffre.",
+      "tropGros": "Trop gros pour les poches.",
+      "depasse": "Ça dépasse.",
+      "prise": "La place est prise.",
+      "Mission": "Un objet de mission reste sur l'agent.",
+      "PasProprietaire": "Il faut pouvoir modifier les deux fiches.",
+      "Sorti": "Sorti du sac : {nom}.",
+      "Range": "Rangé : {nom}.",
+      "Empile": "Empilé : {nom} ×{n}.",
+      "Monte": "{accessoire} monté sur {arme}.",
+      "DansCoffre": "Rangé dans {coffre} : {nom}.",
+      "Pris": "Pris : {nom}.",
+      "PlusDePlace": "Plus de place dans les poches ni le sac.",
+      "PasDeRotation": "Dans les poches, les objets ne se tournent pas.",
+      "PasLaPlaceTourner": "Pas la place pour le tourner ici.",
+      "Separe": "Un {nom} mis à part.",
+      "Demonte": "{accessoire} démonté de {arme}."
+    },
+    "Poches": {
+      "base": "Poches de base 4×2",
+      "gilet": "Gilet tactique 5×2",
+      "harnais": "Harnais de combat 6×2"
+    },
+    "CategorieObjet": {
+      "divers": "Divers",
+      "arme": "Arme",
+      "munition": "Munition",
+      "soin": "Soin",
+      "gadget": "Gadget",
+      "protection": "Protection",
+      "mission": "Mission",
+      "anomalie": "Anomalie"
+    },
+    "Usage": {
+      "aucun": "aucun",
+      "bandage": "Bandage (saignement léger)",
+      "garrot": "Garrot (saignement grave d'un membre)",
+      "trousse": "Trousse de soins"
+    },
+    "Accessoire": {
+      "aucun": "aucun",
+      "silencieux": "Silencieux (bruit −3)",
+      "lunette": "Lunette",
+      "lampe": "Lampe",
+      "chargeurLong": "Chargeur long (balles ×2)"
+    },
+    "Objet": {
+      "Pile": "Pile maximale",
+      "Categorie": "Catégorie",
+      "Usage": "Sert à soigner",
+      "Accessoire": "Accessoire d'arme",
+      "Poids": "Poids (kg)",
+      "Forme": "Forme dans le sac",
+      "Poches": "Cases dans les poches",
+      "Portee": "Portée (cases, 0 : sans limite)",
+      "Calibre": "Calibre",
+      "CoutRecharge": "Recharger (endurance)"
+    },
+    "Coffre": {
+      "Titre": "Coffre",
+      "HorsFiche": "hors de la fiche",
+      "Colonnes": "Colonnes",
+      "Lignes": "Lignes",
+      "HorsGrille": "Hors de la grille",
+      "Description": "Où il est, ce qu'il garde…",
+      "Aide": "Fais glisser un objet entre le sac d'un agent et ce coffre. Ce qu'il contient ne compte pas dans le poids de l'agent."
+    },
+    "Effet": {
+      "sonne": "{nom} est sonné : 1 dé de désavantage à son prochain jet.",
+      "assomme": "{nom} est assommé : sa jauge de tour retombe à 0.",
+      "saignementLeger": "{nom} saigne (torse) : 1 PV par tour.",
+      "saignementGrave": "{nom} saigne gravement (torse) : 1d6 PV par tour.",
+      "lache": "{nom} lâche ce qu'il tient ({zone}).",
+      "tombe": "{nom} tombe ({zone}).",
+      "fracture": "{nom} a une fracture : {zone}.",
+      "membrePerdu": "Membre déjà cassé ({zone}) : {nom} le perd, saignement grave.",
+      "protheseAbimee": "La prothèse de {nom} est abîmée ({zone}).",
+      "protheseEncaisse": "La prothèse de {nom} encaisse, sans autre effet.",
+      "absent": "Plus de membre à cet endroit : pas d'effet de zone."
+    },
+    "EffetCible": {
+      "tete": {
+        "leger": "{nom} est sonné : 1 dé de désavantage à son prochain jet.",
+        "grave": "{nom} est assommé : sa jauge de tour retombe à 0."
+      },
+      "torse": {
+        "leger": "{nom} saigne : 1 PV par tour.",
+        "grave": "{nom} saigne gravement : 1d6 PV par tour."
+      },
+      "bras": {
+        "leger": "{nom} lâche ce qu'il tient ({zone}).",
+        "grave": "{nom} a une fracture ({zone}) : 1 dé de désavantage avec ce bras."
+      },
+      "jambe": {
+        "leger": "{nom} tombe ({zone}).",
+        "grave": "{nom} a une fracture ({zone}) : bouger coûte double."
+      }
+    },
+    "Felure": {
+      "paranoiaque": {
+        "nom": "Paranoïaque",
+        "effet": "refuse les soins et l'aide.",
+        "sansControle": "attaque l'allié le plus proche."
+      },
+      "egoiste": {
+        "nom": "Égoïste",
+        "effet": "ne prête et ne donne rien.",
+        "sansControle": "se met à l'abri et passe son tour."
+      },
+      "defaitiste": {
+        "nom": "Défaitiste",
+        "effet": "ne peut plus forcer un jet.",
+        "sansControle": "lâche ce qu'il tient."
+      },
+      "peureux": {
+        "nom": "Peureux",
+        "effet": "1 dé de désavantage contre l'entité.",
+        "sansControle": "fuit aussi loin que possible."
+      },
+      "cruel": {
+        "nom": "Cruel",
+        "effet": "au début de chaque combat, ses alliés proches perdent 1 de santé mentale.",
+        "sansControle": "insulte ses alliés : 1d4 de perte chacun."
+      },
+      "violent": {
+        "nom": "Violent",
+        "effet": "ne peut ni capturer ni épargner.",
+        "sansControle": "frappe la cible la plus proche, alliée ou non."
+      },
+      "temeraire": {
+        "nom": "Téméraire",
+        "effet": "refuse de se mettre à couvert.",
+        "sansControle": "fonce sur l'ennemi le plus dangereux."
+      },
+      "muet": {
+        "nom": "Muet",
+        "effet": "ne parle plus : ni Persuasion ni aide à voix haute.",
+        "sansControle": "se fige."
+      },
+      "obsede": {
+        "nom": "Obsédé",
+        "effet": "doit toucher chaque objet anormal.",
+        "sansControle": "marche vers l'entité."
+      },
+      "hallucine": {
+        "nom": "Halluciné",
+        "effet": "voit un ennemi de trop.",
+        "sansControle": "attaque le vide et dépense ses balles."
+      }
+    },
+    "SMFamille": {
+      "surnaturel": "Surnaturel",
+      "violence": "Violence",
+      "impuissance": "Impuissance",
+      "autre": "Autre"
+    },
+    "Forcer": {
+      "Bouton": "Forcer",
+      "Titre": "Forcer : {label}",
+      "Nom": "Forcer un jet",
+      "Texte": "Forcer ce jet coûte {prix}. On relance avec les mêmes choix, et on ne pourra plus le forcer.",
+      "Pire": "Le MJ annonce d'abord ce qui arrive si ça rate.",
+      "CoutEndurance": "{n} d'endurance (ou dix minutes hors combat)",
+      "CoutSM": "{n} de santé mentale",
+      "Defaitiste": "Défaitiste : il ne peut plus forcer un jet."
+    },
+    "FinMission": {
+      "Bouton": "Fin de mission",
+      "Titre": "Fin de mission pour {nom}",
+      "Monte": "{talent} : 1d100 = {d} > {seuil}, +{gain}, bonus {bonus}.",
+      "Reste": "{talent} : 1d100 = {d}, il fallait plus de {seuil}.",
+      "RienCoche": "Aucun talent coché.",
+      "Repos": "Chutes et jets forcés remis à zéro, PV, endurance et fatigue récupérés.",
+      "Confirmer": "Fin de mission pour {nom} : jets de progression des talents cochés, puis repos complet. Les blessures du corps restent à soigner.",
+      "Aide": "Jets de progression des talents et domaines cochés (au-dessus du double du bonus : +1d6), puis remise à zéro des chutes et des jets forcés, et repos complet. Fractures et membres perdus restent : ils se soignent entre deux missions."
+    },
+    "Recharger": "Recharger {arme}",
+    "RechargerCourt": "RECH.",
+    "AideRecharger": "Recharger avec une munition du même calibre, prise dans les poches",
+    "BonusInitiative": "Bonus d'initiative (Vigilant +20)",
+    "SanteMentale": "Santé mentale"
   }
 }

@@ -1,81 +1,88 @@
 <section class="tab {{tab.cssClass}}" data-group="primary" data-tab="combat">
-  <div class="colonnes">
+  <h3 class="titre">{{localize "ATLAS.Armes"}}</h3>
+  <div class="tableau armes">
+    <div class="ligne entete"><span>{{localize "ATLAS.Arme"}}</span><span>{{localize "ATLAS.Degats.titre"}}</span><span>{{localize "ATLAS.Attaque.titre"}}</span><span>{{localize "ATLAS.Balles"}}</span><span></span></div>
+    {{#each armes}}
+    <div class="ligne" data-item-id="{{id}}">
+      <button type="button" class="jet" data-action="attaque" data-ligne="arme-{{id}}">{{nom}} <small>{{famille}}, {{localize "ATLAS.Bruit"}} {{bruit}}{{#if distance}}, {{distance}} {{localize "ATLAS.Cases"}}{{/if}}</small></button>
+      <span>{{degats}} <small>{{type}}</small></span>
+      <span>{{attaque}}{{#if maitrisee}} <small>+{{@root.system.maitrise}}</small>{{/if}}</span>
+      <span>{{#if munitions.max}}{{munitions.value}}/{{munitions.capacite}} <a data-action="recharger" data-tooltip="{{localize 'ATLAS.AideRecharger'}}">{{localize "ATLAS.RechargerCourt"}}</a>{{else}}–{{/if}}</span>
+      <span class="outils">
+        <a data-action="editerObjet" data-tooltip="{{localize 'ATLAS.Modifier'}}" aria-label="{{localize 'ATLAS.Modifier'}}"><i class="fa-solid fa-pen" inert></i></a>
+        <a data-action="supprimerObjet" data-tooltip="{{localize 'ATLAS.Supprimer'}}" aria-label="{{localize 'ATLAS.Supprimer'}}"><i class="fa-solid fa-xmark" inert></i></a>
+      </span>
+    </div>
+    {{else}}
+    <p class="vide">{{localize "ATLAS.AucuneArme"}}</p>
+    {{/each}}
+  </div>
+  <div class="actions"><button type="button" data-action="creerObjet" data-type="arme">{{localize "ATLAS.Nouveau.arme"}}</button></div>
+  <p class="aide">{{localize "ATLAS.Aide.Armes"}}</p>
+
+  <div class="cols">
     <div>
-      <h3>{{localize "ATLAS.Reactions"}}</h3>
-      <p class="aide">{{localize "ATLAS.Aide.Reactions"}}</p>
-      <div class="cases">
+      <h3 class="titre">{{localize "ATLAS.Reactions"}}</h3>
+      <div class="lignes">
         {{#each reactions}}
-        <label><input type="checkbox" name="system.reactions" value="{{k}}" {{checked on}}> {{localize label}}</label>
+        <label class="ligne"><span><input type="checkbox" name="system.reactions" value="{{k}}" {{checked on}}> {{localize label}}</span><span>{{cout}} {{localize "ATLAS.END"}}</span></label>
         {{/each}}
       </div>
+      <p class="aide">{{localize "ATLAS.Aide.Reactions"}}</p>
     </div>
     <div>
-      <h3>{{localize "ATLAS.FamillesMaitrisees"}}</h3>
-      <p class="aide">{{localize "ATLAS.Aide.Familles"}}</p>
-      <div class="cases">
+      <h3 class="titre">{{localize "ATLAS.FamillesMaitrisees"}}</h3>
+      <div class="lignes">
         {{#each familles}}
-        <label><input type="checkbox" name="system.familles" value="{{k}}" {{checked on}}> {{localize label}}</label>
+        <label class="ligne"><span><input type="checkbox" name="system.familles" value="{{k}}" {{checked on}}> {{localize label}}</span></label>
         {{/each}}
       </div>
+      <p class="aide">{{localize "ATLAS.Aide.Familles"}}</p>
     </div>
   </div>
 
-  <h3>{{localize "ATLAS.Armes"}} <button type="button" class="ajouter" data-action="creerObjet" data-type="arme"><i class="fa-solid fa-plus" inert></i> {{localize "ATLAS.Ajouter"}}</button></h3>
-  <p class="aide">{{localize "ATLAS.Aide.Armes"}}</p>
-  <ul class="objets">
-    {{#each armes}}
-    <li data-item-id="{{id}}">
-      <img src="{{img}}" alt="">
-      <button type="button" class="jet" data-action="attaque" data-tooltip="{{localize 'ATLAS.Attaquer'}}"><i class="fa-solid fa-crosshairs" inert></i> {{nom}}</button>
-      <span>{{degats}} {{type}}</span>
-      <span>{{famille}}{{#if maitrisee}} <b class="ok">+{{@root.system.maitrise}}</b>{{/if}}</span>
-      <span>{{localize "ATLAS.Bruit"}} {{bruit}}</span>
-      <span>{{#if munitions.max}}{{munitions.value}} / {{munitions.max}}{{/if}}</span>
-      <span class="outils">
-        <a data-action="editerObjet" data-tooltip="{{localize 'ATLAS.Modifier'}}"><i class="fa-solid fa-pen" inert></i></a>
-        <a data-action="supprimerObjet" data-tooltip="{{localize 'ATLAS.Supprimer'}}"><i class="fa-solid fa-trash" inert></i></a>
-      </span>
-    </li>
-    {{else}}
-    <li class="vide">{{localize "ATLAS.AucuneArme"}}</li>
-    {{/each}}
-  </ul>
-
-  <h3>{{localize "ATLAS.Armures"}} <button type="button" class="ajouter" data-action="creerObjet" data-type="armure"><i class="fa-solid fa-plus" inert></i> {{localize "ATLAS.Ajouter"}}</button></h3>
-  <ul class="objets">
+  <h3 class="titre">{{localize "ATLAS.Armures"}}</h3>
+  <div class="tableau armures">
     {{#each armures}}
-    <li data-item-id="{{id}}">
-      <img src="{{img}}" alt="">
-      <span class="nom-objet">{{name}}</span>
-      <span>{{localize "ATLAS.Armure"}} {{system.valeur.value}} / {{system.valeur.max}}</span>
+    <div class="ligne" data-item-id="{{id}}">
+      <span>{{name}}</span>
+      <span>{{localize "ATLAS.Armure"}} {{system.valeur.value}}/{{system.valeur.max}}</span>
       <span>{{localize "ATLAS.Esquive"}} {{#if system.esquive}}{{system.esquive}}{{else}}0{{/if}}</span>
-      <span><a data-action="equiper">{{#if system.equipee}}<i class="fa-solid fa-shirt" inert></i> {{localize "ATLAS.Equipee"}}{{else}}<i class="fa-regular fa-circle" inert></i> {{localize "ATLAS.Rangee"}}{{/if}}</a></span>
-      <span></span>
+      <span><a data-action="equiper" class="case{{#if system.equipee}} on{{/if}}"> {{#if system.equipee}}{{localize "ATLAS.Equipee"}}{{else}}{{localize "ATLAS.Rangee"}}{{/if}}</a></span>
       <span class="outils">
-        <a data-action="editerObjet" data-tooltip="{{localize 'ATLAS.Modifier'}}"><i class="fa-solid fa-pen" inert></i></a>
-        <a data-action="supprimerObjet" data-tooltip="{{localize 'ATLAS.Supprimer'}}"><i class="fa-solid fa-trash" inert></i></a>
+        <a data-action="editerObjet" data-tooltip="{{localize 'ATLAS.Modifier'}}" aria-label="{{localize 'ATLAS.Modifier'}}"><i class="fa-solid fa-pen" inert></i></a>
+        <a data-action="supprimerObjet" data-tooltip="{{localize 'ATLAS.Supprimer'}}" aria-label="{{localize 'ATLAS.Supprimer'}}"><i class="fa-solid fa-xmark" inert></i></a>
       </span>
-    </li>
+    </div>
     {{else}}
-    <li class="vide">{{localize "ATLAS.AucuneArmure"}}</li>
+    <p class="vide">{{localize "ATLAS.AucuneArmure"}}</p>
     {{/each}}
-  </ul>
+  </div>
+  <div class="actions"><button type="button" data-action="creerObjet" data-type="armure">{{localize "ATLAS.Nouveau.armure"}}</button></div>
 
-  <h3>{{localize "ATLAS.Objets"}} <button type="button" class="ajouter" data-action="creerObjet" data-type="objet"><i class="fa-solid fa-plus" inert></i> {{localize "ATLAS.Ajouter"}}</button></h3>
-  <ul class="objets">
+  <h3 class="titre">{{localize "ATLAS.Objets"}}</h3>
+  <div class="tableau objets">
     {{#each objets}}
-    <li data-item-id="{{id}}">
-      <img src="{{img}}" alt="">
-      <span class="nom-objet">{{name}}</span>
-      <span>× {{system.quantite}}</span>
-      <span></span><span></span><span></span>
+    <div class="ligne" data-item-id="{{id}}">
+      <span>{{name}}</span>
+      <span>×{{system.quantite}}</span>
       <span class="outils">
-        <a data-action="editerObjet" data-tooltip="{{localize 'ATLAS.Modifier'}}"><i class="fa-solid fa-pen" inert></i></a>
-        <a data-action="supprimerObjet" data-tooltip="{{localize 'ATLAS.Supprimer'}}"><i class="fa-solid fa-trash" inert></i></a>
+        <a data-action="editerObjet" data-tooltip="{{localize 'ATLAS.Modifier'}}" aria-label="{{localize 'ATLAS.Modifier'}}"><i class="fa-solid fa-pen" inert></i></a>
+        <a data-action="supprimerObjet" data-tooltip="{{localize 'ATLAS.Supprimer'}}" aria-label="{{localize 'ATLAS.Supprimer'}}"><i class="fa-solid fa-xmark" inert></i></a>
       </span>
-    </li>
+    </div>
     {{else}}
-    <li class="vide">{{localize "ATLAS.AucunObjet"}}</li>
+    <p class="vide">{{localize "ATLAS.AucunObjet"}}</p>
     {{/each}}
-  </ul>
+  </div>
+  <div class="actions"><button type="button" data-action="creerObjet" data-type="objet">{{localize "ATLAS.Nouveau.objet"}}</button></div>
+
+  <h3 class="titre">{{localize "ATLAS.Sac.APortee"}}</h3>
+  <div class="lignes">
+    {{#each enPoches}}<div class="ligne"><span>{{nom}}</span><span>{{#if (gt quantite 1)}}×{{quantite}}{{/if}}</span></div>
+    {{else}}<p class="texte">{{localize "ATLAS.Sac.PochesVides"}}</p>{{/each}}
+  </div>
+
+  <h3 class="titre">{{localize "ATLAS.CoutsEndurance"}}</h3>
+  <p class="texte">{{localize "ATLAS.Aide.Couts"}}</p>
 </section>

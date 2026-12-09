@@ -1,0 +1,28 @@
+<div class="coffre-ecran">
+  <p class="bandeau"><span>{{localize "ATLAS.Coffre.Titre"}} · {{actor.name}}</span><span>{{localize "ATLAS.Coffre.HorsFiche"}}</span></p>
+  <div class="coffre-corps">
+    <div>
+      <div class="plateau" data-plateau="coffre" data-acteur="{{plateau.acteur}}" style="--cols: {{plateau.cols}}; --rows: {{plateau.rows}}">{{{plateau.html}}}</div>
+      {{#if isGM}}
+      <p class="taille">
+        <label>{{localize "ATLAS.Coffre.Colonnes"}} <input type="number" name="system.cols" value="{{system.cols}}" min="1" max="20"></label>
+        <label>{{localize "ATLAS.Coffre.Lignes"}} <input type="number" name="system.rows" value="{{system.rows}}" min="1" max="20"></label>
+      </p>
+      {{/if}}
+    </div>
+    <div>
+      {{> "systems/atlas/templates/partials/detail-objet.hbs" detail=detail}}
+      {{#if horsGrille.length}}
+      <p class="etiquette">{{localize "ATLAS.Coffre.HorsGrille"}}</p>
+      <div class="lignes hors-grille" data-plateau="" data-acteur="{{actor.uuid}}">
+        {{#each horsGrille}}
+        <div class="ligne" data-item-id="{{id}}"><button type="button" class="glisser" data-glisser data-action="objet" data-op="choisir" data-item-id="{{id}}">{{nom}}</button>
+          <a data-action="objet" data-op="ranger" data-item-id="{{id}}">{{localize "ATLAS.Sac.Action.ranger"}}</a></div>
+        {{/each}}
+      </div>
+      {{/if}}
+      <textarea name="system.description" rows="3" placeholder="{{localize 'ATLAS.Coffre.Description'}}" aria-label="{{localize 'ATLAS.Description'}}">{{system.description}}</textarea>
+    </div>
+  </div>
+  <p class="statut" role="status" aria-live="polite"></p>
+</div>

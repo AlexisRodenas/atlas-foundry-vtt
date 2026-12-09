@@ -1,29 +1,53 @@
 <section class="tab {{tab.cssClass}}" data-group="primary" data-tab="agent">
-  <div class="colonnes">
+  <div class="cols">
     <div>
-      <h3>{{localize "ATLAS.Caracteristiques"}}</h3>
-      <p class="aide">{{localize "ATLAS.Aide.Caracs"}}</p>
+      <h3 class="titre">{{localize "ATLAS.Caracteristiques"}}</h3>
       <ul class="lignes">
         {{#each caracs}}
-        <li>
-          <button type="button" class="jet" data-action="jetCarac" data-carac="{{k}}"><i class="fa-solid fa-dice-d20" inert></i> {{localize label}}</button>
+        <li class="ligne">
+          <button type="button" class="jet" data-action="jetCarac" data-carac="{{k}}" data-ligne="carac-{{k}}">{{localize label}}</button>
           <input type="number" name="system.caracs.{{k}}" value="{{valeur}}" min="0" max="200" aria-label="{{localize label}}">
         </li>
         {{/each}}
       </ul>
     </div>
     <div>
-      <h3>{{localize "ATLAS.ValeursCalculees"}}</h3>
-      <dl class="kv">
-        <dt>{{localize "ATLAS.Esquive"}}</dt><dd>{{system.esquive}}</dd>
-        <dt>{{localize "ATLAS.Armure"}}</dt><dd>{{system.armure}}</dd>
-        <dt>{{localize "ATLAS.Maitrise"}}</dt><dd>+{{system.maitrise}}</dd>
-        <dt>{{localize "ATLAS.PerceptionPassive"}}</dt><dd>{{system.perceptionPassive}}</dd>
-        <dt>{{localize "ATLAS.Vitesse"}}</dt><dd>{{system.vitesse}}</dd>
-        <dt>{{localize "ATLAS.Deplacement"}}</dt><dd>{{system.deplacement.cases}} {{localize "ATLAS.Cases"}} ({{system.deplacement.metres}} m)</dd>
-        <dt>{{localize "ATLAS.Recuperation"}}</dt><dd>+{{system.endurance.recuperation}} {{localize "ATLAS.ParTour"}}</dd>
+      <h3 class="titre">{{localize "ATLAS.ValeursCalculees"}}</h3>
+      <dl class="lignes">
+        <div class="ligne"><dt>{{localize "ATLAS.Esquive"}}</dt><dd>{{system.esquive}}</dd></div>
+        <div class="ligne"><dt>{{localize "ATLAS.PerceptionPassive"}}</dt><dd>{{system.perceptionPassive}}</dd></div>
+        <div class="ligne"><dt>{{localize "ATLAS.Armure"}}</dt><dd>{{system.armure}}</dd></div>
+        <div class="ligne"><dt>{{localize "ATLAS.Maitrise"}}</dt><dd>+{{system.maitrise}}</dd></div>
+        <div class="ligne"><dt>{{localize "ATLAS.Vitesse"}}</dt><dd>{{system.vitesse}}{{#if system.poids.malus}} <small>→ {{system.vitesseJauge}}</small>{{/if}}</dd></div>
+        <div class="ligne"><dt>{{localize "ATLAS.Deplacement"}}</dt><dd>{{system.deplacement.cases}} {{localize "ATLAS.Cases"}} ({{system.deplacement.metres}} m)</dd></div>
+        <div class="ligne"><dt>{{localize "ATLAS.Recuperation"}}</dt><dd>+{{system.endurance.recuperation}} {{localize "ATLAS.ParTour"}}</dd></div>
+        <div class="ligne"><dt>{{localize "ATLAS.Sac.Poids"}}</dt><dd>{{sac.poids.total}} / {{sac.poids.max}} kg</dd></div>
       </dl>
-      <p class="aide">{{localize "ATLAS.Aide.Calculs"}}</p>
     </div>
   </div>
+
+  <h3 class="titre">{{localize "ATLAS.Etat"}}</h3>
+  <div class="texte">
+    {{#each corps.resume}}<p class="alerte">{{this}}</p>{{else}}<p>{{localize "ATLAS.Corps.AucuneBlessure"}}</p>{{/each}}
+    {{#each corps.infections}}<p class="alerte">{{nom}} : {{heures}} h.</p>{{/each}}
+    <p><button type="button" class="lien" data-action="aller" data-tab="corps">{{localize "ATLAS.Corps.VoirDetail"}}</button></p>
+  </div>
+  <h3 class="titre">{{localize "ATLAS.SM.Titre"}} · {{smPct}} %</h3>
+  <div class="lignes">
+    {{#each felures}}
+    <div class="ligne felure"><span><b>{{localize nom}}</b> <small>{{localize effet}}</small><br><small class="alerte">{{localize "ATLAS.SM.SansControleCourt"}} {{localize sansControle}}</small></span>
+      <a data-action="felure" data-felure="{{k}}" data-tooltip="{{localize 'ATLAS.SM.Soignee'}}" aria-label="{{localize 'ATLAS.SM.Soignee'}}"><i class="fa-solid fa-xmark" inert></i></a></div>
+    {{else}}
+    <p class="texte">{{localize "ATLAS.SM.AucuneFelure"}}</p>
+    {{/each}}
+    {{#each endurci}}<p class="texte">{{localize "ATLAS.SM.EndurciA"}} {{localize this}}.</p>{{/each}}
+  </div>
+  <div class="actions"><button type="button" data-action="perteSM">{{localize "ATLAS.SM.PerteBouton"}}</button></div>
+  <p class="aide">{{localize "ATLAS.SM.Aide"}}</p>
+
+  <h3 class="titre">{{localize "ATLAS.Blessures"}}</h3>
+  <textarea name="system.blessures" rows="3" placeholder="{{localize 'ATLAS.Aide.BlessuresExemple'}}" aria-label="{{localize 'ATLAS.Blessures'}}">{{system.blessures}}</textarea>
+
+  <p class="aide">{{localize "ATLAS.Aide.Caracs"}}</p>
+  <p class="aide">{{localize "ATLAS.Aide.Calculs"}}</p>
 </section>

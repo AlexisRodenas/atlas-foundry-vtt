@@ -1,6 +1,8 @@
 <div class="atlas-carte {{verdict.classe}}">
-  <header><b>{{label}}</b><span>{{difficulte}} ({{seuil}})</span></header>
+  <header><b>{{label}}</b><span>{{difficulte}}</span></header>
   <div class="total"><b>{{total}}</b><span>{{verdict.texte}}</span></div>
-  <p class="detail">d100 : {{d100}} · {{localize "ATLAS.Score"}} {{score}}{{#each d10}} · d10 : {{this}}{{/each}}{{#if modif}} · {{modif}}{{/if}}</p>
+  <p class="detail">d100 : {{d100}} · {{localize "ATLAS.Score"}} {{score}}{{#each d10}} · d10 : {{#if (lt ../des 0)}}−{{else}}+{{/if}}{{this}}{{/each}}{{#if modif}} · {{modif}}{{/if}}</p>
   {{#if coche}}<p class="note"><i class="fa-solid fa-check" inert></i> {{localize "ATLAS.Chat.Coche"}}</p>{{/if}}
+  {{#each notes}}<p class="note">{{{this}}}</p>{{/each}}
+  {{#if peutForcer}}<div class="boutons"><button type="button" data-atlas="forcer">{{localize "ATLAS.Forcer.Bouton"}}</button></div>{{/if}}
 </div>
