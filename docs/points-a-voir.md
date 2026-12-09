@@ -2,7 +2,11 @@
 
 > Ce qui reste à trancher ou à essayer avant de continuer. Rien n'est décidé ici.
 
-## 1. Tester la première version
+## 1. Revoir les classes
+
+Les cinq classes (Assaut, Rempart, Infiltré, Médecin, Traqueur) sont écrites, mais elles ne satisfont pas encore. À reprendre avant le kit de test : ce que chaque classe apporte d'unique, sa mécanique, ses techniques.
+
+## 2. Tester la première version
 
 Le nom est trouvé : A.T.L.A.S. Le code de l'étape 1 est écrit. Il reste à l'essayer dans Foundry, point par point, puis à corriger ce qui ne marche pas.
 
@@ -17,7 +21,7 @@ Le nom est trouvé : A.T.L.A.S. Le code de l'étape 1 est écrit. Il reste à l'
 
 - Le système apparaît dans Foundry, et un monde se crée avec, sans message d'erreur. *Écran d'accueil → Mondes → Créer un monde → Système : A.T.L.A.S.*
 - La fiche d'agent calcule seule les PV, la santé mentale, l'endurance, l'Esquive et la Perception passive. *Constitution 40 → PV 20 ; Esprit 30 → santé mentale 20 ; Stamina 40 → endurance 10, +6 par tour.*
-- Les cinq onglets de la fiche (Agent, Talents, Combat, Classe et dons, Notes) sont clairs et faciles à remplir. *Les talents sont dans l'onglet Talents, avec leur score à côté du bonus.*
+- Les six onglets de la fiche (Agent, Talents, Combat, Corps, Sac, Dossier) sont clairs et faciles à remplir, dans les trois thèmes de l'écran. *Les talents sont dans l'onglet Talents, avec leur score à côté du bonus.*
 - Un clic sur un talent ouvre la petite fenêtre, puis la carte du chat donne le total, réussi ou raté, critique ou catastrophe. *Biologie, « Dur », 1 dé d'avantage : « 64 + 7 + 70 = 141 : réussi ».*
 - Un talent réussi se coche tout seul, pour le jet de fin de mission. *Après un jet de Discrétion réussi, la case « Coché » de Discrétion est cochée.*
 - Le jeton d'un agent montre trois barres : PV (rouge, en bas), santé mentale (bleue, juste au-dessus), endurance (verte, en haut). *Hugo : 14/20 en rouge, 13/20 en bleu, 7/10 en vert.*

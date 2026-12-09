@@ -23,26 +23,26 @@ Ce document sépare ce qui est **décidé**, ce qui est **à choisir** et ce qui
 | Règles et univers | Les règles ne dépendent pas d'un univers précis : grades, cellules, réputation et renforts restent des choix du MJ. |
 | Jet | 1d100 + caractéristique + talent, il faut dépasser 100 (facile 80, dur 120, très dur 140) |
 | Avantage | 1d10 par avantage ou désavantage, trois au maximum |
-| Extrêmes | 96 à 99 critique, 100 super critique ; 2 à 5 catastrophe, 1 super catastrophe, peu importe le score. En combat, un critique double les dés et donne l'effet léger de la zone touchée ; un super critique ignore aussi l'armure et donne l'effet grave. |
+| Extrêmes | 96 à 99 critique, 100 super critique ; 2 à 5 ratent toujours, mais ne sont une catastrophe que si le total ne dépasse pas le seuil ; 1 super catastrophe pour tout le monde. En combat, un critique double les dés et donne l'effet léger de la zone touchée ; un super critique ignore aussi l'armure et donne l'effet grave. |
 | Jets opposés | Chacun lance, le plus haut gagne. À 60 points d'écart ou plus, le plus fort gagne sans jet. |
 | Caractéristiques | Sept : Force, Agilité, Constitution, Stamina, Intelligence, Esprit, Présence. 30 pour une personne normale, 70 pour la limite humaine. |
-| Talents | Onze : Athlétisme, Discrétion, Adresse, Acrobatie, Investigation, Sciences, Perception, Instinct, Survie, Persuasion, Tromperie. Un bonus de 0 à 50 ajouté au jet, avec une caractéristique par défaut ; sans talent, la caractéristique seule. Au départ : +15, +15, +10, +10, +5, +5. Sciences est une famille de six domaines (Biologie avec la médecine, Chimie, Physique, Mécanique, Électronique, Informatique), chacun avec son bonus, hors des six bonus de départ : on reçoit Intelligence ÷ 2 points de domaines, qui suivent l'Intelligence quand elle monte. Le combat n'est pas un talent. |
+| Talents | Onze : Athlétisme, Discrétion, Adresse, Acrobatie, Investigation, Sciences, Perception, Instinct, Survie, Persuasion, Tromperie. Un bonus de 0 à 50 ajouté au jet, avec une caractéristique par défaut ; sans talent, la caractéristique seule. Au départ : +15, +15, +10, +10, +5, +5. Sciences est une famille de six domaines (Biologie avec la médecine, Chimie, Physique, Mécanique, Électronique, Informatique), chacun avec son bonus, hors des six bonus de départ : au départ +10, +5 et +5 dans trois domaines (plus le métier), qui montent ensuite en jouant. Le combat n'est pas un talent. |
 | Progression des talents | Une réussite coche le talent. En fin de mission, 1d100 au-dessus du double du bonus : +1d6. |
-| Fatigue | De 0 à 5 : chaque cran retire 10 à tous les jets et 1 d'endurance par tour. À 5, on s'écroule. |
+| Fatigue | De 0 à 5 : chaque cran retire 10 à tous les jets ; à partir de 3 crans, l'endurance revient moins vite (−1 par cran au-delà de 2). À 5, on s'écroule. |
 | Espèces | Pour l'instant, une seule : l'humain (Vitesse 30, deux dons d'origine). Le modèle d'espèce, les huit autres espèces et leurs corps attendent dans [plus-tard.md](plus-tard.md), jusqu'à ce que la base soit finie. |
 | Santé mentale | Une deuxième barre de vie : 5 + Esprit ÷ 2, +1 par niveau. Sous 75 %, phobies et manies ; sous 50 % et 25 %, 10 % puis 25 % de risque par tour de perdre le contrôle ; sous 25 %, 2 dés de désavantage partout. Une fêlure à chaque palier, trois au plus ; sans contrôle, on fait ce que dit sa fêlure (dix fêlures d'exemple). |
 | Endurance | 6 + Stamina ÷ 10, et 4 + Stamina ÷ 20 reviennent à chaque tour. Chaque geste en coûte, déplacement et réactions compris. La Stamina donne aussi le poids porté. |
 | Vitesse | Stat secondaire donnée par l'espèce (humain : 30) et d'autres sources |
-| Tour de jeu | Une jauge remplace les rounds : elle se remplit de 50 + Vitesse, on joue à 100, puis elle repart. L'initiative donne le remplissage de départ. |
+| Tour de jeu | Une jauge remplace les rounds : elle se remplit de 50 + Vitesse, on joue à 100, puis elle repart. Au début d'un combat, la jauge part de 1d50 + Agilité ÷ 2 (Vigilant +20) ; un camp surpris part de 0 et ne réagit pas avant son premier tour. |
 | Attaque | 1d100 + Force ou Agilité + maîtrise (+10, +15 au niveau 10, +20 au niveau 20) contre l'Esquive. Six familles d'armes, deux maîtrisées au départ grâce à la classe. Les dégâts montent avec la qualité de l'arme (standard, militaire, exceptionnelle : un, deux ou trois dés), pas avec le niveau. |
 | Dons | Comme D&D 5.5, sans lien avec les talents : un don d'origine au niveau 1 (deux pour l'humain), un don général aux niveaux 4, 8, 12 et 16 (+5 à une caractéristique, limite 70), une faveur épique au niveau 19. Conditions : le niveau, parfois 50 dans une caractéristique, et des chaînes de trois dons au plus. Les faveurs épiques ne demandent aucun don. |
 | Défense | Une valeur fixe, l'Esquive : 50 + Agilité + équipement (bouclier +10, protections souples +5, armure lourde −10). Elle marche comme l'AC de D&D et n'est pas un talent. Éviter, parer et encaisser sont des réactions payées en endurance : chaque classe en donne une, un don en donne une autre. |
 | À 0 PV | Inconscient. Chaque tour, jet de Constitution facile (80) : trois réussites, stable ; trois échecs, mort. Chaque chute déjà subie dans la mission ajoute 10 à la difficulté. |
 | Blessures et soins | Saignements, fractures, membres perdus et prothèses. On soigne avec la Biologie et du matériel ; repos court et repos long. |
-| Forcer un jet raté | D'abord de l'endurance et du temps, puis de la santé mentale, de plus en plus |
+| Forcer un jet raté | Une fois par jet, jamais une attaque : la première fois dans la mission 3 d'endurance (ou dix minutes), ensuite 3, 6, 9 de santé mentale. Le MJ annonce le pire avant. |
 | Crise réussie | On récupère un quart de la santé mentale |
 | Types de dégâts | Perforant, tranchant, contondant, feu, froid, électrique, acide, toxique, radiation, sonique, nécrose, mental. Pour les résistances et faiblesses ; effets plus tard. |
-| Progression | Niveaux 1 à 20, par jalons : le MJ annonce le niveau à la fin des missions importantes, un niveau à la fois. La note de fin donne l'argent. PV : 12 + Constitution ÷ 5, puis 3 + Constitution ÷ 20 par niveau. |
+| Progression | Niveaux 1 à 20, par jalons : le MJ annonce le niveau à la fin des missions importantes, un niveau à la fois. La note de fin donne l'argent. PV : 12 + Constitution ÷ 5, puis 1 + Constitution ÷ 20 par niveau. |
 | Classes | Une classe légère. Au niveau 1 : deux familles d'armes, une réaction et une mécanique à elle. La mécanique s'améliore aux niveaux 5, 10, 15 et 20 ; une technique au choix parmi huit aux niveaux 3, 7, 11, 14 et 18. Le reste vient des dons. Cinq classes complètes pour commencer : Assaut, Rempart, Infiltré, Médecin, Traqueur ; les quatre autres attendent dans [plus-tard.md](plus-tard.md). |
 | Inventaire | Des poches en cases, un sac en grille (objets de formes différentes) agrandi par le matériel, et un poids maximal. On combine, on empile, les accessoires agrandissent l'arme. |
 | Argent et équipement | Des prix chiffrés, unité au choix du MJ. Un budget d'armurerie par mission ; l'argent personnel vient de la note de fin. Demander plus que le budget : Persuasion. Accessoires d'arme, munitions spéciales, gadgets, objets anormaux, véhicules, fabrication entre les missions. |
@@ -53,11 +53,14 @@ Ce document sépare ce qui est **décidé**, ce qui est **à choisir** et ce qui
 | Plateforme | Foundry VTT v14, dépôt public |
 | Licence | Texte des règles (dossier `docs`) : CC BY-NC-SA 4.0. Code : MIT. Voir [LICENSE](../LICENSE) et [LICENSE-REGLES.md](../LICENSE-REGLES.md). |
 | Langue | Le français d'abord. Tous les textes du système sont dans un fichier de langue, pour pouvoir ajouter l'anglais plus tard sans toucher au code. |
+| Promesse | En tête des règles : des agents qui repèrent, comprennent, contiennent et se taisent ; des joueurs qui gèrent ce qui s'épuise et décident quand fuir. Chaque règle se juge contre ce texte. |
+| Sécurité | Avant de jouer : séance zéro, lignes et voiles, carte X. |
 | Méthode | On trie de petites idées venues d'autres jeux, on écrit un brouillon, on corrige, puis on code. Tant que la base n'est pas finie, on en fait le moins possible (une seule espèce, cinq classes) : ce qui attend va dans [plus-tard.md](plus-tard.md). |
 
 ## À choisir
 
-1. Tester la première version dans Foundry (étape 1), puis corriger
+1. Revoir les classes : les cinq classes écrites ne satisfont pas encore.
+2. Tester la première version dans Foundry, avec un kit de test (agents prêts, une mission courte, une fiche de référence), puis corriger.
 
 ## Écarté
 

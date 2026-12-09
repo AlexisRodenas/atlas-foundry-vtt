@@ -1231,3 +1231,41 @@ Nom trouvé : A.T.L.A.S., Autorité de Traitement et de Localisation des Anomali
 | --- | --- | --- |
 | Oui, avec le nom provisoire | Le système s'appelle « systeme-jdr » le temps des tests. Il est remplacé partout le jour où le nom est choisi. *La fiche de Hugo se teste pendant qu'on cherche encore le nom.* |  |
 | **Non, attendre le nom** (choisi) | Rien n'est codé tant que le nom n'est pas trouvé. *On choisit d'abord le nom, puis le code commence.* |  |
+
+## Le bilan du système
+
+> 9 décembre 2026. Après des recherches sur ce qui fait un bon système (questions de conception, budget de complexité, spirale de la mort, enquête, pousser un jet, peur par type, rareté, outils de sécurité, tests), 23 propositions ont été votées sur une [page de bilan](https://claude.ai/artifact/UiCQrGDebmocRzv5Pnvovc).
+
+### Ce qui change dans les règles
+
+| Proposition | Avis | Devient |
+| --- | --- | --- |
+| Une page « De quoi parle A.T.L.A.S. » | oui | En tête des [règles](regles.md) |
+| Un encadré « Avant de jouer » (séance zéro, lignes et voiles, carte X) | oui | En tête des règles |
+| La jauge de départ en combat | bof, avec une note : « un jet avec bonus, comme D&D » | R250 : 1d50 + Agilité ÷ 2 (monstre : (Esquive − 50) ÷ 2), Vigilant +20 |
+| La surprise | oui | R251 |
+| Les portées des armes à feu | oui | R252 |
+| Les pertes de santé mentale par famille | oui | R253, R254 (s'endurcir) |
+| La catastrophe seulement sur un jet raté | oui | R3 |
+| La fatigue ne punit qu'une fois | oui | R33 : l'endurance perdue commence à 3 crans |
+| Moins de PV à haut niveau | oui | R30 : 1 + Constitution ÷ 20 par niveau |
+| Forcer un jet, en chiffres | oui | R6 |
+| Perdre le contrôle sur un déclencheur | oui | R70 |
+| Le pas gratuit, la course payante | oui | R39 |
+| Les domaines de Sciences comme des talents | oui | R14 |
+| Un kit pour tester | oui | Attend la refonte des classes |
+
+### Ce qui change dans Foundry (oui)
+
+La santé mentale automatique, le bouton FORCER, recharger, la fin de mission en un clic, puis, après la refonte des classes, l'assistant de création et les dons calculés.
+
+### Écarté
+
+- L'indice nécessaire toujours trouvé : non.
+- Fuir à pied (poursuite en jets opposés) : bof, rien pour l'instant.
+
+### Remarques d'Alexis
+
+- Les munitions ne servent que depuis les poches (R38, R227, R256).
+- Les classes seront revues : elles ne satisfont pas encore.
+
