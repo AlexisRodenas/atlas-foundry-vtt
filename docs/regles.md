@@ -1,6 +1,6 @@
-# Règles, version 11
+# Règles, version 14
 
-> **Brouillon.** Les règles R1 à R256 sont fixées. Les cinq classes sont écrites mais seront revues. La version 11 applique le bilan du 9 décembre 2026 (voir [choix-faits.md](choix-faits.md#le-bilan-du-système)) ; les [points à voir](points-a-voir.md) servent à la tester.
+> **Brouillon.** Les règles R1 à R256 sont fixées. La version 14 décrit l'usage libre des pouvoirs aspect par aspect : dégâts, poids, distance, zone, complexité (R132, R136). La version 13 ajoutait l'usage libre (R131 à R135) et les origines sans malus (voir [choix-faits.md](choix-faits.md#pouvoirs-libres-cinquième-tour)). La version 12 remplaçait les dons et les classes par des modules (voir [choix-faits.md](choix-faits.md#les-modules) et [modules.md](modules.md)). La version 11 appliquait le [bilan du système](choix-faits.md#le-bilan-du-système). Les [points à voir](points-a-voir.md) servent à la tester.
 
 ## De quoi parle A.T.L.A.S.
 
@@ -28,18 +28,18 @@ Chaque règle se juge contre ce texte : si elle n'aide ni à la peur, ni aux cho
 - **R9.** Sept : Force, Agilité, Constitution, Stamina, Intelligence, Esprit, Présence.
 - **R10.** De 10 à 100 : 30 pour une personne normale, 70 pour la limite humaine, au-delà c'est surnaturel.
 - **R11.** Au départ, on répartit 50, 50, 40, 40, 30, 30, 20.
-- **R12.** La Vitesse n'est pas une caractéristique : elle vient de l'espèce et d'autres sources. La jauge de tour se remplit de 50 + Vitesse ; à 100, on joue, puis elle repart (le surplus est gardé).
+- **R12.** La Vitesse n'est pas une caractéristique : elle vient de l'origine (l'espèce) et d'autres sources. La jauge de tour se remplit de 50 + Vitesse ; à 100, on joue, puis elle repart (le surplus est gardé).
 
 ## Les talents
 
 - **R13.** Onze talents : Athlétisme (Force) ; Discrétion, Adresse, Acrobatie (Agilité) ; Investigation, Sciences (Intelligence) ; Perception, Instinct, Survie (Esprit) ; Persuasion, Tromperie (Présence). C'est la caractéristique par défaut : le MJ peut en autoriser une autre.
-- **R14.** Sciences est une famille de six domaines : Biologie (avec la médecine), Chimie, Physique, Mécanique, Électronique, Informatique. Chaque domaine a son propre bonus, et c'est lui qu'on lance. Il se coche et monte seul ; l'ancien métier peut lui donner +5 ; pour aider, il faut +5 dans le même domaine. Au départ : +10, +5 et +5 dans trois domaines au choix, plus le +5 de l'ancien métier. Ensuite, les domaines montent en jouant, comme les talents.
+- **R14.** Sciences est une famille de six domaines : Biologie (avec la médecine), Chimie, Physique, Mécanique, Électronique, Informatique. Chaque domaine a son propre bonus, et c'est lui qu'on lance. Il se coche et monte seul ; la spécialité peut lui donner +5 ; pour aider, il faut +5 dans le même domaine. Au départ : +10, +5 et +5 dans trois domaines au choix, plus le +5 de la spécialité s'il y en a un. Ensuite, les domaines montent en jouant, comme les talents.
 - **R15.** Acrobatie : garder l'équilibre, amortir une chute (réussi : dégâts de chute divisés par deux), sauter un obstacle ou passer à côté d'un ennemi sans s'arrêter, se libérer d'une prise (ou Athlétisme), se faufiler, faire des cascades.
 - **R16.** Un talent donne un bonus de 0 à 50, ajouté au jet. Au départ : +15, +15, +10, +10, +5 et +5 sur six talents, 0 sur les autres. Les domaines de Sciences ne comptent pas parmi ces six.
 - **R17.** Quand aucun talent ne colle : 1d100 + caractéristique seule.
 - **R18.** Conduire : Agilité seule, plus le bonus du véhicule. Réparer, bricoler : Mécanique ou Électronique, selon l'objet. Poser ou désamorcer un piège, une bombe : Adresse. Reconnaître une entité, un rituel, un symbole : Investigation. Menacer, interroger : Persuasion, avec Présence ou Force. Donner des ordres, encourager : Persuasion. Poison, maladie, alcool : Constitution seule. Courir longtemps, porter un blessé, retenir son souffle : Stamina seule.
 - **R19.** Un talent réussi pendant la mission est coché, une fois au maximum. En fin de mission, on lance 1d100 par talent coché : au-dessus du double du bonus, il gagne 1d6.
-- **R20.** L'ancien métier donne +5 à trois talents liés.
+- **R20.** Pas d'ancien métier : c'est la spécialité qui donne +5 à trois talents ou domaines (R119).
 - **R21.** Perception passive, sans jet : 50 + Esprit + talent Perception.
 
 ## Les domaines de Sciences
@@ -68,16 +68,16 @@ Chaque règle se juge contre ce texte : si elle n'aide ni à la peur, ni aux cho
 
 - **R38.** Coûts en endurance : attaque légère 2, normale 3, lourde 5 ; recharger 2, seulement avec des munitions rangées dans les poches ; sortir un objet à portée 1 ; fouiller le sac 4 ; soigner ou calmer 3.
 - **R39.** Déplacement : 1 case (1,5 m) par 5 de Vitesse et par tour. La moitié de ces cases est gratuite (3 cases pour un humain) ; au-delà, 1 d'endurance pour 2 cases.
-- **R40.** Attaque : 1d100 + Force (mêlée) ou Agilité (tir) + maîtrise, contre l'Esquive de la cible ; le défenseur ne lance rien. Maîtrise : +10 avec les armes qu'on maîtrise, +15 au niveau 10, +20 au niveau 20 ; rien avec les autres. La classe ou un don donne la maîtrise. Frapper quelqu'un qui s'éloigne coûte 2 d'endurance.
-- **R41.** Esquive : 50 + Agilité + équipement. Bouclier +10, protections souples +5, armure lourde −10 (elle encaisse plus). Elle marche comme l'AC de D&D et n'est pas un talent. Éviter, parer et encaisser sont des réactions payées en endurance : chaque classe en donne une, un don en donne une autre.
+- **R40.** Attaque : 1d100 + Force (mêlée) ou Agilité (tir) + maîtrise, contre l'Esquive de la cible ; le défenseur ne lance rien. Maîtrise : +10 avec les armes qu'on maîtrise, +15 au niveau 4, +20 au niveau 7 ; rien avec les autres. La spécialité ou le module Maîtrise d'armes donne la maîtrise. Frapper quelqu'un qui s'éloigne coûte 2 d'endurance.
+- **R41.** Esquive : 50 + Agilité + équipement. Bouclier +10, protections souples +5, armure lourde −10 (elle encaisse plus). Elle marche comme l'AC de D&D et n'est pas un talent. Éviter, parer et encaisser sont des réactions payées en endurance : la spécialité en donne une, le module Réactif en donne une autre.
 - **R42.** Éviter : quand une attaque te touche, 2 d'endurance : +10 en Esquive contre elle. Si elle ne dépasse plus ton Esquive, elle rate.
 - **R43.** Parer (au corps à corps, avec une arme ou un bouclier) : quand une attaque te touche, 3 d'endurance : 1d100 + Force ou Agilité + maîtrise. Plus haut que le jet de l'attaquant : le coup est paré.
 - **R44.** Encaisser : quand un coup te touche, 2 d'endurance : ton armure compte double contre ce coup. Sans armure, tu retires Constitution ÷ 10.
 - **R45.** Couverture partielle : 1 dé de désavantage pour le tireur. Lourde : 2 dés. Totale : on ne peut pas être visé.
 - **R46.** Viser les jambes (1 dé de désavantage) : la cible paie double pour bouger. Les bras (1 dé) : elle lâche ce qu'elle tient. La tête (2 dés) : +1d6 de dégâts et l'armure du torse ne compte pas.
 - **R47.** Chaque arme a son dé (voir les armes d'exemple). Au corps à corps, on ajoute Force ÷ 10. Les dégâts ne montent pas avec le niveau, seulement avec la qualité de l'arme : standard un dé, militaire deux, exceptionnelle trois. Les munitions spéciales changent le type de dégâts ou visent une faiblesse, jamais le nombre de dés.
-- **R48.** Six familles d'armes : lames, armes contondantes, armes de poing, armes d'épaule, armes lourdes et explosifs, armes de jet et arcs. On maîtrise une famille entière. Au départ, la classe en donne deux ; le don Maniement en ajoute une.
-- **R49.** Un critique double les dés de dégâts et donne l'effet léger de la zone touchée ; un super critique ignore aussi l'armure et donne l'effet grave. Dépasser largement l'Esquive n'augmente les dégâts qu'avec certains dons.
+- **R48.** Six familles d'armes : lames, armes contondantes, armes de poing, armes d'épaule, armes lourdes et explosifs, armes de jet et arcs. On maîtrise une famille entière. Au départ, la spécialité en donne deux ; le module Maîtrise d'armes en ajoute une.
+- **R49.** Un critique double les dés de dégâts et donne l'effet léger de la zone touchée ; un super critique ignore aussi l'armure et donne l'effet grave. Dépasser largement l'Esquive n'augmente les dégâts qu'avec certains modules.
 - **R50.** Rafale : 3 balles, +1d6 de dégâts.
 - **R51.** Catastrophe en combat : l'arme s'enraye (3 d'endurance pour la débloquer), on tombe ou on fait du bruit. Super catastrophe : l'arme casse ou un allié est touché.
 - **R52.** Chargeurs et munitions comptés ; Foundry les décompterait tout seul.
@@ -136,7 +136,7 @@ Chaque règle se juge contre ce texte : si elle n'aide ni à la peur, ni aux cho
 ## Le corps
 
 - **R90.** Sur un critique, un super critique, ou quand on perd un tiers de ses PV d'un coup : 1d10 sur la table du corps de l'espèce. Critique : l'effet léger de la zone. Super critique : l'effet grave.
-- **R91.** Pour l'instant, seule la table humaine existe : les autres espèces attendent que la base soit finie.
+- **R91.** Chaque origine a sa table du corps (R117) : celle de l'humain est R92, les autres sont écrites avec leur origine dans [modules.md](modules.md#les-origines). Soigner une autre origine : le bon domaine (Biologie pour ce qui vit), avec 1 dé de désavantage si le corps est très différent. L'être artificiel se répare (R29).
 - **R92.** Humain (1d10) : 1 tête, 2 à 5 torse, 6 bras gauche, 7 bras droit, 8 jambe gauche, 9 jambe droite, 10 au choix de l'attaquant. Tête : sonné, 1 dé de désavantage au prochain jet / assommé, sa jauge retombe à 0. Torse : saignement léger / saignement grave. Bras : lâche ce qu'il tient / fracture. Jambe : tombe / fracture.
 - **R93.** Si l'attaquant visait une zone (jambes, bras, tête), le critique la touche : on ne lance pas le dé de zone.
 - **R94.** Quand le dé de zone vient d'une grosse perte (un tiers des PV d'un coup) sans critique : l'effet léger. Si c'est aussi un super critique : l'effet grave, comme d'habitude.
@@ -159,153 +159,74 @@ Chaque règle se juge contre ce texte : si elle n'aide ni à la peur, ni aux cho
 
 ## Progression
 
-- **R108.** Niveaux 1 à 20, par jalons : le MJ annonce le niveau à la fin des missions importantes, comme dans D&D. On ne monte que d'un niveau à la fois.
+- **R108.** Dix niveaux, par jalons : le MJ annonce le niveau à la fin des missions importantes, comme dans D&D. On ne monte que d'un niveau à la fois.
 - **R109.** Les talents et les domaines ne montent pas avec le niveau, seulement en jouant.
-- **R110.** À chaque niveau : des PV. Dons : un don d'origine au niveau 1 (deux pour l'humain), un don général aux niveaux 4, 8, 12 et 16, une faveur épique au niveau 19.
-- **R111.** Chaque don général donne +5 à une caractéristique, écrite sur le don ; Amélioration donne +10 à une caractéristique, ou +5 à deux. On ne dépasse pas 70, sauf avec une faveur épique, qui donne +10 même au-delà.
-- **R112.** Conditions : les dons généraux s'ouvrent au niveau 4 ; certains demandent 50 dans une caractéristique, ou un autre don avant (voir les chaînes). Une chaîne a trois dons au plus. Les faveurs épiques ne demandent aucun don.
-- **R113.** Espèce : pour l'instant, une seule, l'humain. Vitesse 30, rien en plus ni en moins, et un don d'origine de plus au niveau 1. Les autres espèces reviendront quand la base sera finie.
-- **R114.** Pour l'instant, les pouvoirs viennent d'un objet, d'une malédiction ou d'un éveil pendant le jeu.
-- **R115.** Le contrecoup n'est pas obligatoire : il est écrit sur le pouvoir.
-- **R116.** Une classe légère. Au niveau 1 : deux familles d'armes, une réaction (éviter, parer ou encaisser) et une mécanique à elle. La mécanique s'améliore aux niveaux 5, 10, 15 et 20. Aux niveaux 3, 7, 11, 14 et 18 : une technique au choix parmi les huit de sa classe. Cinq classes pour commencer : Assaut, Rempart, Infiltré, Médecin, Traqueur ; les autres attendent.
+- **R110.** Un agent, c'est une origine (son espèce), une spécialité (son métier dans l'escouade) et des modules. À chaque niveau, il gagne des PV (R30), de la santé mentale (R31) et un module au choix. La spécialité et l'origine lui donnent aussi des modules, comme le montre le tableau. Au niveau 10, un agent a 17 modules. Leur liste est dans [modules.md](modules.md).
 
-## Dons d'origine
+| Niveau | Au choix | La spécialité donne | L'origine donne |
+| --- | --- | --- | --- |
+| 1 | 1 module | son départ, sa signature | 1 module |
+| 2 | 1 module | | |
+| 3 | 1 module | 1 module de sa liste | |
+| 4 | 1 module (palier II) | | |
+| 5 | 1 module | | 1 module |
+| 6 | 1 module | 1 module de sa liste | |
+| 7 | 1 module (palier III) | | |
+| 8 | 1 module | | |
+| 9 | 1 module | 1 module de sa liste | |
+| 10 | 1 module | son sommet | |
 
-- **R117.** Vigilant : +20 à l'initiative. Au début d'un combat, tu peux échanger ta jauge avec celle d'un allié.
-- **R118.** Coriace : +2 PV par niveau.
-- **R119.** Veinard : 3 chances par mission. Avant un de tes jets, une chance ajoute 1 dé d'avantage. Contre une attaque, elle donne 1 dé de désavantage à l'ennemi.
-- **R120.** Secouriste : soigner avec du matériel rend 1d6 PV de plus et coûte 1 d'endurance de moins.
-- **R121.** Polyvalent : +5 à trois talents ou domaines de Sciences.
-- **R122.** Bagarreur : tes poings font d4 + Force ÷ 10. Après un coup de poing réussi, saisir coûte 1 d'endurance de moins.
-- **R123.** Bricoleur : entre deux missions, tu fabriques ou répares un objet en plus de ton activité.
-- **R124.** Nerfs solides : la première perte de santé mentale de chaque mission est divisée par deux.
-- **R125.** Dur au mal : ton premier cran de fatigue ne retire rien aux jets.
+- **R111.** Trois paliers : un module de palier I se prend dès le niveau 1, de palier II à partir du niveau 4, de palier III à partir du niveau 7.
+- **R112.** Chaque module dit ce qu'il demande : rien, une caractéristique (par exemple Force 50), un autre module, une origine ou une spécialité. On le prend quand on a tout ce qu'il demande. On ne prend pas deux fois le même module, sauf s'il le dit.
+- **R113.** Un module évolutif écrit trois valeurs : au départ, au niveau 4 et au niveau 7. Il suit le niveau de l'agent, pas le moment où on l'a pris : Veinard pris au niveau 5 donne tout de suite 4 chances. Tout ce qui grandit avec le niveau grandit à ces deux niveaux, la maîtrise des armes (R40) et les dés des pouvoirs (R125) compris.
+- **R114.** Les modules ne donnent pas de points de caractéristique, sauf Amélioration : +10 à une caractéristique, ou +5 à deux. On ne dépasse pas 70 (R10), sauf si une origine ou un pouvoir le dit.
+- **R115.** Trois maîtrises, de palier I, qui se prennent plusieurs fois. Maîtrise d'armes : une famille d'armes de plus (R48). Maîtrise d'outil : un outil de plus (R116). Maîtrise de talents : +5 à trois talents ou domaines de Sciences.
+- **R116.** Les outils : crochets (serrures, menottes), explosifs à poser (démolition, désamorçage), véhicules lourds (camion, bateau, hélicoptère), matériel de confinement (caissons, sceaux, filets). Sans la maîtrise d'un outil, 1 dé de désavantage quand on s'en sert. Le reste du matériel (trousse, lampe, radio, détecteur) ne demande pas de maîtrise.
 
-## Dons généraux
+## Les origines
 
-- **R126.** Maniement (+5 en Force ou en Agilité) : tu maîtrises une famille d'armes de plus.
-- **R127.** Tireur posé (+5 en Agilité) : la couverture partielle ne te gêne plus, et viser la tête ne coûte qu'1 dé de désavantage.
-- **R128.** Coup lourd (+5 en Force, 50 en Force au moins) : une attaque lourde lance un dé d'arme de plus, avec 1 dé de désavantage pour toucher.
-- **R129.** Deux armes (+5 en Agilité) : avec une arme légère dans chaque main, ta deuxième attaque légère coûte 1 d'endurance de moins.
-- **R130.** Lutteur (+5 en Force) : saisir ne coûte qu'une attaque légère, et la cible que tu tiens a 1 dé de désavantage pour frapper.
-- **R131.** Sentinelle (+5 en Agilité ou en Esprit) : frapper quelqu'un qui s'éloigne ne coûte rien de plus, et un coup réussi l'arrête sur place.
-- **R132.** Porte-bouclier (+5 en Force) : ton bouclier donne +15 en Esquive au lieu de +10, et +5 à un allié collé à toi.
-- **R133.** Armure lourde (+5 en Force ou en Constitution) : l'armure lourde ne retire plus 10 à ton Esquive.
-- **R134.** Observateur (+5 en Intelligence ou en Esprit) : +10 à la Perception passive, et tu lis sur les lèvres.
-- **R135.** Rapide (+5 en Agilité ou en Stamina) : +10 en Vitesse.
-- **R136.** Increvable (+5 en Constitution, demande Coriace) : à 0 PV, 1 dé d'avantage sur les jets de survie.
-- **R137.** Meneur (+5 en Présence) : une fois par combat, un allié qui t'entend gagne 1 dé d'avantage sur un jet d'Esprit.
-- **R138.** Chasseur d'entités (+5 en Esprit ou en Intelligence) : quand une entité utilise un pouvoir près de toi, tu peux la frapper tout de suite pour 3 d'endurance.
-- **R139.** Réactif (don général, +5 en Agilité ou en Constitution) : tu gagnes une deuxième réaction, au choix : éviter, parer ou encaisser.
-- **R140.** Amélioration : +10 à une caractéristique, ou +5 à deux. Rien d'autre.
+- **R117.** L'origine, c'est l'espèce. Chacune a une Vitesse de 30, deux bonus pris dans la liste ci-dessous, un module au niveau 1, un module au niveau 5 et sa table du corps (R90). Pas de malus. Une faiblesse seulement si elle en a une, et alors elle reçoit un troisième bonus. Les bonus : +10 à une caractéristique ; +10 à un talent ou un domaine ; +5 en Vitesse, ou +20 dans un milieu (l'eau, les murs) ; +4 PV ; +3 de santé mentale ; +2 d'endurance ; armure naturelle 1 ; défense mentale 2 (R37) ; un sens (vision dans le noir, odorat, écholocation) ; une résistance à un type de dégâts (R246). Le même bonus deux fois seulement sur deux choses différentes : +10 en Force et +10 en Agilité, pas +20 en Force. Les six origines sont dans [modules.md](modules.md#les-origines) : humain, changelin, hybride des profondeurs, être artificiel, ruche, psychique.
+- **R118.** Humain : deux bonus au choix dans la liste (R117). Niveau 1 : un module de palier I au choix. Niveau 5 : un module au choix, de palier II au plus. Pas de faiblesse. Sa table du corps est R92.
 
-## Chaînes de dons
+## Les spécialités
 
-- **R141.** Tireur posé, puis Tireur d'élite (+5 en Agilité) : viser la tête ne donne plus de désavantage, et un critique à la tête ignore l'armure.
-- **R142.** Bagarreur, puis Lutteur, puis Étrangleur (+5 en Force) : la cible que tu étrangles ne peut ni crier ni parler, et perd 1d6 PV par tour.
-- **R143.** Vigilant, puis Sentinelle, puis Réflexes (+5 en Agilité) : éviter, parer et encaisser te coûtent 1 d'endurance de moins.
-- **R144.** Secouriste, puis Chirurgien de terrain (+5 en Intelligence) : tu soignes une fracture ou un saignement grave en plein combat, pour 4 d'endurance.
-- **R145.** Nerfs solides, puis Inébranlable (+5 en Esprit) : une fois par scène, tu ignores une phobie ou une manie pendant un tour.
-- **R146.** Porte-bouclier, puis Mur vivant (+5 en Constitution) : un allié juste derrière toi a une couverture lourde.
-- **R147.** Deux armes, puis Tourbillon (+5 en Agilité) : une troisième attaque légère dans le tour, pour 2 d'endurance.
-- **R148.** Chasseur d'entités, puis Tueur d'entités (+5 en Esprit) : contre un type d'entité déjà rencontré, ton arme lance un dé de plus.
-- **R149.** Observateur, puis Œil de lynx (+5 en Esprit) : 1 dé d'avantage pour repérer une entité déguisée en humain.
-- **R150.** Coriace, puis Increvable : Increvable demande maintenant Coriace.
+- **R119.** La spécialité, c'est le métier dans l'escouade. Au niveau 1, elle donne deux familles d'armes, une réaction (R41), +5 à trois talents ou domaines et sa signature (un module évolutif). Puis un module de sa liste aux niveaux 3, 6 et 9, et son sommet au niveau 10. Sept spécialités : Intervention, Protection, Éclaireur, Tireur d'élite, Médecin de combat, Renseignement, Liaison.
+- **R120.** Les modules de la liste d'une spécialité sont ouverts à tous : n'importe qui peut en prendre un avec son module du niveau, s'il a ce qu'il demande. La spécialité les reçoit sans les payer. La signature et le sommet restent à elle.
 
-## Faveurs épiques
+## Les pouvoirs
 
-- **R151.** Faveur de survie : une fois par mission, tu tombes à 1 PV au lieu de 0.
-- **R152.** Faveur de l'esprit : une fois par mission, tu ignores une perte de santé mentale.
-- **R153.** Faveur du destin : une fois par mission, après un jet que tu vois, tu ajoutes ou retires 2d10.
-- **R154.** Faveur de vitesse : +20 en Vitesse.
+- **R122.** Un pouvoir est un module. Huit écoles : Bloodmancie, Pyromancie, Cryomancie, Télékinésie, Télépathie, Téléportation, Médiumnité et le pouvoir unique. Chaque école a deux chemins de trois rangs : le rang 1 est de palier I, le 2 de palier II, le 3 de palier III, et chaque rang demande le précédent du même chemin. N'importe qui peut prendre un rang 1.
+- **R123.** Le prix : la Bloodmancie se paie en PV, la Télépathie et la Médiumnité en santé mentale, les autres écoles en endurance. Pas de jauge en plus. Un rang coûte 2 au rang 1, 4 au rang 2 et 6 au rang 3, sauf s'il dit autre chose.
+- **R124.** Un pouvoir qui attaque se lance comme une arme : 1d100 + Esprit + maîtrise, contre l'Esquive (R40). Un chemin qu'on a compte comme une famille d'armes maîtrisée. Une arme créée par un pouvoir se manie avec Force ou Agilité, comme une autre. Contre un esprit : jet opposé d'Esprit. Sans personne en face, pas de jet : on paie et ça marche.
+- **R125.** Les dés d'un pouvoir d'attaque montent comme ceux d'une arme (R47) : un dé au départ, deux au niveau 4, trois au niveau 7. Ses autres effets grandissent en portée ou en durée quand il le dit.
+- **R126.** Un pouvoir fait du bruit, de 0 à 5, écrit sur l'école, comme une arme (R53, R234). Et les entités le sentent à 30 m, même quand il est silencieux pour les humains.
+- **R127.** Le dérapage : sur une catastrophe, ou quand l'agent perd le contrôle (R71), le pouvoir part tout seul. Le MJ dit ce qui part : le feu prend autour de lui, le télépathe entend l'entité, le téléporteur arrive ailleurs.
+- **R128.** Chaque école a un défaut, toujours là, écrit avec elle.
+- **R129.** Le pouvoir unique s'écrit à deux, le joueur et le MJ, sur le même moule : un chemin de trois rangs, un prix, un bruit et un défaut. Un seul par agent.
+- **R130.** Un objet anormal (R231) donne aussi un pouvoir, sans module, avec son effet secondaire. Un éveil pendant le jeu peut donner un rang 1 sans module, si le MJ le veut.
 
-## Les classes
+### L'usage libre
 
-- **R155.** Assaut (parer) : Élan, il garde l'endurance qu'il n'a pas dépensée, jusqu'à 4 au-dessus de son maximum. Familles : lames, armes d'épaule. Détail plus bas.
-- **R156.** Traqueur (parer) : marque une entité qu'il voit (2 d'endurance). Contre elle : 1 dé d'avantage pour la toucher, et il apprend une de ses résistances. Une marque à la fois, jusqu'à la fin du combat. Familles : lames, armes de poing. Détail plus bas.
-- **R157.** Infiltré (éviter) : tant qu'il n'est pas vu, son premier geste de chaque tour ne coûte pas d'endurance. Familles : lames, armes de poing. Détail plus bas.
-- **R158.** Rempart (encaisser) : une fois par tour, prend à sa place un coup qui touche un allié collé à lui, pour 1 d'endurance. Familles : armes contondantes, armes d'épaule. Détail plus bas.
-- **R159.** Médecin (éviter) : une fois par tour, sans jet, calme un allié qui l'entend (3 d'endurance, +1d6 de santé mentale). Quand il soigne quelqu'un, il efface aussi une de ses chutes à 0 PV. Familles : lames, armes de poing. Détail plus bas.
+- **R131.** Avec au moins un rang dans une école, l'agent peut faire ce que sa matière permet, pas seulement ses techniques. Il décrit ce qu'il fait, on lit la taille dans le tableau, et il paie son prix (R123). Son meilleur rang dans l'école fixe la plus grosse taille qu'il peut payer. Le MJ tranche quand le tableau ne suffit pas.
+- **R132.** Quatre tailles, et cinq aspects : les dégâts, le poids, la distance, la zone et la complexité. Chaque aspect dont il se sert a son cran dans le tableau ; le plus grand cran donne la taille, et la taille donne le prix. Un aspect dont il ne se sert pas ne compte pas. *Soulever une voiture (grande) à 5 cases (moyenne) sans frapper personne : grande, 6 d'endurance.* Les dés suivent R125 : un dé, deux au niveau 4, trois au niveau 7. Le bruit s'ajoute à celui de l'école (R126). La Télépathie et la Médiumnité, payées en santé mentale, coûtent la moitié : 1, 2, 3 et 5.
 
-## Le Rempart
+| Aspect | Petite | Moyenne | Grande | Énorme |
+| --- | --- | --- | --- | --- |
+| Prix | 1 | 3 | 6 | 10 |
+| Demande | rang 1 | rang 1 | rang 2 | rang 3 |
+| Bruit en plus | 0 | 0 | 1 | 2 |
+| Dégâts | d4 | d8 | d10 | d12 |
+| Poids | 2 kg : un objet tenu en main | 100 kg : un homme | 1 500 kg : une voiture | 10 tonnes : un camion, un plafond |
+| Distance | à portée de main | 5 cases | 10 cases | 30 cases |
+| Zone | une cible | une cible et ce qui la touche | 3 cases autour d'un point, ou un mur de 3 cases | 5 cases autour d'un point, ou un couloir |
+| Complexité | un geste simple | un geste précis (100) | plusieurs choses à la fois (120) | tout un lieu d'un coup (140) |
 
-- **R160.** Niveau 1 : armes contondantes et d'épaule, la réaction encaisser, et Protéger : une fois par tour, il prend à sa place un coup qui touche un allié collé à lui, pour 1 d'endurance.
-- **R161.** Niveau 5 : Protéger marche aussi pour un allié à 3 m ; il fait le pas vers lui sans payer de déplacement.
-- **R162.** Niveau 10 : sur un coup pris à la place d'un allié, encaisser ne coûte rien.
-- **R163.** Niveau 15 : Protéger deux fois par tour.
-- **R164.** Niveau 20 : une fois par combat, un coup pris pour un allié qui devrait le mettre à 0 PV le laisse à 1 PV.
-- **R165.** Bousculer : après avoir protégé, il repousse l'attaquant de 2 cases (2 d'endurance). S'il heurte un mur : 1d6 contondant.
-- **R166.** Garde haute : les alliés collés à lui ont +5 en Esquive.
-- **R167.** Provocation (2 d'endurance) : un ennemi qui l'entend, à 7 cases au plus, a 1 dé de désavantage pour attaquer quelqu'un d'autre que lui, jusqu'au prochain tour de Marc.
-- **R168.** Riposte : après avoir encaissé un coup au corps à corps, il fait une attaque légère contre l'attaquant pour 1 d'endurance au lieu de 2.
-- **R169.** Second souffle : une fois par combat, pour 3 d'endurance, il regagne 1d6 + Constitution ÷ 10 PV.
-- **R170.** Ancré : on ne peut ni le faire tomber ni le déplacer contre son gré, et le saisir coûte 2 d'endurance de plus.
-- **R171.** Escorte : un allié qui se déplace collé à lui compte comme à couvert partiel contre les tirs.
-- **R172.** Sauveteur : porter un allié ne le ralentit pas, et stabiliser un allié à 0 PV lui coûte 1 d'endurance au lieu de 3.
+- **R133.** L'usage libre blesse, déplace, bloque, éclaire ou cache. Il ne fait pas ce qu'une technique est seule à faire : faire perdre un tour, faire obéir, ramener, enfermer. Pour ça, il faut la technique, à son prix.
+- **R134.** Une arme, un mur ou un bouclier créés par un pouvoir durent la scène, sans rien payer de plus. Un seul à la fois par école : en créer un autre fait disparaître le premier.
+- **R135.** Un agent qui a deux écoles peut les mêler dans un usage libre : il paie les deux prix, et la taille ne dépasse pas celle que permet son plus petit rang. *Pyromancie 1 et Cryomancie 1 : un brouillard de vapeur à 5 cases, pour 3 + 3 d'endurance.* Les ponts, plus tard, feront la même chose moins cher.
+- **R136.** Le jet d'un usage libre. Contre quelqu'un : 1d100 + Esprit + maîtrise contre l'Esquive (R124) ; dans une zone, un seul jet, comparé à l'Esquive de chacun. Sans personne en face : un geste simple réussit sans jet ; un geste plus complexe demande un jet d'Esprit contre le nombre écrit à la ligne Complexité. Raté, le prix est payé et le MJ dit ce qui va de travers.
 
-## Le Médecin
-
-- **R173.** Niveau 1 : lames et armes de poing, la réaction éviter, et Calmer en plein combat : une fois par tour, pour 3 d'endurance et sans jet, un allié qui l'entend regagne 1d6 de santé mentale. Quand il soigne quelqu'un, il efface aussi une de ses chutes à 0 PV.
-- **R174.** Niveau 5 : il peut soigner deux fois le même blessé dans une scène, et soigner lui coûte 2 d'endurance au lieu de 3.
-- **R175.** Niveau 10 : calmer et soigner rendent un dé de plus (2d6 au lieu de 1d6).
-- **R176.** Niveau 15 : une fois par mission, il ramène un allié mort depuis un tour au plus. L'allié revient à 0 PV, stable, et garde ses chutes.
-- **R177.** Niveau 20 : ses soins rendent toujours le maximum des dés.
-- **R178.** Triage : sans dépenser de geste, il sait combien de PV et quelles blessures ont tous ceux qu'il voit.
-- **R179.** Adrénaline : une drogue de combat qu'il donne n'apporte pas de cran de fatigue ensuite.
-- **R180.** Garrot express : arrêter un saignement, léger ou grave, lui coûte 1 d'endurance et ne demande pas de jet.
-- **R181.** Sang-froid sous le feu : 1 dé d'avantage pour soigner ou stabiliser quand un ennemi peut le viser.
-- **R182.** Thérapeute : entre deux missions, un allié dont il s'occupe regagne 1d6 de santé mentale de plus, en plus de sa propre activité.
-- **R183.** Toxicologue : il reconnaît un poison ou une drogue sans jet, et un antidote qu'il donne arrête l'effet tout de suite.
-- **R184.** Anatomie : avec une lame, viser une zone (bras, jambes, tête) lui coûte 1 dé de désavantage de moins.
-- **R185.** Infirmier de campagne : un repos court qu'il surveille rend la moitié des PV au lieu d'un quart.
-
-## L'Infiltré
-
-- **R186.** Niveau 1 : lames et armes de poing, la réaction éviter, et Invisible : tant qu'il n'est pas vu, son premier geste de chaque tour ne coûte pas d'endurance.
-- **R187.** Niveau 5 : il peut se cacher en plein combat derrière une couverture lourde : 2 d'endurance et un jet de Discrétion contre la Perception passive des ennemis.
-- **R188.** Niveau 10 : ses deux premiers gestes du tour sont gratuits tant qu'il n'est pas vu.
-- **R189.** Niveau 15 : son élimination silencieuse marche aussi de face, sur une cible qui ne l'a pas encore vu. Contre une créature, elle donne un super critique au lieu d'un critique.
-- **R190.** Niveau 20 : Fantôme. Une fois par mission, pendant 10 tours, personne ne peut le voir ni l'entendre tant qu'il ne frappe pas.
-- **R191.** Crocheteur : 1 dé d'avantage sur les serrures, et il crochète deux fois plus vite.
-- **R192.** Déguisement : 1 dé d'avantage en Tromperie pour se faire passer pour quelqu'un, avec une tenue ou un badge.
-- **R193.** Pas léger : courir ne fait pas de bruit, et il reste caché même en courant.
-- **R194.** Lame dans le dos : contre une cible qui ne l'a pas vu, son arme lance un dé de plus.
-- **R195.** Diversion (2 d'endurance) : un bruit ou un objet lancé attire un ennemi qui ne l'a pas vu vers un point à 7 cases au plus.
-- **R196.** Sans traces : cacher un corps lui prend un tour au lieu d'une minute, et un corps qu'il a caché ne fait pas baisser la discrétion de la mission.
-- **R197.** Esquive vive : éviter lui coûte 1 d'endurance au lieu de 2.
-- **R198.** Repérage : en une minute dans un lieu, il repère les caméras, les alarmes et les rondes des gardes (Investigation avec 1 dé d'avantage).
-
-## L'Assaut
-
-- **R199.** Niveau 1 : lames et armes d'épaule, la réaction parer, et Élan : l'endurance qu'il ne dépense pas reste, jusqu'à 4 au-dessus de son maximum.
-- **R200.** Niveau 5 : Charge. Une fois par tour, se déplacer de 4 cases au plus vers un ennemi ne coûte rien s'il l'attaque au corps à corps juste après.
-- **R201.** Niveau 10 : Élan monte à 8 au-dessus du maximum, et parer lui coûte 2 d'endurance au lieu de 3.
-- **R202.** Niveau 15 : Déchaînement. Une fois par combat, pendant un tour, ses attaques coûtent moitié moins d'endurance (arrondi au-dessus).
-- **R203.** Niveau 20 : Inarrêtable. Une fois par combat, quand il tombe à 0 PV, il joue encore un tour complet avant de tomber.
-- **R204.** Enchaînement : quand il met un ennemi à 0 PV au corps à corps, il fait une attaque légère gratuite contre un autre ennemi collé à lui.
-- **R205.** Suppression : une rafale sans viser (3 balles, attaque normale) sur une cible à couvert. Jusqu'à son prochain tour, si la cible sort de son couvert, elle prend les dégâts de l'arme.
-- **R206.** Désarmer : quand il pare avec 30 points d'écart ou plus, l'attaquant lâche son arme.
-- **R207.** Coup de bélier : une attaque lourde au corps à corps qui touche fait tomber une cible de taille humaine.
-- **R208.** Dos au mur : sous la moitié de ses PV, il récupère 2 d'endurance de plus par tour.
-- **R209.** Rechargement éclair : recharger lui coûte 1 d'endurance (2 au lieu de 4 pour un revolver ou une arbalète).
-- **R210.** Bond : une fois par tour, se jeter à couvert derrière un obstacle à 2 cases au plus ne coûte rien.
-- **R211.** Gros calibre : il maîtrise aussi les armes lourdes et explosifs, et ses grenades touchent 3 cases autour du point d'impact au lieu de 2.
-
-## Le Traqueur
-
-- **R212.** Niveau 1 : lames et armes de poing, la réaction parer, et Marquer : pour 2 d'endurance, il marque une entité qu'il voit. Contre elle : 1 dé d'avantage pour la toucher, et il apprend une de ses résistances. Une marque à la fois, jusqu'à la fin du combat.
-- **R213.** Niveau 5 : Pisteur. Une entité qu'il a marquée laisse une trace qu'il peut suivre jusqu'à la fin de la mission : 1 dé d'avantage en Survie pour la retrouver.
-- **R214.** Niveau 10 : marquer ne coûte plus d'endurance, et la marque lui apprend toutes les résistances de l'entité et sa faiblesse.
-- **R215.** Niveau 15 : deux marques à la fois.
-- **R216.** Niveau 20 : Exécuteur. Contre une entité marquée, ses critiques (96 à 99) deviennent des super critiques.
-- **R217.** Savoir des entités : 1 dé d'avantage en Investigation pour reconnaître une entité, un rituel ou un symbole.
-- **R218.** Instinct du chasseur : il sait toujours dans quelle direction se trouve l'entité marquée, même sans la voir.
-- **R219.** Piégeur : poser un piège lui prend un tour au lieu d'une minute. Une entité marquée prise dedans ne peut pas bouger à son prochain tour.
-- **R220.** Munitions préparées : entre deux missions, en plus de son activité, il prépare 6 balles spéciales (argent, fer ou sel) sans les payer.
-- **R221.** Endurci : face à un type d'entité qu'il a déjà marqué, chaque rencontre retire deux dés à la perte de santé mentale au lieu d'un.
-- **R222.** Point faible : contre l'entité marquée, il ignore 2 points d'armure.
-- **R223.** Désigner : une fois par tour, pour 1 d'endurance, un allié qui l'entend a aussi 1 dé d'avantage à sa prochaine attaque contre l'entité marquée.
-- **R224.** Plaie ouverte : quand il touche l'entité marquée, elle ne régénère pas jusqu'à son prochain tour.
+> Les numéros R121 et R137 à R224 sont libres : les dons et les classes de la version 11 sont devenus des modules, rangés dans [modules.md](modules.md).
 
 ## Équipement
 
@@ -315,7 +236,7 @@ Chaque règle se juge contre ce texte : si elle n'aide ni à la peur, ni aux cho
 - **R228.** Accessoires d'arme : silencieux (bruit −3), lunette (se préparer à plus de 10 cases donne 2 dés d'avantage au lieu d'1), lampe (on voit à 10 cases dans le noir, mais on est vu de loin), chargeur long (deux fois plus de balles). Chacun agrandit l'arme d'une case dans le sac.
 - **R229.** Munitions spéciales : incendiaires (feu), électriques, acides : elles changent le type de dégâts. Argent, fer, sel : même type, mais elles touchent la faiblesse d'une entité si c'est la sienne. Les balles bénites disparaissent, puisqu'il n'y a pas de dégâts sacrés.
 - **R230.** Gadgets : détecteurs (mouvement, chaleur, champ électrique), drones, grenades (fumée, aveuglante, fragmentation), pièges et mines, effaceur de mémoire. Chacun a sa règle sur sa fiche d'objet.
-- **R231.** Objets anormaux : puissants, avec un effet secondaire écrit sur l'objet. Pour l'instant, ce sont eux qui donnent la plupart des pouvoirs.
+- **R231.** Objets anormaux : puissants, avec un effet secondaire écrit sur l'objet. Ils donnent un pouvoir sans prendre de module (R130).
 - **R232.** Véhicules : PV, armure, Vitesse et places. Conduire : Agilité plus le bonus du véhicule ; une poursuite se joue en jets opposés.
 - **R256.** Chaque arme à feu a un calibre ; une munition du même calibre (un chargeur, une poignée de cartouches) la remplit.
 - **R233.** Fabriquer ou améliorer entre deux missions, avec le bon domaine : Mécanique pour une arme, Chimie pour une drogue ou un explosif, Électronique pour un détecteur. Un jet réussi : l'objet est prêt pour la mission suivante.

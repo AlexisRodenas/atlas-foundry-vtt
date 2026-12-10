@@ -1234,7 +1234,7 @@ Nom trouvé : A.T.L.A.S., Autorité de Traitement et de Localisation des Anomali
 
 ## Le bilan du système
 
-> 9 décembre 2026. Après des recherches sur ce qui fait un bon système (questions de conception, budget de complexité, spirale de la mort, enquête, pousser un jet, peur par type, rareté, outils de sécurité, tests), 23 propositions ont été votées sur une [page de bilan](https://claude.ai/artifact/UiCQrGDebmocRzv5Pnvovc).
+> 9 décembre 2026. Après des recherches sur ce qui fait un bon système (questions de conception, budget de complexité, spirale de la mort, enquête, pousser un jet, peur par type, rareté, outils de sécurité, tests), 23 propositions ont été votées sur une page de bilan.
 
 ### Ce qui change dans les règles
 
@@ -1269,3 +1269,147 @@ La santé mentale automatique, le bouton FORCER, recharger, la fin de mission en
 - Les munitions ne servent que depuis les poches (R38, R227, R256).
 - Les classes seront revues : elles ne satisfont pas encore.
 
+
+## Les modules
+
+> 9 décembre 2026. Les classes sont remplacées par des modules. Trois pages de recherche (refonte des classes, agents et pouvoirs, les modules), puis l'idée d'Alexis : des niveaux modulaires. Le détail est proposé sur le catalogue des modules.
+
+### Ce qui est décidé
+
+| Proposition | Avis | Devient |
+| --- | --- | --- |
+| Plus de « vie d'avant » (ancien métier) | idée d'Alexis | R20 disparaît ; la spécialité donne les +5 aux talents et les armes |
+| Un module par niveau, chacun dit ce qu'il demande (rien, une caractéristique, un module, une origine, une spécialité, un événement) | idée d'Alexis | Remplace les dons et les classes (R110 à R224) |
+| Une seule liste de modules | oui | Dons, techniques, rangs de pouvoir, cicatrices |
+| La spécialité reprend ce que donnait l'ancien métier | oui | Deux familles d'armes, une réaction, +5 à trois talents |
+| Dix niveaux | oui | R108 passera de 20 à 10 niveaux |
+| Trois paliers (I au niveau 1, II au 4, III au 7) | oui | |
+| Origine Humain (silencieux, +10 de santé mentale) | non | |
+| Origine Éveillé | non | Un pouvoir est un module comme un autre |
+| Les espèces plus tard | non | Elles reviennent maintenant, comme origines |
+| Module caché : rang I gratuit, bon et mauvais côté, traitement de l'agence | oui | |
+| Cases d'exposition (trois expositions ouvrent le module) | bof | Option du MJ |
+| Lycanthropie, vampirisme, mutation, Revenu de l'enfer, lien avec un objet, cobaye | oui | Modules cachés |
+| Passager (l'ancien Possédé) | non | |
+| Écoles de pouvoir, prix, bruit, dérapage | oui | Note : des chemins de plusieurs rangs, reliés par des ponts |
+| Intervention, Protection, Éclaireur, Tireur d'élite, Médecin de combat, Renseignement, Confinement | oui | |
+| Liaison | bof | Revue sur le catalogue |
+| Génie | non | Les drones deviennent des modules ouverts |
+| Une réaction à la peur par spécialité | oui | Retirée ensuite, avec la deuxième version de la fiche |
+| Des modules qui changent la façon de jouer, peu de « +5 » | oui | Seule Amélioration donne des points de caractéristique |
+| Formation (entrer dans une autre spécialité) | pas de vote | |
+
+### Remarques d'Alexis
+
+- L'origine (l'espèce) et la spécialité grandissent avec les niveaux et donnent un module ou plus. L'origine un peu moins : c'est plus dur à écrire.
+- Des modules simples sont bienvenus, comme une maîtrise.
+- On doit pouvoir construire une spécialité avec des modules.
+- Certains modules grandissent avec le niveau.
+- Créer une origine doit être facile : le changelin part avec un module qui le transforme.
+- Les agents auront beaucoup de modules : c'est l'identité du jeu.
+- Les écoles : plusieurs chemins de rangs 1, 2, 3…, avec des ponts. Exemple : la télékinésie, avec un module qui gère les gaz, fait un peu de pyromancie.
+
+### Le catalogue (quatrième tour)
+
+> 9 décembre 2026. Votes sur le catalogue des modules. Ce qui passe est écrit dans [regles.md](regles.md#progression) (R108 à R130, version 12) et dans [modules.md](modules.md). La suite est en vote sur Pouvoirs libres.
+
+| Proposition | Avis | Devient |
+| --- | --- | --- |
+| Le tableau des niveaux : un module au choix par niveau, la spécialité aux niveaux 1, 3, 6, 9 et 10, l'origine aux niveaux 1 et 5 | oui | R110 |
+| Les modules de spécialité ouverts à tous ; Formation disparaît | oui | R120 |
+| Les modules évolutifs (niveaux 4 et 7) | oui | R113 |
+| Les maîtrises (armes, outil, talents) ; 1 dé de désavantage sans la maîtrise d'un outil | oui | R115, R116 |
+| Le modèle d'une origine | oui, avec une note | R117 : pas de malus, des bonus plus variés, une faiblesse pas obligatoire |
+| Humain, changelin, hybride des profondeurs, être artificiel, ruche, possédé ; le psychique retiré | pas de vote | Réécrits sans malus, en vote au tour suivant |
+| Intervention, Protection, Éclaireur, Tireur d'élite, Médecin de combat, Renseignement, Liaison | oui | [modules.md](modules.md#les-spécialités) |
+| Confinement | non | |
+| N'importe qui peut prendre un pouvoir | pas de vote | Déjà décidé avec le retrait de l'Éveillé : R122 |
+| Un pouvoir d'attaque monte comme une arme | oui | R125 |
+| Bloodmancie, Pyromancie, Cryomancie, Télékinésie, Télépathie, Téléportation, Médiumnité, pouvoir unique | oui | [modules.md](modules.md#les-pouvoirs) |
+| Les huit ponts | pas de vote | Plus tard (note), dans [plus-tard.md](plus-tard.md#les-ponts-pour-plus-tard) |
+| La liste ouverte, paliers I, II et III | oui | [modules.md](modules.md#la-liste-ouverte) |
+| Les drones | non | |
+| Les six modules cachés, en rangs I à III | pas de vote | Plus tard (note), dans [plus-tard.md](plus-tard.md#les-modules-cachés-votés-oui) |
+
+### Ajouté en écrivant les règles
+
+Ce qu'il a fallu trancher pour que les règles tiennent. Tout est soumis au vote du tour suivant.
+
+- Le jet d'un pouvoir : 1d100 + Esprit + maîtrise contre l'Esquive ; jet opposé d'Esprit contre un esprit ; pas de jet sans opposition (R124).
+- Le prix d'un rang : 2, 4 ou 6 (R123).
+- La maîtrise des armes grandit aux niveaux 4 et 7 (+15, puis +20), comme les modules évolutifs (R40).
+- Le module Tireur d'élite devient Tir à la tête : la spécialité porte déjà ce nom.
+- Crocheteur donne aussi la maîtrise des crochets.
+- Les faveurs ne donnent plus +10 au-delà de 70 (R114).
+- Ramener (le sommet du Médecin de combat) ne donne pas encore Revenu de l'enfer, qui attend avec les modules cachés.
+- Les techniques qu'aucune spécialité n'a reprises sont rangées dans plus-tard.md (au cinquième tour, elles entrent dans la [liste ouverte](modules.md#la-liste-ouverte)).
+
+### Remarques d'Alexis
+
+- Origine : pas de malus, des bonus plus variés ; la faiblesse n'est pas obligatoire.
+- Les modules cachés et les ponts : plus tard.
+- Plus de liberté dans les pouvoirs. Exemple : la bloodmancie crée une arme dont la taille dépend de la quantité de sang, comme Power dans Chainsaw Man.
+
+### Pouvoirs libres (cinquième tour)
+
+> 9 décembre 2026. Votes sur Pouvoirs libres, sans note. Ce qui passe est écrit dans [regles.md](regles.md#lusage-libre) (version 13) et dans [modules.md](modules.md).
+
+| Proposition | Avis | Devient |
+| --- | --- | --- |
+| L'usage libre d'une école : l'agent décrit, le MJ dit la taille, l'agent paie ; le meilleur rang fixe la plus grosse taille | oui | R131 |
+| Les quatre tailles : 1, 3, 6, 10 ; d4, d8, d10, d12 ; moitié prix en santé mentale | oui | R132 |
+| L'arme de sang : la taille suit le sang versé (1, 3, 6 ou 10 PV) | oui | Rang 1 du chemin Lame de sang, [modules.md](modules.md#bloodmancie) |
+| Les techniques gardent leur place (faire perdre un tour, faire obéir, ramener, enfermer) | oui | R133 |
+| Ce qui est créé dure la scène, un à la fois par école | oui | R134 |
+| Mêler deux écoles : les deux prix, la taille du plus petit rang | oui | R135 |
+| Le nouveau modèle d'origine : deux bonus, une faiblesse donne un troisième | oui | R117 |
+| La liste des bonus | oui | R117 |
+| Humain : deux bonus au choix | oui | R118 |
+| Changelin, hybride des profondeurs, être artificiel, ruche | oui | [modules.md](modules.md#les-origines) |
+| Possédé | non | Retiré |
+| Retirer le psychique | non | Le psychique reste : réécrit sur le nouveau modèle, sans vote |
+| Les tables du corps de plus-tard.md, telles quelles | oui | Avec chaque origine ; R91 |
+| Le jet d'un pouvoir (1d100 + Esprit + maîtrise) | oui | R124 |
+| Le prix d'un rang : 2, 4, 6 | oui | R123 |
+| La maîtrise des armes grandit aux niveaux 4 et 7 | oui | R40 |
+| Tir à la tête | oui | [modules.md](modules.md#palier-ii-dès-le-niveau-4) |
+| Crocheteur donne la maîtrise des crochets | oui | |
+| Les faveurs ne passent plus 70 | bof | Reste écrit (R114) ; à revoir en jouant |
+| Les seize techniques sans spécialité dans la liste ouverte | oui | [modules.md](modules.md#la-liste-ouverte) |
+
+### Ajouté en écrivant les règles (cinquième tour)
+
+- Le psychique, gardé par le vote, est réécrit sans malus : +10 en Esprit et défense mentale 2 ; au niveau 1, un rang 1 de Télépathie ou de Télékinésie qui coûte 1 de moins ; au niveau 5, un rang 1 de l'autre école ; sa faiblesse (1 de plus à chaque perte de santé mentale) donne +3 de santé mentale.
+- Soigner une autre origine (Biologie, 1 dé de désavantage si le corps est très différent) passe de plus-tard.md à R91.
+- Sur la table de la ruche, « son pouvoir » devient « son essaim éclaireur », puisque son module du niveau 1 remplace l'ancien pouvoir.
+
+## La fiche, deuxième version
+
+> 10 décembre 2026. Demandes d'Alexis après avoir essayé la fiche et les modules.
+
+| Demande | Devient |
+| --- | --- |
+| La touche GUIDE ouvre les règles et le mode d'emploi, avec une recherche | Une page à part, tirée de regles.md, de modules.md et de [fiche.md](fiche.md) |
+| Enlever le texte en trop | Fait ; les bonus à zéro ne se montrent qu'en modification |
+| Les poches dans les onglets 1, 3, 4 et 5 | Fait |
+| Des compendiums rangés, avec les règles, une scène et des acteurs d'essai | Six compendiums, dont une mission d'essai qui s'importe d'un clic |
+| « Face à la peur » ne sert pas | Retiré de la fiche, de la fenêtre de niveau et des règles : R119 n'en parle plus, R121 est libre |
+| Redimensionner la fenêtre | Fait, pour toutes les fiches |
+| Des cases d'accès rapide dans l'onglet Agent | Huit cases : talent, arme, objet, module ou usage libre |
+| La fin de mission n'est pas sur la fiche | Un bouton du MJ, en bas de la liste des acteurs |
+| Les modules dans un onglet 7, mieux rangés et mieux décrits | Par spécialité, origine, maîtrises, liste ouverte et école, avec le prix, la limite et les niveaux 4 et 7 |
+| L'usage libre : un tableau, et une fiche modèle | Le tableau de l'école sur la fiche ; un objet « usage libre » à préparer d'avance (dégâts, poids, distance, zone, complexité) |
+| Un bouton pour modifier, réservé au propriétaire | MODIFIER, en haut à droite : sans lui, les champs sont fermés |
+| Des messages de chat plus jolis | Des cartes dans le style du Minitel, dans les trois thèmes |
+| Une aide au survol, pas tout de suite | Après une demi-seconde |
+
+### Ajouté en codant la fiche (version 14)
+
+Le tableau de l'usage libre demandait des nombres que les règles ne donnaient pas, et certains modules ne disaient pas assez comment ils se jouent. Rien de tout cela n'a été voté.
+
+- **L'usage libre, aspect par aspect** (R132, R136) : cinq aspects, chacun à son cran ; le plus haut donne la taille et le prix. Un geste complexe demande un jet d'Esprit contre 100, 120 ou 140.
+- **Épines** : 2d6 perforant, 3d6 au niveau 7, un seul jet comparé à l'Esquive de chacun. **Projectile** : 2d6 contondant, 3d6 au niveau 7. **Poussée** : une attaque contre l'Esquive.
+- **Pacte de sang** : il prend la moitié des dégâts de l'allié. **Mur de feu** et **Mur de glace** durent la scène.
+- **Suggestion, Terreur, Domination, Fouille, Exorciser, Marionnette** : un jet opposé d'Esprit.
+- **Parler à un mort** : devant son corps. **Provocation** et **Diversion** : leur prix est écrit dans leur texte.
+- **Dans les compendiums** : l'armure des protections (1, 2 et 4), les règles des douze gadgets et les rampants sont des propositions à essayer.
