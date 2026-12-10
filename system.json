@@ -2,7 +2,7 @@
   "id": "atlas",
   "title": "A.T.L.A.S.",
   "description": "Autorité de Traitement et de Localisation des Anomalies Surnaturelles. Un jeu de rôle d'horreur moderne : un jet d100 à faire dépasser 100, l'endurance pour chaque geste, la santé mentale comme deuxième barre de vie. Fiche en écran de Minitel, corps, sac et santé mentale.",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "compatibility": {
     "minimum": "14",
     "verified": "14.369"
