@@ -1,6 +1,6 @@
 # Licence du texte des règles
 
-Le texte des règles et des documents de conception, dans le dossier [`docs`](docs/), est mis à disposition selon les termes de la licence **Creative Commons Attribution - Pas d'Utilisation Commerciale - Partage dans les Mêmes Conditions 4.0 International (CC BY-NC-SA 4.0)**.
+Le texte des règles et des documents de conception, dans le dossier [`docs`](docs/), le catalogue des modules qui en est tiré, dans le dossier [`catalogue`](catalogue/), et les compendiums fabriqués à partir d'eux, dans le dossier `packs`, sont mis à disposition selon les termes de la licence **Creative Commons Attribution - Pas d'Utilisation Commerciale - Partage dans les Mêmes Conditions 4.0 International (CC BY-NC-SA 4.0)**.
 
 Texte de la licence : https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr
 

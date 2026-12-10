@@ -1,0 +1,15 @@
+{
+  "name": "atlas-foundry-vtt",
+  "private": true,
+  "type": "module",
+  "description": "Outils du système A.T.L.A.S. : le jeu lui-même n'a besoin d'aucun paquet.",
+  "scripts": {
+    "test": "node tests/regles.test.mjs && node tests/modules.test.mjs && node tests/recherche.test.mjs && node tests/sac.test.mjs && node tests/compendiums.test.mjs",
+    "catalogue": "node tools/catalogue.mjs",
+    "guide": "node tools/guide.mjs",
+    "compendiums": "node tools/compendiums.mjs"
+  },
+  "devDependencies": {
+    "@foundryvtt/foundryvtt-cli": "^3.0.5"
+  }
+}

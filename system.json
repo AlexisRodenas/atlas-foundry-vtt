@@ -33,6 +33,17 @@
       "libre": {}
     }
   },
+  "packs": [
+    { "name": "regles", "label": "Règles et mode d'emploi", "path": "packs/regles", "type": "JournalEntry", "system": "atlas", "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" } },
+    { "name": "modules", "label": "Modules", "path": "packs/modules", "type": "Item", "system": "atlas", "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" } },
+    { "name": "usages-libres", "label": "Usages libres (modèles)", "path": "packs/usages-libres", "type": "Item", "system": "atlas", "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" } },
+    { "name": "equipement", "label": "Équipement", "path": "packs/equipement", "type": "Item", "system": "atlas", "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" } },
+    { "name": "acteurs", "label": "Acteurs : agents, entités, coffres", "path": "packs/acteurs", "type": "Actor", "system": "atlas", "ownership": { "PLAYER": "NONE", "ASSISTANT": "OWNER" } },
+    { "name": "mission", "label": "Mission d'essai", "path": "packs/mission", "type": "Adventure", "system": "atlas", "ownership": { "PLAYER": "NONE", "ASSISTANT": "OWNER" } }
+  ],
+  "packFolders": [
+    { "name": "A.T.L.A.S.", "sorting": "m", "color": "#1f5f63", "packs": ["regles", "modules", "usages-libres", "equipement", "acteurs", "mission"] }
+  ],
   "grid": {
     "type": 1,
     "distance": 1.5,

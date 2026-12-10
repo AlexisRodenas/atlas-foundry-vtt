@@ -1,0 +1,5 @@
+# Des fins de ligne LF partout, même sous Windows : les outils lisent docs/ ligne par ligne
+* text=auto eol=lf
+*.ttf binary
+# Les compendiums (LevelDB) : des fichiers binaires, à ne jamais convertir
+packs/** -text
