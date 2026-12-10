@@ -1,8 +1,9 @@
-<div class="atlas-carte {{verdict.classe}}">
-  <header><b>{{label}}</b><span>{{difficulte}}</span></header>
-  <div class="total"><b>{{total}}</b><span>{{verdict.texte}}</span></div>
-  <p class="detail">d100 : {{d100}} · {{localize "ATLAS.Score"}} {{score}}{{#each d10}} · d10 : {{#if (lt ../des 0)}}−{{else}}+{{/if}}{{this}}{{/each}}{{#if modif}} · {{modif}}{{/if}}</p>
-  {{#if coche}}<p class="note"><i class="fa-solid fa-check" inert></i> {{localize "ATLAS.Chat.Coche"}}</p>{{/if}}
-  {{#each notes}}<p class="note">{{{this}}}</p>{{/each}}
-  {{#if peutForcer}}<div class="boutons"><button type="button" data-atlas="forcer">{{localize "ATLAS.Forcer.Bouton"}}</button></div>{{/if}}
+<div class="atlas-carte jet {{verdict.classe}}">
+  <header><b>{{label}}</b><span>{{#if genre}}{{genre}}{{else}}{{difficulte}}{{/if}}</span></header>
+  <div class="resultat"><b class="total">{{total}}</b><span class="verdict">{{verdict.texte}}</span></div>
+  <div class="mesure" aria-hidden="true"><i style="width: {{jauge.pct}}%"></i><u style="left: {{jauge.seuil}}%"></u></div>
+  <p class="des"><span class="de">d100 <b>{{d100}}</b></span><span class="de">+{{score}}</span>{{#each d10}}<span class="de {{#if (lt ../des 0)}}moins{{else}}plus{{/if}}">{{#if (lt ../des 0)}}−{{else}}+{{/if}}d10 <b>{{this}}</b></span>{{/each}}{{#if modif}}<span class="de">{{#if (gt modif 0)}}+{{/if}}{{modif}}</span>{{/if}}<span class="de contre">{{localize "ATLAS.Jet.Contre"}} {{contre}}</span></p>
+  {{#if notes.length}}<ul class="notes">{{#each notes}}<li>{{{this}}}</li>{{/each}}</ul>{{/if}}
+  {{#if coche}}<p class="coche"><i class="fa-solid fa-square-check" inert></i> {{localize "ATLAS.Chat.Coche"}}</p>{{/if}}
+  {{#if peutForcer}}<div class="boutons"><button type="button" data-atlas="forcer" data-tooltip="ATLAS.Info.Forcer">{{localize "ATLAS.Forcer.Bouton"}}</button></div>{{/if}}
 </div>

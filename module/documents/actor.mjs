@@ -2,6 +2,7 @@ import { ATLAS } from "../config.mjs";
 import { CATEGORIES, effetZone, paliersFranchis, perteFatigue, pertesSaignements, progresse, risqueControle, saignementsGraves, seuilSurvie } from "../regles.mjs";
 import { verifierPlace } from "../sac.mjs";
 import { trouverPlace, versSac } from "./item.mjs";
+import { annoncer } from "../annonce.mjs";
 
 const { renderTemplate } = foundry.applications.handlebars;
 const fmt = (k, d) => game.i18n.format(k, d);
@@ -192,18 +193,17 @@ export default class AtlasActor extends foundry.documents.Actor {
         await this.update({ "system.pv.value": apres });
         lignes.push(fmt("ATLAS.Chat.Saignements", { nom: foundry.utils.escapeHTML(this.name), pertes, avant, apres }));
         if ( apres === 0 ) lignes.push(fmt("ATLAS.Chat.ZeroPVAgent", { nom: foundry.utils.escapeHTML(this.name), seuil: this.system.survie.seuil }));
-        return this.#annoncer(lignes, rolls);
+        return this.#annoncer(lignes, rolls, { icone: "fa-droplet", ton: "ko" });
       }
     }
     else if ( s.survie.actif && !s.survie.mort && !s.survie.stable ) {
       lignes.push(fmt("ATLAS.Chat.RappelSurvie", { nom: foundry.utils.escapeHTML(this.name), seuil: s.survie.seuil }));
-      return this.#annoncer(lignes);
+      return this.#annoncer(lignes, [], { icone: "fa-heart-pulse", ton: "ko" });
     }
   }
 
-  async #annoncer(lignes, rolls = []) {
-    const content = await renderTemplate("systems/atlas/templates/chat/annonce.hbs", { texte: lignes.join("<br>") });
-    return foundry.documents.ChatMessage.create({ speaker: foundry.documents.ChatMessage.getSpeaker({ actor: this }), content, rolls });
+  #annoncer(lignes, rolls = [], aspect = {}) {
+    return annoncer(this, lignes, rolls, {}, aspect);
   }
 
   /* -------------------------------------------- */
@@ -242,7 +242,7 @@ export default class AtlasActor extends foundry.documents.Actor {
     }
     const avant = this.system.sm.value, apres = Math.max(0, avant - Math.max(0, n));
     update["system.sm.value"] = apres;
-    await this.#annoncer([fmt("ATLAS.SM.Perte", { nom: esc(this.name), n, avant, apres, raison: esc(raison) }), ...lignes], rolls);
+    await this.#annoncer([fmt("ATLAS.SM.Perte", { nom: esc(this.name), n, avant, apres, raison: esc(raison) }), ...lignes], rolls, { icone: "fa-brain", ton: "sm" });
     await this.update(update);
     return n;
   }
@@ -265,7 +265,7 @@ export default class AtlasActor extends foundry.documents.Actor {
     const k = libres[roll.total - 1];
     await this.update({ "system.felures": [...deja, k] });
     await this.#annoncer([fmt("ATLAS.SM.Palier", { nom: esc(this.name), palier }),
-      `<b>${loc(`ATLAS.Felure.${k}.nom`)}</b> : ${loc(`ATLAS.Felure.${k}.effet`)}`], [roll]);
+      `<b>${loc(`ATLAS.Felure.${k}.nom`)}</b> : ${loc(`ATLAS.Felure.${k}.effet`)}`], [roll], { icone: "fa-burst", ton: "sm" });
   }
 
   /**
@@ -288,7 +288,7 @@ export default class AtlasActor extends foundry.documents.Actor {
       const k = felures[choix.total - 1];
       texte = `<b>${loc(`ATLAS.Felure.${k}.nom`)}</b> : ${loc(`ATLAS.Felure.${k}.sansControle`)}`;
     }
-    await this.#annoncer([fmt("ATLAS.SM.PerdControle", { nom: esc(this.name), raison: esc(raison), d: roll.total, risque }), texte], rolls);
+    await this.#annoncer([fmt("ATLAS.SM.PerdControle", { nom: esc(this.name), raison: esc(raison), d: roll.total, risque }), texte], rolls, { icone: "fa-burst", ton: "sm" });
     return true;
   }
 
@@ -326,7 +326,7 @@ export default class AtlasActor extends foundry.documents.Actor {
     if ( !(await this.payerEndurance(cout, fmt("ATLAS.Recharger", { arme: arme.name }))) ) return null;
     await this.consommer(munition);
     await arme.update({ "system.munitions.value": m.capacite ?? m.max });
-    return this.#annoncer([fmt("ATLAS.Chat.Recharge", { nom: esc(this.name), arme: esc(arme.name), munition: esc(munition.name), cout, balles: m.capacite ?? m.max })]);
+    return this.#annoncer([fmt("ATLAS.Chat.Recharge", { nom: esc(this.name), arme: esc(arme.name), munition: esc(munition.name), cout, balles: m.capacite ?? m.max })], [], { icone: "fa-rotate" });
   }
 
   /**
@@ -361,7 +361,7 @@ export default class AtlasActor extends foundry.documents.Actor {
       "system.survie": { actif: false, seuil: 80, reussites: 0, echecs: 0 }
     });
     await this.update(update);
-    return this.#annoncer([`<b>${fmt("ATLAS.FinMission.Titre", { nom: esc(this.name) })}</b>`, ...lignes, loc("ATLAS.FinMission.Repos")], rolls);
+    return this.#annoncer([`<b>${fmt("ATLAS.FinMission.Titre", { nom: esc(this.name) })}</b>`, ...lignes, loc("ATLAS.FinMission.Repos")], rolls, { icone: "fa-flag-checkered", ton: "ok" });
   }
 
   /** L'endurance qui revient au début de son tour, moins la fatigue. */

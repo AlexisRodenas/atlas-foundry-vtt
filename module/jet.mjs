@@ -1,6 +1,8 @@
 import { ATLAS } from "./config.mjs";
-import { DIFFICULTES, COUTS_ATTAQUE, ZONES, chanceReussite, coutForcer, desPortee, formuleJet, lireJet, lireSurvie, malusFatigue } from "./regles.mjs";
+import { ASPECTS_LIBRES, DIFFICULTES, COUTS_ATTAQUE, ZONES, chanceReussite, coutForcer, desPortee, formuleJet, lireJet, lireSurvie, malusFatigue, usageLibre } from "./regles.mjs";
 import { classeTheme } from "./theme.mjs";
+import { catalogue, cleModule } from "./catalogue.mjs";
+import { analyser, attaquePouvoir, lireCout, prixAuChoix, prixUnitaire, ressourceDe, texteSeul } from "./modules.mjs";
 
 const { renderTemplate } = foundry.applications.handlebars;
 const { DialogV2 } = foundry.applications.api;
@@ -27,6 +29,49 @@ function detailDes(roll) {
     d100: d100.total,
     d10: autres.flatMap(d => d.results.map(r => r.result))
   };
+}
+
+/** La jauge d'une carte : le total et le nombre à dépasser, en % d'une échelle de 0 à 200. */
+const jaugeCarte = (total, seuil) => ({
+  pct: Math.max(0, Math.min(100, total / 2)), seuil: (seuil === null) ? null : Math.max(0, Math.min(100, seuil / 2))
+});
+
+/* -------------------------------------------- */
+/*  Le prix d'un pouvoir (R123)                 */
+/* -------------------------------------------- */
+
+/** « 3 d'endurance + 2 de santé mentale ». */
+export const ecrirePrix = prix => prix.map(p => fmt(ATLAS.ressources[p.ressource], { n: p.n })).join(" + ");
+
+/**
+ * Payer un prix en PV, en santé mentale ou en endurance. Rien n'est payé s'il manque quelque chose.
+ * Payer en santé mentale compte comme une perte (R123) ; payer ses derniers PV demande de confirmer.
+ * @param {Actor} actor
+ * @param {{ressource: string, n: number}[]} prix
+ * @param {string} raison
+ * @returns {Promise<boolean>}
+ */
+export async function payer(actor, prix, raison) {
+  const total = {};
+  for ( const { ressource, n } of prix ) total[ressource] = (total[ressource] ?? 0) + n;
+  const s = actor.system;
+  for ( const [r, n] of Object.entries(total) ) {
+    if ( (s[r]?.value ?? 0) < n ) {
+      ui.notifications.warn(fmt("ATLAS.Avis.PasAssez", { nom: actor.name, prix: ecrirePrix([{ ressource: r, n }]), raison, reste: s[r]?.value ?? 0 }));
+      return false;
+    }
+  }
+  if ( total.pv && (total.pv >= s.pv.value) ) {
+    const ok = await DialogV2.confirm({
+      window: { title: raison }, classes: ["atlas", "atlas-fenetre", classeTheme()],
+      content: `<div class="atlas-fenetre-jet"><p class="alerte">${fmt("ATLAS.Prix.DerniersPV", { n: total.pv })}</p></div>`
+    });
+    if ( !ok ) return false;
+  }
+  if ( total.endurance && !(await actor.payerEndurance(total.endurance, raison)) ) return false;
+  if ( total.pv ) await actor.update({ "system.pv.value": actor.system.pv.value - total.pv });
+  if ( total.sm ) await actor.perdreSM(total.sm, "autre", raison);
+  return true;
 }
 
 /**
@@ -67,12 +112,12 @@ const liste = (entrees) => JSON.stringify(entrees.map(([v, l]) => [String(v), l]
  * @returns {Promise<object|null>} Les choix, ou null si on ferme la fenêtre.
  */
 export async function fenetreJet({ titre, score, actor, attaque = false, cible = null, seuil = null, seuilNom = "", detail = "", cout = "",
-  malusDes = 0, alertesEnPlus = [] }) {
+  malusDes = 0, alertesEnPlus = [], sansType = false }) {
   const fatigue = malusFatigue(actor?.system?.fatigue ?? 0);
   const etat = etatAgent(actor);
   const sonne = etat.sonne, malus = etat.malus + malusDes, alertes = [...etat.alertes, ...alertesEnPlus];
   const champs = [];
-  if ( attaque ) {
+  if ( attaque && !sansType ) {
     champs.push({ k: "typeAttaque", label: loc("ATLAS.Attaque.titre"), valeur: "normale",
       valeurs: liste(Object.entries(ATLAS.attaques).map(([k, l]) => [k, loc(l)])) });
   }
@@ -80,7 +125,7 @@ export async function fenetreJet({ titre, score, actor, attaque = false, cible =
     champs.push({ k: "difficulte", label: loc("ATLAS.Difficulte.titre"), valeur: "normal",
       valeurs: liste(Object.entries(ATLAS.difficultes).map(([k, l]) => [k, loc(l)])) });
   }
-  champs.push({ k: "avantages", label: loc("ATLAS.Jet.Avantages"), valeur: "0", borne: true,
+  champs.push({ k: "avantages", label: loc("ATLAS.Jet.Avantages"), aide: "ATLAS.Jet.AideAvantages", valeur: "0", borne: true,
     valeurs: liste([-3, -2, -1, 0, 1, 2, 3].map(n => [n, n === 0 ? loc("ATLAS.Jet.Aucun") : fmt(n > 0 ? "ATLAS.Jet.NAvantages" : "ATLAS.Jet.NDesavantages", { n: Math.abs(n) })])) });
   if ( attaque ) {
     champs.push({ k: "viser", label: loc("ATLAS.Jet.Viser"), valeur: "aucune",
@@ -194,15 +239,16 @@ async function finSonne(actor, sonne, notes) {
  * @param {Function} [o.effet] Ce que fait le résultat : async (resultat, roll) => lignes à ajouter à la carte
  * @param {object} [o.choix]   Les choix de la fenêtre de jet, pour lancer sans l'ouvrir
  */
-export async function jetSimple(actor, { label, score, cle = null, seuil = null, seuilNom = "", cout = 0, effet = null, choix = null, force = false }) {
+export async function jetSimple(actor, { label, score, cle = null, seuil = null, seuilNom = "", cout = 0, prix = null, notes: notesFixes = [], genre = "", effet = null, choix = null, force = false }) {
   const fatigue = malusFatigue(actor.system.fatigue ?? 0);
   const { sonne, malus } = etatAgent(actor);
   choix ??= await fenetreJet({
     titre: label, score, actor, seuil, seuilNom,
-    cout: cout ? fmt("ATLAS.Jet.Cout", { n: cout }) : ""
+    cout: prix ? ecrirePrix(prix) : cout ? fmt("ATLAS.Jet.Cout", { n: cout }) : ""
   });
   if ( !choix ) return null;
-  derniers.set(actor.uuid, { label, relance: () => jetSimple(actor, { label, score, cle, seuil, seuilNom, cout, effet, choix }) });
+  derniers.set(actor.uuid, { label, relance: () => jetSimple(actor, { label, score, cle, seuil, seuilNom, cout, prix, notes: notesFixes, genre, effet, choix }) });
+  if ( prix && !(await payer(actor, prix, label)) ) return null;
   if ( cout && !(await actor.payerEndurance(cout, label)) ) return null;
 
   const { des, modif } = calculerJet(choix, { fatigue, sonne, malus });
@@ -212,7 +258,7 @@ export async function jetSimple(actor, { label, score, cle = null, seuil = null,
   const resultat = lireJet(d100, roll.total, contre);
   const v = verdict(resultat);
 
-  const notes = [];
+  const notes = [...notesFixes];
   let coche = false;
   if ( resultat.reussi && cle && !foundry.utils.getProperty(actor.system, `${cle}.coche`) ) {
     await actor.update({ [`system.${cle}.coche`]: true });
@@ -228,12 +274,12 @@ export async function jetSimple(actor, { label, score, cle = null, seuil = null,
   const peutForcer = !resultat.reussi && !force && !effet && (actor.type === "agent");
 
   const content = await renderTemplate("systems/atlas/templates/chat/jet.hbs", {
-    label, score, total: roll.total, d100, d10, modif, des,
+    label, score, total: roll.total, d100, d10, modif, des, genre, jauge: jaugeCarte(roll.total, contre), contre,
     difficulte: seuil !== null ? `${seuilNom || loc("ATLAS.Jet.Seuil")} (${seuil})` : loc(ATLAS.difficultes[choix.difficulte] ?? "ATLAS.Difficulte.normal"),
     verdict: v, coche, notes, peutForcer
   });
   const flags = { resultat: { ...v, secret: choix.secret } };
-  if ( peutForcer ) flags.jet = { acteur: actor.uuid, label, score, cle, seuil, seuilNom, choix };
+  if ( peutForcer ) flags.jet = { acteur: actor.uuid, label, score, cle, seuil, seuilNom, choix, genre };
   return envoyer(actor, { content, rolls: [roll], flags, secret: choix.secret });
 }
 
@@ -275,12 +321,14 @@ export async function jetSurvie(actor, { choix = null } = {}) {
  * @param {Item|null} arme  Null pour l'attaque principale d'un monstre
  * @param {object} [o]
  * @param {object} [o.choix] Les choix de la fenêtre de jet, pour lancer sans l'ouvrir
+ * @param {object} [o.pouvoir] Un pouvoir qui attaque (R124) : nom, prix, formule, typeDegats, distance, bruit, zone, notes
  */
-export async function attaquer(actor, arme = null, { choix = null } = {}) {
+export async function attaquer(actor, arme = null, { choix = null, pouvoir = null } = {}) {
   const sys = actor.system;
-  const melee = (arme ? arme.system.portee : sys.portee) === "melee";
+  const melee = !pouvoir && ((arme ? arme.system.portee : sys.portee) === "melee");
   let score;
-  if ( actor.type === "agent" ) {
+  if ( pouvoir ) score = sys.caracs.esprit + sys.maitrise;
+  else if ( actor.type === "agent" ) {
     const carac = melee ? sys.caracs.force : sys.caracs.agilite;
     const maitrise = arme && sys.familles.has(arme.system.famille) ? sys.maitrise : 0;
     score = carac + maitrise;
@@ -290,14 +338,14 @@ export async function attaquer(actor, arme = null, { choix = null } = {}) {
   const jeton = game.user.targets.first() ?? null;
   const cible = jeton?.actor ?? null;
   const esquive = cible?.system?.esquive ?? null;
-  const nomArme = arme?.name ?? loc("ATLAS.Monstre.attaque");
+  const nomArme = pouvoir?.nom ?? arme?.name ?? loc("ATLAS.Monstre.attaque");
   const fatigue = malusFatigue(sys.fatigue ?? 0);
   const { sonne, malus: malusEtat } = etatAgent(actor);
 
   // La portée (R252) : jusqu'au double, 1 dé de désavantage ; au-delà, impossible.
   let malusPortee = 0;
   const alertesPortee = [];
-  const portee = (arme?.system.portee === "distance") ? (arme.system.distance ?? 0) : 0;
+  const portee = pouvoir ? (pouvoir.distance ?? 0) : (arme?.system.portee === "distance") ? (arme.system.distance ?? 0) : 0;
   const distance = portee ? distanceCases(actor, jeton) : null;
   if ( distance !== null ) {
     const d = desPortee(distance, portee);
@@ -311,10 +359,12 @@ export async function attaquer(actor, arme = null, { choix = null } = {}) {
   const malus = malusEtat + malusPortee;
   choix ??= await fenetreJet({
     titre: fmt("ATLAS.Jet.TitreAttaque", { arme: nomArme }), score, actor, attaque: true,
-    cible: cible ? { nom: jeton.name, esquive } : null, malusDes: malusPortee, alertesEnPlus: alertesPortee
+    cible: cible ? { nom: jeton.name, esquive } : null, malusDes: malusPortee, alertesEnPlus: alertesPortee,
+    sansType: !!pouvoir, cout: pouvoir?.prix?.length ? ecrirePrix(pouvoir.prix) : ""
   });
   if ( !choix ) return null;
   derniers.set(actor.uuid, { label: nomArme, relance: () => {
+    if ( pouvoir ) return attaquer(actor, null, { choix, pouvoir });
     const encore = arme ? actor.items.get(arme.id) : null;
     return (arme && !encore) ? null : attaquer(actor, encore, { choix });
   } });
@@ -326,7 +376,10 @@ export async function attaquer(actor, arme = null, { choix = null } = {}) {
     ui.notifications.warn(fmt("ATLAS.Avis.PlusDeBalles", { arme: arme.name }));
     return null;
   }
-  if ( !(await actor.payerEndurance(cout, nomArme)) ) return null;
+  if ( pouvoir ) {
+    if ( !(await payer(actor, pouvoir.prix ?? [], nomArme)) ) return null;
+  }
+  else if ( !(await actor.payerEndurance(cout, nomArme)) ) return null;
   if ( arme ) await actor.utiliserBalle(arme);
 
   // Le jet d'attaque.
@@ -342,7 +395,7 @@ export async function attaquer(actor, arme = null, { choix = null } = {}) {
 
   // Les dégâts : le dé de l'arme, + Force ÷ 10 au corps à corps ; un critique double les dés. La tête visée : +1d6 (R46).
   const rolls = [roll];
-  let degats = null, formuleDegats = arme ? arme.system.degats : sys.degats;
+  let degats = null, formuleDegats = pouvoir ? pouvoir.formule : arme ? arme.system.degats : sys.degats;
   if ( (touche !== false) && !catastrophe && formuleDegats ) {
     if ( melee && (actor.type === "agent") ) formuleDegats += ` + ${Math.floor(sys.caracs.force / 10)}`;
     let rollDegats = new foundry.dice.Roll(formuleDegats);
@@ -354,14 +407,14 @@ export async function attaquer(actor, arme = null, { choix = null } = {}) {
     rolls.push(rollDegats);
   }
 
-  const notes = [];
+  const notes = [...(pouvoir?.notes ?? [])];
   if ( sonne ) notes.push(loc("ATLAS.Chat.Sonne"));
   if ( malusEtat ) notes.push(loc("ATLAS.Chat.MalusSM"));
   if ( malusPortee ) notes.push(fmt("ATLAS.Jet.AlertePortee", { distance, portee }));
   if ( viser && (touche !== false) && !catastrophe ) notes.push(loc(`ATLAS.Chat.Visee.${viser}`));
   await finSonne(actor, sonne, notes);
 
-  const typeDegats = arme ? arme.system.typeDegats : sys.typeDegats;
+  const typeDegats = pouvoir ? pouvoir.typeDegats : arme ? arme.system.typeDegats : sys.typeDegats;
   const reactionsCible = cible ? Array.from(cible.system.reactions ?? []) : [];
   const v = cible ? verdict(resultat, { attaque: true }) : { texte: loc("ATLAS.Resultat.sansCible"), classe: resultat.extreme ?? "neutre" };
   const flags = {
@@ -372,7 +425,8 @@ export async function attaquer(actor, arme = null, { choix = null } = {}) {
     resultat: { ...v, secret: choix.secret }
   };
   const content = await renderTemplate("systems/atlas/templates/chat/attaque.hbs", {
-    arme: nomArme, typeAttaque: loc(ATLAS.attaques[typeAttaque]), cout,
+    arme: nomArme, typeAttaque: pouvoir ? (pouvoir.genre ?? loc("ATLAS.Module.Genre.pouvoir")) : loc(ATLAS.attaques[typeAttaque]), cout,
+    img: pouvoir?.img ?? arme?.img ?? null, jauge: jaugeCarte(roll.total, esquive),
     cible: jeton?.name ?? null, esquive, score, total: roll.total, d100, d10, modif, des,
     verdict: v, critique, superCritique, catastrophe, degats, formuleDegats, notes,
     typeDegats: loc(ATLAS.typesDegats[typeDegats] ?? ""),
@@ -382,7 +436,7 @@ export async function attaquer(actor, arme = null, { choix = null } = {}) {
       parer: reactionsCible.includes("parer") && melee,
       encaisser: reactionsCible.includes("encaisser")
     },
-    bruit: arme ? arme.system.bruitEffectif ?? arme.system.bruit : null
+    bruit: pouvoir ? pouvoir.bruit : arme ? arme.system.bruitEffectif ?? arme.system.bruit : null
   });
   return envoyer(actor, { content, rolls, flags, secret: choix.secret });
 }
@@ -422,7 +476,7 @@ export async function forcerJet(actor, jet) {
   if ( cout.endurance && !(await actor.payerEndurance(cout.endurance, loc("ATLAS.Forcer.Nom"))) ) return null;
   await actor.update({ "system.forcages": actor.system.forcages + 1 });
   if ( cout.sm ) await actor.perdreSM(cout.sm, "autre", loc("ATLAS.Forcer.Nom"));
-  return jetSimple(actor, { label: jet.label, score: jet.score, cle: jet.cle, seuil: jet.seuil, seuilNom: jet.seuilNom, choix: jet.choix, force: true });
+  return jetSimple(actor, { label: jet.label, score: jet.score, cle: jet.cle, seuil: jet.seuil, seuilNom: jet.seuilNom, choix: jet.choix, genre: jet.genre, force: true });
 }
 
 /**
@@ -480,4 +534,137 @@ export async function relancer(actor) {
   const d = derniers.get(actor.uuid);
   if ( !d ) return null;
   return { label: d.label, message: await d.relance() };
+}
+
+/* -------------------------------------------- */
+/*  Les modules et l'usage libre                */
+/* -------------------------------------------- */
+
+/** Demander avant de payer, quand il n'y a pas de jet : le nom, le prix et ce que ça fait. */
+async function confirmerPrix(titre, prix, texte) {
+  return DialogV2.confirm({
+    window: { title: titre, icon: "fa-solid fa-bolt" }, classes: ["atlas", "atlas-fenetre", classeTheme()],
+    position: { width: 460 },
+    content: `<div class="atlas-fenetre-jet"><p class="cible">${prix.length ? ecrirePrix(prix) : loc("ATLAS.Prix.Gratuit")}</p>${texte}</div>`,
+    yes: { label: "ATLAS.Module.Utiliser", icon: "fa-solid fa-bolt" }, no: { label: "ATLAS.NiveauPassage.Annuler" }
+  });
+}
+
+/**
+ * Demander combien on paie, quand le prix se choisit : une ligne du tableau (Arme de sang), ou un nombre (Transfusion).
+ * @param {object[]} choix  Les lignes de prixAuChoix que le rang permet, ou []
+ * @param {object} unite    Le prix d'un point (prixUnitaire), ou null
+ * @returns {Promise<{prix: object[], lignes: object[]}|null>}
+ */
+async function choisirPrix(titre, texte, choix, unite) {
+  const champ = choix.length
+    ? `<label class="champ large"><span>${loc("ATLAS.Libre.Prix")}</span><select name="i">${choix.map((c, i) =>
+      `<option value="${i}">${ecrirePrix([c])} : ${c.lignes.map(l => esc(l.valeur)).join(" · ")}</option>`).join("")}</select></label>`
+    : `<label class="champ"><span>${loc("ATLAS.Prix.Combien")}</span><input type="number" name="n" value="1" min="1" max="99"></label>`;
+  const r = await DialogV2.input({
+    window: { title: titre, icon: "fa-solid fa-bolt" }, classes: ["atlas", "atlas-fenetre", classeTheme()], position: { width: choix.length ? 540 : 460 },
+    content: `<div class="atlas-fenetre-jet"><p>${esc(texte)}</p>${champ}</div>`,
+    ok: { label: "ATLAS.Module.Utiliser", icon: "fa-solid fa-bolt" }
+  });
+  if ( !r ) return null;
+  if ( choix.length ) {
+    const { n, ressource, lignes } = choix[Number(r.i)] ?? choix[0];
+    return { prix: [{ n, ressource }], lignes };
+  }
+  return { prix: [{ ...unite, n: unite.n * Math.max(1, Math.floor(Number(r.n)) || 1) }], lignes: [] };
+}
+
+/** Une carte sans jet : un module utilisé, ou un usage libre qui réussit tout seul. */
+async function carteEffet(actor, donnees, flags = {}) {
+  const content = await renderTemplate("systems/atlas/templates/chat/effet.hbs", donnees);
+  return foundry.documents.ChatMessage.create({ speaker: foundry.documents.ChatMessage.getSpeaker({ actor }), content, flags: { atlas: flags } });
+}
+
+/**
+ * Utiliser un module : payer son prix, puis l'attaque s'il en est une (R124), sinon une carte avec son texte.
+ * @param {Actor} actor
+ * @param {Item} item  Un module de l'agent
+ */
+export async function utiliserModule(actor, item) {
+  const cat = await catalogue().catch(() => null);
+  const s = item.system, niveau = actor.system.niveau;
+  const m = { cle: cleModule(item), rang: s.rang, evolutif: s.evolutif, description: s.description };
+  const ecole = cat?.ecole.get(s.ecole) ?? null;
+  const d = analyser(m, ecole), cout = lireCout(d.cout), prix = cout ? [cout] : [];
+  const attaque = attaquePouvoir(m, niveau);
+  const genre = ecole ? `${ecole.nom} · ${fmt("ATLAS.Module.Rang", { n: s.rang })}` : loc(ATLAS.genresModule[s.genre] ?? "ATLAS.Fiche.module");
+  if ( attaque ) {
+    const portee = texteSeul(s.description).match(/à (\d+) cases/i);
+    return attaquer(actor, null, { pouvoir: {
+      nom: item.name, img: item.img, genre, prix, formule: attaque.des, typeDegats: attaque.type,
+      distance: portee ? Number(portee[1]) : 0, bruit: ecole?.bruit ?? 0, zone: attaque.zone,
+      notes: [...(attaque.zone ? [loc("ATLAS.Chat.Zone")] : []), ...(attaque.des ? [] : [esc(texteSeul(s.description))])]
+    } });
+  }
+  const actuel = [...d.evolution].reverse().find(e => niveau >= e.niveau);
+  // Un prix qui se choisit : les lignes que son rang permet (Arme de sang), ou autant de points qu'il veut (Transfusion)
+  const rang = actor.system.ecoles?.[s.ecole] ?? 0;
+  const auChoix = cout ? [] : prixAuChoix(s.description).filter(c => !actor.system.ecoles || (rang >= c.rang)), unite = cout ? null : prixUnitaire(d.cout);
+  if ( auChoix.length || unite ) {
+    const choisi = await choisirPrix(item.name, texteSeul(s.description), auChoix, unite);
+    if ( !choisi || !(await payer(actor, choisi.prix, item.name)) ) return null;
+    return carteEffet(actor, {
+      nom: item.name, img: item.img, genre, prix: ecrirePrix(choisi.prix), bruit: ecole?.bruit ?? null,
+      texte: esc(texteSeul(s.description)), lignes: choisi.lignes
+    }, { module: item.uuid });
+  }
+  if ( !(await confirmerPrix(item.name, prix, s.description)) ) return null;
+  if ( !(await payer(actor, prix, item.name)) ) return null;
+  return carteEffet(actor, {
+    nom: item.name, img: item.img, genre, prix: d.cout, bruit: ecole?.bruit ?? null, description: s.description,
+    actuel: actuel ? fmt("ATLAS.Module.Maintenant", { texte: actuel.texte }) : "",
+    etiquettes: [d.usage, d.limite].filter(Boolean)
+  }, { module: item.uuid });
+}
+
+/**
+ * Lancer un usage libre préparé (R131 à R136) : le prix, puis l'attaque s'il blesse, un jet d'Esprit si le geste est complexe,
+ * ou rien à lancer.
+ * @param {Actor} actor
+ * @param {Item} item  Un usage libre de l'agent
+ */
+export async function lancerUsage(actor, item) {
+  const cat = await catalogue();
+  const s = item.system;
+  const ecoles = [s.ecole, s.ecole2].filter(Boolean).map(k => {
+    const e = cat.ecole.get(k);
+    return { cle: k, nom: e?.nom ?? k, ressource: ressourceDe(e?.prix), bruit: e?.bruit ?? 0, rang: actor.system.ecoles?.[k] ?? 0 };
+  });
+  if ( !ecoles.length ) {
+    ui.notifications.warn(loc("ATLAS.Libre.SansEcole"));
+    return null;
+  }
+  const u = usageLibre(s.crans, { niveau: actor.system.niveau, ecoles });
+  if ( !u.possible ) {
+    ui.notifications.warn(fmt("ATLAS.Libre.RangTropPetit", { nom: item.name, taille: loc(ATLAS.tailles[u.taille]), rang: u.rangDemande }));
+    return null;
+  }
+  const aspects = cat.usageLibre.aspects;
+  const lignes = ASPECTS_LIBRES.filter(k => s.crans[k]).map(k => {
+    const a = aspects.find(x => x.cle === k);
+    return { nom: a?.nom ?? k, valeur: (k === "degats") ? `${u.des} ${loc(ATLAS.typesDegats[s.typeDegats]).toLowerCase()}` : a?.crans[s.crans[k] - 1] };
+  });
+  const genre = `${ecoles.map(e => e.nom).join(" + ")} · ${loc(ATLAS.tailles[u.taille])}`;
+  const texte = s.description ? esc(s.description) : "";
+  if ( s.crans.degats ) {
+    return attaquer(actor, null, { pouvoir: {
+      nom: item.name, img: item.img, genre, prix: u.prix, formule: u.des, typeDegats: s.typeDegats, distance: u.distance, bruit: u.bruit,
+      notes: [...(texte ? [texte] : []), ...(s.crans.zone > 1 ? [`${loc("ATLAS.Libre.Zone")} : ${lignes.find(l => l.nom === "Zone")?.valeur}. ${loc("ATLAS.Chat.Zone")}`] : [])]
+    } });
+  }
+  if ( u.seuil ) {
+    return jetSimple(actor, {
+      label: item.name, score: actor.system.caracs.esprit, seuil: u.seuil, seuilNom: loc("ATLAS.Libre.Geste"), prix: u.prix, genre,
+      notes: [...(texte ? [texte] : []), ...lignes.map(l => `${l.nom} : ${l.valeur}`)]
+    });
+  }
+  const contenu = `${texte ? `<p>${texte}</p>` : ""}<ul>${lignes.map(l => `<li>${l.nom} : ${l.valeur}</li>`).join("")}</ul>`;
+  if ( !(await confirmerPrix(item.name, u.prix, contenu)) ) return null;
+  if ( !(await payer(actor, u.prix, item.name)) ) return null;
+  return carteEffet(actor, { nom: item.name, img: item.img, genre, prix: ecrirePrix(u.prix), bruit: u.bruit, texte, lignes }, { libre: item.uuid });
 }

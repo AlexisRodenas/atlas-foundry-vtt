@@ -1,0 +1,16 @@
+<article class="fiche-module" data-item-id="{{id}}" draggable="true" data-raccourci="item:{{id}}">
+  <header>
+    <b class="nom">{{nom}}</b>
+    <span class="outils">
+      {{#if utilisable}}{{#if @root.peutModifier}}<button type="button" class="lancer" data-action="utiliserModule" data-ligne="module-{{id}}">{{localize "ATLAS.Module.Utiliser"}}</button>{{/if}}{{/if}}
+      <a data-action="editerObjet" data-tooltip="{{localize 'ATLAS.Sac.Action.ouvrir'}}" aria-label="{{localize 'ATLAS.Sac.Action.ouvrir'}}"><i class="fa-solid fa-file-lines" inert></i></a>
+      {{#if @root.edition}}<a data-action="supprimerObjet" data-tooltip="{{localize 'ATLAS.Supprimer'}}" aria-label="{{localize 'ATLAS.Supprimer'}}"><i class="fa-solid fa-xmark" inert></i></a>{{/if}}
+    </span>
+  </header>
+  <p class="puces">{{#each etiquettes}}<span class="puce{{#if classe}} {{classe}}{{/if}}">{{texte}}</span>{{/each}}</p>
+  <div class="desc">{{{description}}}</div>
+  {{#if etapes.length}}
+  <ul class="etapes">{{#each etapes}}<li class="{{#if atteint}}atteint{{/if}}"><i class="case{{#if atteint}} on{{/if}}"></i> <b>{{localize "ATLAS.NiveauTitre"}} {{niveau}}</b> {{texte}}</li>{{/each}}</ul>
+  {{/if}}
+  {{#if pied}}<p class="origine">{{pied}}</p>{{/if}}
+</article>

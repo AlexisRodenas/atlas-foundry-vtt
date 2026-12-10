@@ -1,33 +1,45 @@
 <header class="atlas-entete">
-  <p class="bandeau"><span>A.T.L.A.S. · {{localize "ATLAS.Terminal.dossier"}} {{matricule}}</span><span>{{localize "ATLAS.Terminal.acces"}}</span></p>
+  <p class="bandeau"><span>A.T.L.A.S. · {{localize "ATLAS.Terminal.dossier"}} {{matricule}}</span>
+    {{#if peutModifier}}<button type="button" class="verrou" data-action="verrou" aria-pressed="{{edition}}" data-tooltip="{{#if edition}}ATLAS.Edition.AideFermer{{else}}ATLAS.Edition.AideOuvrir{{/if}}"><i class="case{{#if edition}} on{{/if}}"></i>{{#if edition}}{{localize "ATLAS.Edition.Terminer"}}{{else}}{{localize "ATLAS.Edition.Modifier"}}{{/if}}</button>
+    {{else}}<span>{{localize "ATLAS.Terminal.acces"}}</span>{{/if}}</p>
   <div class="tete">
     <div class="photo{{#if photoParDefaut}} defaut{{/if}}">
       {{#if photoParDefaut}}<svg viewBox="0 0 64 76" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true">{{{mosaique}}}</svg>{{/if}}
-      <img src="{{actor.img}}" alt="{{actor.name}}" data-action="editImage" data-edit="img" data-tooltip="{{localize 'ATLAS.ChangerImage'}}">
+      <img src="{{actor.img}}" alt="{{actor.name}}"{{#if edition}} data-action="editImage" data-edit="img" data-tooltip="{{localize 'ATLAS.ChangerImage'}}"{{/if}}>
     </div>
     <div class="identite">
       <p class="kicker">{{localize "ATLAS.Matricule"}} {{matricule}}</p>
-      <input class="nom" type="text" name="name" value="{{actor.name}}" placeholder="{{localize 'ATLAS.Nom'}}" aria-label="{{localize 'ATLAS.Nom'}}">
+      {{#if edition}}<input class="nom" type="text" name="name" value="{{actor.name}}" placeholder="{{localize 'ATLAS.Nom'}}" aria-label="{{localize 'ATLAS.Nom'}}">
+      {{else}}<p class="nom">{{actor.name}}</p>{{/if}}
       <p class="sous">
-        <span>{{system.espece}}</span>
-        {{#if system.metier}}<span>{{system.metier}}</span>{{/if}}
-        <span>{{#if system.classe}}{{system.classe}}, {{/if}}{{localize "ATLAS.Niveau"}} {{system.niveau}}</span>
+        {{#if identite.origine}}<span>{{identite.origine}}</span>{{/if}}
+        {{#if identite.specialite}}<span>{{identite.specialite}}</span>{{/if}}
+        <span>{{localize "ATLAS.Niveau"}} {{system.niveau}}</span>
       </p>
     </div>
     <div class="jauges">
       {{#each barres}}
-      <div class="jauge {{cle}}">
+      <div class="jauge {{cle}}" data-tooltip="ATLAS.Info.Barre.{{cle}}">
         <span class="label">{{localize label}}</span>
         <span class="piste"><i style="width: {{pct}}%"></i>{{#if (eq cle "sm")}}{{#each @root.paliers}}<u style="left: {{this}}%"></u>{{/each}}{{/if}}</span>
-        <span class="chiffres"><input type="number" name="system.{{cle}}.value" value="{{value}}" min="0" aria-label="{{localize label}}">/{{max}}</span>
+        <span class="chiffres">
+          {{~#if @root.edition}}<input type="number" name="system.{{cle}}.value" value="{{value}}" min="0" aria-label="{{localize label}}">/{{max}}
+          {{~else if @root.peutModifier}}<button type="button" class="regler" data-action="ajuster" data-cle="{{cle}}" aria-label="{{localize 'ATLAS.Edition.Changer'}} {{localize label}}">{{value}}/{{max}}</button>
+          {{~else}}{{value}}/{{max}}{{/if~}}
+        </span>
       </div>
       {{/each}}
       <div class="etats">
-        <span class="fatigue">{{localize "ATLAS.Fatigue"}}
+        {{#if edition}}
+        <span class="fatigue" data-tooltip="ATLAS.Info.Barre.fatigue">{{localize "ATLAS.Fatigue"}}
           {{~#each fatigue}}<button type="button" class="cran case{{#if on}} on{{/if}}" data-action="fatigue" data-n="{{n}}" aria-pressed="{{on}}" aria-label="{{localize 'ATLAS.Fatigue'}} {{n}}"></button>{{/each~}}
-          {{#if malusFatigue}} : −{{malusFatigue}} {{localize "ATLAS.AuxJets"}}{{/if}}</span>
-        <label class="chutes">{{localize "ATLAS.Chutes"}} : <input type="number" name="system.chutes" value="{{system.chutes}}" min="0" max="9"></label>
-        {{#each etats}}<span class="drapeau{{#if ko}} ko{{/if}}{{#if clignote}} clignote{{/if}}">{{texte}}</span>{{/each}}
+          {{#if malusFatigue}} −{{malusFatigue}}{{/if}}</span>
+        <label class="chutes" data-tooltip="ATLAS.Info.Barre.chutes">{{localize "ATLAS.Chutes"}} <input type="number" name="system.chutes" value="{{system.chutes}}" min="0" max="9"></label>
+        {{else}}
+        <button type="button" class="regler fatigue" data-action="ajuster" data-cle="fatigue" data-tooltip="ATLAS.Info.Barre.fatigue"{{#unless peutModifier}} disabled{{/unless}}>{{localize "ATLAS.Fatigue"}} {{#each fatigue}}<i class="case{{#if on}} on{{/if}}"></i>{{/each}}{{#if malusFatigue}} −{{malusFatigue}} {{localize "ATLAS.AuxJets"}}{{/if}}</button>
+        {{#if system.chutes}}<span class="chutes" data-tooltip="ATLAS.Info.Barre.chutes">{{localize "ATLAS.Chutes"}} {{system.chutes}}</span>{{/if}}
+        {{/if}}
+        {{#each etats}}<span class="drapeau{{#if ko}} ko{{/if}}{{#if clignote}} clignote{{/if}}" data-tooltip="{{aide}}">{{texte}}</span>{{/each}}
       </div>
     </div>
   </div>

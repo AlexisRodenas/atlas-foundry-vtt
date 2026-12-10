@@ -1,3 +1,4 @@
+import { contenuAnnonce } from "../annonce.mjs";
 import { avancerJauge, formuleInitiative, tempsAvantTour } from "../regles.mjs";
 
 /**
@@ -97,7 +98,7 @@ export class AtlasCombat extends foundry.documents.Combat {
     for ( const c of ids.map(id => this.combatants.get(id)).filter(Boolean) ) {
       const s = c.actor?.system ?? {};
       const formule = (c.actor?.type === "agent")
-        ? formuleInitiative({ agilite: s.caracs.agilite, bonus: s.bonus?.initiative ?? 0 })
+        ? formuleInitiative({ agilite: s.caracs.agilite, bonus: s.initiativeTotale ?? s.bonus?.initiative ?? 0 })
         : formuleInitiative({ esquive: s.esquive ?? 80 });
       const roll = await new foundry.dice.Roll(formule).evaluate();
       rolls.push(roll);
@@ -106,8 +107,7 @@ export class AtlasCombat extends foundry.documents.Combat {
     }
     if ( updates.length ) await this.updateEmbeddedDocuments("Combatant", updates, { turnEvents: false });
     if ( lignes.length ) {
-      const content = await foundry.applications.handlebars.renderTemplate("systems/atlas/templates/chat/annonce.hbs",
-        { texte: `${game.i18n.localize("ATLAS.Chat.JaugeDepart")}<br>${lignes.join("<br>")}` });
+      const content = await contenuAnnonce([game.i18n.localize("ATLAS.Chat.JaugeDepart"), ...lignes], { icone: "fa-hourglass-start" });
       await foundry.documents.ChatMessage.create({ content, rolls });
     }
     return this;

@@ -1,0 +1,17 @@
+<table class="tableau-libre{{#if choix}} choix{{/if}}">
+  <thead><tr><th scope="col">{{localize "ATLAS.Libre.Aspect"}}</th>{{#if choix}}<th scope="col">—</th>{{/if}}{{#each tableau.tailles}}<th scope="col"{{#if ferme}} class="ferme"{{/if}}>{{localize nom}}</th>{{/each}}</tr></thead>
+  <tbody>
+    {{#each tableau.lignes}}
+    <tr class="{{#if aspect}}aspect{{else}}mesure{{/if}}" data-tooltip="{{aide}}">
+      <th scope="row">{{nom}}</th>
+      {{#if @root.choix}}<td class="rien{{#if aspect}}{{#if aucun}} choisi{{/if}}{{/if}}">{{#if aspect}}<button type="button" data-action="cran" data-aspect="{{cle}}" data-n="0" aria-label="{{nom}} : {{localize 'ATLAS.Libre.NeSertPas'}}"{{#if @root.lecture}} disabled{{/if}}>—</button>{{/if}}</td>{{/if}}
+      {{#each cellules}}
+      <td class="{{#if ferme}}ferme{{/if}}{{#if choisi}} choisi{{/if}}">{{#if (and @root.choix ../aspect)}}<button type="button" data-action="cran" data-aspect="{{../cle}}" data-n="{{n}}" aria-pressed="{{choisi}}"{{#if @root.lecture}} disabled{{/if}}>{{texte}}</button>{{else}}{{texte}}{{/if}}</td>
+      {{/each}}
+    </tr>
+    {{/each}}
+    {{#if exemples.length}}
+    <tr class="exemple"><th scope="row">{{localize "ATLAS.Libre.Exemple"}}</th>{{#if choix}}<td></td>{{/if}}{{#each exemples}}<td{{#if ferme}} class="ferme"{{/if}}>{{texte}}</td>{{/each}}</tr>
+    {{/if}}
+  </tbody>
+</table>

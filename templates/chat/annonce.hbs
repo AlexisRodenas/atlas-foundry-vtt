@@ -1,3 +1,4 @@
-<div class="atlas-carte annonce">
-  <p>{{{texte}}}</p>
+<div class="atlas-carte annonce{{#if ton}} ton-{{ton}}{{/if}}">
+  <span class="icone"><i class="fa-solid {{#if icone}}{{icone}}{{else}}fa-circle-info{{/if}}" inert></i></span>
+  <div>{{#each lignes}}<p>{{{this}}}</p>{{/each}}</div>
 </div>

@@ -1,54 +1,51 @@
-<div class="atlas-objet">
-  <header class="atlas-entete petit">
-    <img class="portrait" src="{{item.img}}" alt="{{item.name}}" data-action="editImage" data-edit="img" data-tooltip="{{localize 'ATLAS.ChangerImage'}}">
-    <input class="nom" type="text" name="name" value="{{item.name}}" placeholder="{{localize 'ATLAS.Nom'}}" aria-label="{{localize 'ATLAS.Nom'}}">
-  </header>
+<div class="ecran-objet">
+  {{> "systems/atlas/templates/partials/entete-objet.hbs"}}
+  <div class="corps-objet">
+    {{#if edition}}
+    {{#if estArme}}
+    <div class="champs" data-tooltip="ATLAS.Aide.Arme">
+      <label>{{localize "ATLAS.Famille.titre"}} <select name="system.famille">{{selectOptions config.familles selected=system.famille localize=true}}</select></label>
+      <label>{{localize "ATLAS.Portee.titre"}} <select name="system.portee">{{selectOptions config.portees selected=system.portee localize=true}}</select></label>
+      <label>{{localize "ATLAS.Degats.titre"}} <input type="text" name="system.degats" value="{{system.degats}}" placeholder="1d8"></label>
+      <label>{{localize "ATLAS.Degats.type"}} <select name="system.typeDegats">{{selectOptions config.typesDegats selected=system.typeDegats localize=true}}</select></label>
+      <label>{{localize "ATLAS.Bruit"}} <input type="number" name="system.bruit" value="{{system.bruit}}" min="0" max="5"></label>
+      <label>{{localize "ATLAS.Balles"}} <span class="paire"><input type="number" name="system.munitions.value" value="{{system.munitions.value}}" min="0"> / <input type="number" name="system.munitions.max" value="{{system.munitions.max}}" min="0"></span></label>
+      <label>{{localize "ATLAS.Objet.Portee"}} <input type="number" name="system.distance" value="{{system.distance}}" min="0"></label>
+      <label>{{localize "ATLAS.Objet.Calibre"}} <input type="text" name="system.calibre" value="{{system.calibre}}" placeholder="9 mm"></label>
+      <label>{{localize "ATLAS.Objet.CoutRecharge"}} <input type="number" name="system.coutRecharge" value="{{system.coutRecharge}}" min="0" max="10"></label>
+    </div>
+    {{/if}}
+    {{#if estArmure}}
+    <div class="champs" data-tooltip="ATLAS.Aide.Armure">
+      <label>{{localize "ATLAS.Armure"}} <span class="paire"><input type="number" name="system.valeur.value" value="{{system.valeur.value}}" min="0"> / <input type="number" name="system.valeur.max" value="{{system.valeur.max}}" min="0"></span></label>
+      <label>{{localize "ATLAS.Esquive"}} <input type="number" name="system.esquive" value="{{system.esquive}}" min="-50" max="50"></label>
+      <label>{{localize "ATLAS.Equipee"}} <span><input type="checkbox" name="system.equipee" {{checked system.equipee}}></span></label>
+    </div>
+    {{/if}}
+    {{#if estObjet}}
+    <div class="champs" data-tooltip="ATLAS.Aide.Objet">
+      <label>{{localize "ATLAS.Quantite"}} <input type="number" name="system.quantite" value="{{system.quantite}}" min="0"></label>
+      <label>{{localize "ATLAS.Objet.Pile"}} <input type="number" name="system.pile" value="{{system.pile}}" min="1" max="99"></label>
+      <label>{{localize "ATLAS.Objet.Categorie"}} <select name="system.categorie">{{selectOptions config.categoriesObjet selected=system.categorie localize=true}}</select></label>
+      <label>{{localize "ATLAS.Objet.Usage"}} <select name="system.usage">{{selectOptions usages selected=system.usage localize=true}}</select></label>
+      <label>{{localize "ATLAS.Objet.Accessoire"}} <select name="system.accessoire">{{selectOptions accessoires selected=system.accessoire localize=true}}</select></label>
+      <label>{{localize "ATLAS.Objet.Calibre"}} <input type="text" name="system.calibre" value="{{system.calibre}}" placeholder="9 mm"></label>
+    </div>
+    {{/if}}
+    <div class="champs" data-tooltip="ATLAS.Aide.Forme">
+      <label>{{localize "ATLAS.Objet.Poids"}} <input type="number" name="system.poids" value="{{system.poids}}" min="0" step="0.05"></label>
+      <label>{{localize "ATLAS.Objet.Forme"}} <input type="text" name="system.forme" value="{{system.forme}}" placeholder="##,#."></label>
+      <label>{{localize "ATLAS.Objet.Poches"}} <input type="number" name="system.poches" value="{{system.poches}}" min="0" max="2"></label>
+    </div>
+    <div class="apercu-forme" style="--w: {{forme.w}}; --h: {{forme.h}}" aria-hidden="true">{{#each forme.cases}}<i style="grid-column: {{x}}; grid-row: {{y}}"></i>{{/each}}</div>
+    <h3 class="titre">{{localize "ATLAS.Description"}}</h3>
+    <textarea name="system.description" rows="5" aria-label="{{localize 'ATLAS.Description'}}">{{system.description}}</textarea>
 
-  {{#if estArme}}
-  <div class="champs">
-    <label>{{localize "ATLAS.Famille.titre"}} <select name="system.famille">{{selectOptions config.familles selected=system.famille localize=true}}</select></label>
-    <label>{{localize "ATLAS.Portee.titre"}} <select name="system.portee">{{selectOptions config.portees selected=system.portee localize=true}}</select></label>
-    <label>{{localize "ATLAS.Degats.titre"}} <input type="text" name="system.degats" value="{{system.degats}}" placeholder="1d8"></label>
-    <label>{{localize "ATLAS.Degats.type"}} <select name="system.typeDegats">{{selectOptions config.typesDegats selected=system.typeDegats localize=true}}</select></label>
-    <label>{{localize "ATLAS.Bruit"}} <input type="number" name="system.bruit" value="{{system.bruit}}" min="0" max="5"></label>
-    <label>{{localize "ATLAS.Balles"}} <span class="paire"><input type="number" name="system.munitions.value" value="{{system.munitions.value}}" min="0"> / <input type="number" name="system.munitions.max" value="{{system.munitions.max}}" min="0"></span></label>
-    <label>{{localize "ATLAS.Objet.Portee"}} <input type="number" name="system.distance" value="{{system.distance}}" min="0"></label>
-    <label>{{localize "ATLAS.Objet.Calibre"}} <input type="text" name="system.calibre" value="{{system.calibre}}" placeholder="9 mm"></label>
-    <label>{{localize "ATLAS.Objet.CoutRecharge"}} <input type="number" name="system.coutRecharge" value="{{system.coutRecharge}}" min="0" max="10"></label>
+    {{else}}
+    <dl class="lignes">{{#each lignes}}<div class="ligne"><dt>{{label}}</dt><dd>{{valeur}}</dd></div>{{/each}}</dl>
+    <div class="apercu-forme" style="--w: {{forme.w}}; --h: {{forme.h}}" aria-hidden="true">{{#each forme.cases}}<i style="grid-column: {{x}}; grid-row: {{y}}"></i>{{/each}}</div>
+    {{#if system.description}}<p class="texte lignes-libres">{{system.description}}</p>{{/if}}
+    {{/if}}
   </div>
-  <p class="aide">{{localize "ATLAS.Aide.Arme"}}</p>
-  {{/if}}
-
-  {{#if estArmure}}
-  <div class="champs">
-    <label>{{localize "ATLAS.Armure"}} <span class="paire"><input type="number" name="system.valeur.value" value="{{system.valeur.value}}" min="0"> / <input type="number" name="system.valeur.max" value="{{system.valeur.max}}" min="0"></span></label>
-    <label>{{localize "ATLAS.Esquive"}} <input type="number" name="system.esquive" value="{{system.esquive}}" min="-50" max="50"></label>
-    <label class="case"><input type="checkbox" name="system.equipee" {{checked system.equipee}}> {{localize "ATLAS.Equipee"}}</label>
-  </div>
-  <p class="aide">{{localize "ATLAS.Aide.Armure"}}</p>
-  {{/if}}
-
-  {{#if estObjet}}
-  <div class="champs">
-    <label>{{localize "ATLAS.Quantite"}} <input type="number" name="system.quantite" value="{{system.quantite}}" min="0"></label>
-    <label>{{localize "ATLAS.Objet.Pile"}} <input type="number" name="system.pile" value="{{system.pile}}" min="1" max="99"></label>
-    <label>{{localize "ATLAS.Objet.Categorie"}} <select name="system.categorie">{{selectOptions config.categoriesObjet selected=system.categorie localize=true}}</select></label>
-    <label>{{localize "ATLAS.Objet.Usage"}} <select name="system.usage">{{selectOptions usages selected=system.usage localize=true}}</select></label>
-    <label>{{localize "ATLAS.Objet.Accessoire"}} <select name="system.accessoire">{{selectOptions accessoires selected=system.accessoire localize=true}}</select></label>
-    <label>{{localize "ATLAS.Objet.Calibre"}} <input type="text" name="system.calibre" value="{{system.calibre}}" placeholder="9 mm"></label>
-  </div>
-  <p class="aide">{{localize "ATLAS.Aide.Objet"}}</p>
-  {{/if}}
-
-  <div class="champs">
-    <label>{{localize "ATLAS.Objet.Poids"}} <input type="number" name="system.poids" value="{{system.poids}}" min="0" step="0.05"></label>
-    <label>{{localize "ATLAS.Objet.Forme"}} <input type="text" name="system.forme" value="{{system.forme}}" placeholder="##,#."></label>
-    <label>{{localize "ATLAS.Objet.Poches"}} <input type="number" name="system.poches" value="{{system.poches}}" min="0" max="2"></label>
-  </div>
-  <div class="apercu-forme" style="--w: {{forme.w}}; --h: {{forme.h}}" aria-hidden="true">{{#each forme.cases}}<i style="grid-column: {{x}}; grid-row: {{y}}"></i>{{/each}}</div>
-  <p class="aide">{{localize "ATLAS.Aide.Forme"}}</p>
-
-  <label class="bloc">{{localize "ATLAS.Description"}}
-    <textarea name="system.description" rows="5">{{system.description}}</textarea>
-  </label>
+  {{#if (and utiliser (not edition))}}<div class="actions pied-objet"><button type="button" data-action="utiliser">{{localize utiliser}}</button></div>{{/if}}
 </div>

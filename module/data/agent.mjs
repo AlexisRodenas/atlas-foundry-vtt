@@ -1,6 +1,7 @@
 import { ATLAS } from "../config.mjs";
 import { ZONES, surcharge, valeursAgent } from "../regles.mjs";
 import { MODELES_SAC, NIVEAUX_POCHES } from "../sac.mjs";
+import { NIVEAU_MAX, cleDe, effetsModules } from "../modules.mjs";
 
 const { SchemaField, NumberField, StringField, BooleanField, SetField, ArrayField } = foundry.data.fields;
 
@@ -30,17 +31,15 @@ export default class AgentData extends foundry.abstract.TypeDataModel {
       endurance: jauge(10),
       fatigue: entier(0, 0, 5),
       chutes: entier(0, 0, 9),
-      niveau: entier(1, 1, 20),
+      niveau: entier(1, 1, NIVEAU_MAX),
       vitesse: entier(30, 0, 300),
       matricule: new StringField({ initial: "" }),
-      espece: new StringField({ initial: "Humain" }),
-      metier: new StringField({ initial: "" }),
-      classe: new StringField({ initial: "" }),
+      // L'origine et la spécialité : des clés du catalogue des modules (R117, R119)
+      origine: new StringField({ initial: "" }),
+      specialite: new StringField({ initial: "" }),
       reactions: new SetField(new StringField({ choices: Object.keys(ATLAS.reactions) })),
       familles: new SetField(new StringField({ choices: Object.keys(ATLAS.familles) })),
       bonus: new SchemaField({ pv: entier(0, -100, 500), esquive: entier(0, -100, 100), initiative: entier(0, 0, 100) }),
-      dons: new StringField({ initial: "" }),
-      techniques: new StringField({ initial: "" }),
       blessures: new StringField({ initial: "" }),
       notes: new StringField({ initial: "" }),
 
@@ -67,15 +66,44 @@ export default class AgentData extends foundry.abstract.TypeDataModel {
       equipement: new SchemaField({
         sac: new StringField({ initial: "sacADos", choices: Object.keys(ATLAS.modelesSac) }),
         poches: new StringField({ initial: "base", choices: Object.keys(ATLAS.niveauxPoches) })
-      })
+      }),
+
+      // Les cases d'accès rapide : « item:<id> », « talent:<clé> », « domaine:<clé> », « carac:<clé> », ou vide
+      acces: new ArrayField(new StringField({ blank: true }), { initial: () => Array(ATLAS.casesAcces).fill("") })
     };
   }
 
+  /**
+   * Les fiches d'avant les modules (règles version 11) : l'espèce devient l'origine, le niveau s'arrête à 10,
+   * et l'ancien métier, la classe, les dons et les techniques passent dans les notes, pour ne rien perdre.
+   */
+  static migrateData(source) {
+    if ( ("espece" in source) && !("origine" in source) ) {
+      source.origine = cleDe(source.espece);
+      const anciens = [["metier", "Ancien métier"], ["classe", "Classe"], ["dons", "Dons"], ["techniques", "Techniques"]]
+        .filter(([k]) => source[k]?.trim()).map(([k, label]) => `${label} : ${source[k].trim()}`);
+      if ( anciens.length ) source.notes = [source.notes, ...anciens].filter(Boolean).join("\n\n");
+    }
+    if ( source.niveau > NIVEAU_MAX ) source.niveau = NIVEAU_MAX;
+    return super.migrateData(source);
+  }
+
   prepareDerivedData() {
+    // Ce que les modules changent : PV par niveau (Coriace), Vitesse (Rapide), jauge de départ (Vigilant)
+    const modules = this.parent.items.filter(i => i.type === "module");
+    const effets = effetsModules(modules.map(i => i.system));
+    this.modulesPris = new Set(modules.map(i => i.system.cle || cleDe(i.name)));
+    // Son meilleur rang dans chaque école de pouvoirs (R131)
+    this.ecoles = {};
+    for ( const i of modules ) if ( i.system.ecole && i.system.rang ) this.ecoles[i.system.ecole] = Math.max(this.ecoles[i.system.ecole] ?? 0, i.system.rang);
+    this.vitesseTotale = Math.max(0, this.vitesse + effets.vitesse);
+    this.initiativeTotale = this.bonus.initiative + effets.initiative;
+
     const armures = this.parent.items.filter(i => (i.type === "armure") && i.system.equipee);
     const esquiveEquipement = armures.reduce((t, a) => t + a.system.esquive, 0) + this.bonus.esquive;
     const v = valeursAgent(this.caracs, this.niveau, {
-      vitesse: this.vitesse, esquiveEquipement, perception: this.talents.perception.bonus, pvBonus: this.bonus.pv
+      vitesse: this.vitesseTotale, esquiveEquipement, perception: this.talents.perception.bonus, pvBonus: this.bonus.pv,
+      pvParNiveau: effets.pvParNiveau
     });
     this.pv.max = v.pvMax;
     this.sm.max = v.smMax;
@@ -91,7 +119,7 @@ export default class AgentData extends foundry.abstract.TypeDataModel {
     // Le poids porté (R227) : trop lourd, la jauge de tour se remplit moins vite.
     const poids = this.parent.items.reduce((t, i) => t + (i.system.poidsTotal ?? 0), 0);
     this.poids = { total: Math.round(poids * 100) / 100, max: v.poidsMax, ...surcharge(poids, v.poidsMax) };
-    this.vitesseJauge = Math.max(0, this.vitesse - this.poids.malus);
+    this.vitesseJauge = Math.max(0, this.vitesseTotale - this.poids.malus);
     this.plateaux = {
       poches: NIVEAUX_POCHES[this.equipement.poches] ?? NIVEAUX_POCHES.base,
       sac: MODELES_SAC[this.equipement.sac] ?? MODELES_SAC.sacADos

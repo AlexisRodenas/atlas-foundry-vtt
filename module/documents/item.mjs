@@ -1,5 +1,8 @@
 import { placeLibre, verifierPlace } from "../sac.mjs";
 
+/** Ce qui va dans le sac et pèse : un module n'est pas un objet qu'on porte. */
+export const OBJETS_PHYSIQUES = ["arme", "armure", "objet"];
+
 /**
  * Les places données pendant une création en lot, pas encore enregistrées : sans elles, plusieurs objets
  * créés d'un coup iraient tous dans la même case. Vidé quand les objets arrivent (_onCreate).
@@ -45,7 +48,7 @@ export default class AtlasItem extends foundry.documents.Item {
     const allowed = await super._preCreate(data, options, user);
     if ( allowed === false ) return false;
     const acteur = this.parent;
-    if ( !acteur || !["agent", "coffre"].includes(acteur.type) ) return;
+    if ( !acteur || !["agent", "coffre"].includes(acteur.type) || !OBJETS_PHYSIQUES.includes(this.type) ) return;
     if ( (this.type === "armure") && this.system.equipee && (acteur.type === "agent") ) {
       this.updateSource({ "system.rangement.lieu": "" });
       return;

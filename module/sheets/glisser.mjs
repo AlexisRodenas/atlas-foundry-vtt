@@ -13,6 +13,12 @@ const fmt = (k, d) => game.i18n.format(k, d);
 /** Le glisser en cours (un seul à la fois). */
 let drag = null;
 
+/** La case d'accès rapide sous le pointeur, si elle est sur la fiche de l'agent qui porte l'objet. */
+function accesSous(x, y) {
+  const el = document.elementFromPoint(x, y)?.closest("[data-acces]");
+  return (el && drag?.sheet.poserAcces && drag.sheet.element?.contains(el)) ? el : null;
+}
+
 /** Le plateau sous le pointeur : l'acteur, le lieu et la case visée. */
 function cibleSous(x, y) {
   const el = document.elementFromPoint(x, y)?.closest("[data-plateau]");
@@ -115,6 +121,9 @@ function bouger(event) {
   drag.volant.style.transform = `translate(${event.clientX - drag.dx}px, ${event.clientY - drag.dy}px)`;
   const c = cibleSous(event.clientX, event.clientY);
   fantome(c, verdict(c));
+  const acces = accesSous(event.clientX, event.clientY);
+  for ( const el of document.querySelectorAll(".atlas .case-acces.vise") ) if ( el !== acces ) el.classList.remove("vise");
+  acces?.classList.add("vise");
 }
 
 /** Tourner l'objet porté d'un quart de tour. */
@@ -151,6 +160,7 @@ function arreter() {
   document.removeEventListener("keydown", clavier, true);
   document.removeEventListener("contextmenu", menu, true);
   document.querySelectorAll(".atlas .fantome").forEach(f => f.remove());
+  document.querySelectorAll(".atlas .case-acces.vise").forEach(el => el.classList.remove("vise"));
   drag?.volant?.remove();
 }
 
@@ -162,6 +172,12 @@ async function finir(event, annule) {
   arreter();
   if ( !d || annule ) { drag = null; return; }
   if ( !d.bouge ) { drag = null; return d.sheet.choisirObjet?.(d.item.id); }
+  // Posé sur une case d'accès rapide : l'objet reste où il est, la case le retient.
+  const acces = accesSous(event.clientX, event.clientY);
+  if ( acces ) {
+    drag = null;
+    return d.sheet.poserAcces(Number(acces.dataset.acces), `item:${d.item.id}`);
+  }
   const c = cibleSous(event.clientX, event.clientY);
   const v = verdict(c);
   drag = null;

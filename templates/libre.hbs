@@ -1,0 +1,30 @@
+<div class="ecran-objet ecran-libre">
+  {{> "systems/atlas/templates/partials/entete-objet.hbs"}}
+  <div class="corps-objet">
+    <div class="lignes">
+      <label class="ligne"><span>{{localize "ATLAS.Module.Ecole"}}</span>
+        {{#if modifiable}}<select name="system.ecole">{{#each ecoles}}<option value="{{cle}}"{{#if choisie}} selected{{/if}}>{{nom}}</option>{{/each}}</select>{{else}}<span>{{nomEcole}}</span>{{/if}}</label>
+      <label class="ligne" data-tooltip="ATLAS.Info.Ecole2"><span>{{localize "ATLAS.Libre.Ecole2"}}</span>
+        {{#if modifiable}}<select name="system.ecole2"><option value="">—</option>{{#each ecoles}}<option value="{{cle}}"{{#if choisie2}} selected{{/if}}>{{nom}}</option>{{/each}}</select>{{else}}<span>{{#if nomEcole2}}{{nomEcole2}}{{else}}—{{/if}}</span>{{/if}}</label>
+    </div>
+
+    <h3 class="titre" data-tooltip="ATLAS.Info.Crans">{{localize "ATLAS.Libre.Aspects"}}</h3>
+    {{> "systems/atlas/templates/partials/tableau-libre.hbs" tableau=tableau exemples=exemples choix=true}}
+
+    {{#if blesse}}
+    <div class="lignes"><label class="ligne"><span>{{localize "ATLAS.Degats.type"}}</span>
+      {{#if modifiable}}<select name="system.typeDegats">{{selectOptions config.typesDegats selected=system.typeDegats localize=true}}</select>{{else}}<span>{{localize typeDegats}}</span>{{/if}}</label></div>
+    {{/if}}
+
+    <div class="bilan{{#unless possible}} impossible{{/unless}}">
+      {{#each bilan}}<div data-tooltip="{{aide}}"><span>{{label}}</span><b>{{valeur}}</b></div>{{/each}}
+    </div>
+    {{#unless possible}}<p class="alerte">{{manque}}</p>{{/unless}}
+
+    <h3 class="titre">{{localize "ATLAS.Libre.Description"}}</h3>
+    {{#if modifiable}}<textarea name="system.description" rows="3" placeholder="{{localize 'ATLAS.Libre.DescriptionExemple'}}" aria-label="{{localize 'ATLAS.Libre.Description'}}">{{system.description}}</textarea>
+    {{else}}<p class="texte lignes-libres">{{system.description}}</p>{{/if}}
+
+  </div>
+  {{#if utiliser}}<div class="actions pied-objet"><button type="button" class="grand" data-action="utiliser"{{#unless possible}} disabled{{/unless}}>{{localize "ATLAS.Libre.Lancer"}} · {{prix}}</button></div>{{/if}}
+</div>

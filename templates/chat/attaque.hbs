@@ -1,22 +1,25 @@
 <div class="atlas-carte attaque {{verdict.classe}}">
-  <header><b>{{arme}}</b><span>{{typeAttaque}}</span></header>
-  <p class="cible">{{#if cible}}<i class="fa-solid fa-bullseye" inert></i> {{cible}} · {{localize "ATLAS.Esquive"}} {{esquive}}{{else}}{{localize "ATLAS.Jet.PasDeCible"}}{{/if}}</p>
-  <div class="total"><b>{{total}}</b><span>{{verdict.texte}}</span></div>
-  <p class="detail">d100 : {{d100}} · {{localize "ATLAS.Score"}} {{score}}{{#each d10}} · d10 : {{#if (lt ../des 0)}}−{{else}}+{{/if}}{{this}}{{/each}}{{#if modif}} · {{modif}}{{/if}}</p>
-  {{#each notes}}<p class="note">{{{this}}}</p>{{/each}}
-  {{#if superCritique}}<p class="note">{{localize "ATLAS.Chat.SuperCritique"}}</p>{{else if critique}}<p class="note">{{localize "ATLAS.Chat.Critique"}}</p>{{/if}}
-  {{#if catastrophe}}<p class="note">{{localize "ATLAS.Chat.Catastrophe"}}</p>{{/if}}
-  {{#if bruit}}<p class="note discret">{{localize "ATLAS.Bruit"}} {{bruit}}</p>{{/if}}
+  <header>{{#if img}}<img src="{{img}}" alt="">{{/if}}<b>{{arme}}</b><span>{{typeAttaque}}</span></header>
+  <p class="cible"{{#unless cible}} data-tooltip="ATLAS.Jet.PasDeCible"{{/unless}}><i class="fa-solid fa-crosshairs" inert></i> {{#if cible}}<b>{{cible}}</b> <small>{{localize "ATLAS.Esquive"}} {{esquive}}</small>{{else}}{{localize "ATLAS.Chat.SansCible"}}{{/if}}</p>
+  <div class="resultat"><b class="total">{{total}}</b><span class="verdict">{{verdict.texte}}</span></div>
+  <div class="mesure" aria-hidden="true"><i style="width: {{jauge.pct}}%"></i>{{#if cible}}<u style="left: {{jauge.seuil}}%"></u>{{/if}}</div>
+  <p class="des"><span class="de">d100 <b>{{d100}}</b></span><span class="de">+{{score}}</span>{{#each d10}}<span class="de {{#if (lt ../des 0)}}moins{{else}}plus{{/if}}">{{#if (lt ../des 0)}}−{{else}}+{{/if}}d10 <b>{{this}}</b></span>{{/each}}{{#if modif}}<span class="de">{{#if (gt modif 0)}}+{{/if}}{{modif}}</span>{{/if}}{{#if bruit}}<span class="de bruit" data-tooltip="ATLAS.Info.BruitAide"><i class="fa-solid fa-volume-high" inert></i> {{bruit}}</span>{{/if}}</p>
   {{#if degats}}
-  <div class="degats"><span>{{localize "ATLAS.Degats.titre"}}</span><b>{{degats}}</b><span>{{typeDegats}} · {{formuleDegats}}</span></div>
+  <div class="degats"><b>{{degats}}</b><span>{{localize "ATLAS.Degats.titre"}}<small>{{typeDegats}} · {{formuleDegats}}</small></span></div>
+  {{/if}}
+  {{#if (or notes.length superCritique critique catastrophe)}}
+  <ul class="notes">
+    {{#if superCritique}}<li class="fort">{{localize "ATLAS.Chat.SuperCritique"}}</li>{{else if critique}}<li class="fort">{{localize "ATLAS.Chat.Critique"}}</li>{{/if}}
+    {{#if catastrophe}}<li class="fort">{{localize "ATLAS.Chat.Catastrophe"}}</li>{{/if}}
+    {{#each notes}}<li>{{{this}}}</li>{{/each}}
+  </ul>
   {{/if}}
   {{#if boutons}}
   <div class="boutons">
-    <button type="button" data-atlas="degats"><i class="fa-solid fa-heart-crack" inert></i> {{localize "ATLAS.Chat.Appliquer"}}</button>
-    {{#if reactions.eviter}}<button type="button" data-atlas="eviter">{{localize "ATLAS.Reaction.eviter"}} (2)</button>{{/if}}
-    {{#if reactions.parer}}<button type="button" data-atlas="parer">{{localize "ATLAS.Reaction.parer"}} (3)</button>{{/if}}
-    {{#if reactions.encaisser}}<button type="button" data-atlas="encaisser">{{localize "ATLAS.Chat.EncaisserAppliquer"}} (2)</button>{{/if}}
+    {{#if reactions.eviter}}<button type="button" data-atlas="eviter" data-tooltip="ATLAS.Info.Reaction.eviter">{{localize "ATLAS.Reaction.eviter"}} <small>2</small></button>{{/if}}
+    {{#if reactions.parer}}<button type="button" data-atlas="parer" data-tooltip="ATLAS.Info.Reaction.parer">{{localize "ATLAS.Reaction.parer"}} <small>3</small></button>{{/if}}
+    {{#if reactions.encaisser}}<button type="button" data-atlas="encaisser" data-tooltip="ATLAS.Info.Reaction.encaisser">{{localize "ATLAS.Reaction.encaisser"}} <small>2</small></button>{{/if}}
+    <button type="button" class="principal" data-atlas="degats" data-tooltip="ATLAS.Chat.AideBoutons"><i class="fa-solid fa-heart-crack" inert></i> {{localize "ATLAS.Chat.Appliquer"}}</button>
   </div>
-  <p class="aide">{{localize "ATLAS.Chat.AideBoutons"}}</p>
   {{/if}}
 </div>

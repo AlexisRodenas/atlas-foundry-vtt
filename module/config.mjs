@@ -149,3 +149,36 @@ ATLAS.felures = {
 
 /** Les familles de pertes de santé mentale (R253). */
 ATLAS.famillesSM = { surnaturel: "ATLAS.SMFamille.surnaturel", violence: "ATLAS.SMFamille.violence", impuissance: "ATLAS.SMFamille.impuissance", autre: "ATLAS.SMFamille.autre" };
+
+/** Les sortes de modules (R110 à R130). */
+ATLAS.genresModule = {
+  ouvert: "ATLAS.Module.Genre.ouvert",
+  maitrise: "ATLAS.Module.Genre.maitrise",
+  specialite: "ATLAS.Module.Genre.specialite",
+  origine: "ATLAS.Module.Genre.origine",
+  pouvoir: "ATLAS.Module.Genre.pouvoir"
+};
+
+/** Comment un agent a eu un module : au choix de son niveau, par sa spécialité, par son origine, ou ajouté à la main. */
+ATLAS.sourcesModule = {
+  "": "ATLAS.Module.Source.main",
+  choix: "ATLAS.Module.Source.choix",
+  specialite: "ATLAS.Module.Source.specialite",
+  origine: "ATLAS.Module.Source.origine"
+};
+
+/** Les paliers (R111). */
+ATLAS.paliers = { 1: "I", 2: "II", 3: "III" };
+
+/** Les quatre tailles d'un usage libre (R132), et le type de dégâts habituel de chaque école. */
+ATLAS.tailles = ["ATLAS.Libre.Taille.petite", "ATLAS.Libre.Taille.moyenne", "ATLAS.Libre.Taille.grande", "ATLAS.Libre.Taille.enorme"];
+ATLAS.typesEcole = {
+  bloodmancie: "perforant", pyromancie: "feu", cryomancie: "froid", telekinesie: "contondant",
+  telepathie: "mental", teleportation: "contondant", mediumnite: "necrose"
+};
+
+/** Les ressources qui paient un pouvoir (R123). */
+ATLAS.ressources = { pv: "ATLAS.Prix.pv", sm: "ATLAS.Prix.sm", endurance: "ATLAS.Prix.endurance" };
+
+/** Le nombre de cases d'accès rapide, dans l'onglet Agent. */
+ATLAS.casesAcces = 8;

@@ -1,7 +1,7 @@
 // Tests des règles chiffrées : node tests/regles.test.mjs
 import { valeursAgent, lireJet, formuleJet, degatsSubis, avancerJauge, maitrise, malusFatigue, tempsAvantTour,
   chanceReussite, seuilSurvie, lireSurvie, zoneHumaine, genreZone, effetZone, pertesSaignements, saignementsGraves, surcharge,
-  perteFatigue, formuleInitiative, coutForcer, desPortee, paliersFranchis, risqueControle, progresse } from "../module/regles.mjs";
+  perteFatigue, formuleInitiative, coutForcer, desPortee, paliersFranchis, risqueControle, progresse, prixLibre, usageLibre } from "../module/regles.mjs";
 let ok = 0, ko = 0;
 const eq = (nom, a, b) => { const s = JSON.stringify(a) === JSON.stringify(b); s ? ok++ : ko++; if (!s) console.log("ÉCHEC", nom, JSON.stringify(a), "≠", JSON.stringify(b)); };
 // Hugo, l'agent de la fiche
@@ -10,8 +10,9 @@ const v = valeursAgent(hugo, 1, { perception: 10 });
 eq("PV Hugo", v.pvMax, 20); eq("SM Hugo", v.smMax, 20); eq("endurance", v.enduranceMax, 10); eq("récup", v.recuperation, 6);
 eq("esquive", v.esquive, 100); eq("perception passive", v.perceptionPassive, 90); eq("déplacement", [v.cases, v.metres], [6, 9]); eq("poids", v.poidsMax, 30);
 eq("niveau 4 : +3 PV par niveau, +3 SM", [valeursAgent(hugo, 4).pvMax, valeursAgent(hugo, 4).smMax], [29, 23]);
-eq("niveau 20, Constitution 50 : 79 PV", valeursAgent({ ...hugo, constitution: 50 }, 20).pvMax, 79);
-eq("maîtrise", [maitrise(1), maitrise(9), maitrise(10), maitrise(20)], [10, 10, 15, 20]);
+eq("niveau 10, Constitution 50 : 49 PV", valeursAgent({ ...hugo, constitution: 50 }, 10).pvMax, 49);
+eq("Coriace : +2 PV par niveau", [valeursAgent(hugo, 1, { pvParNiveau: 2 }).pvMax, valeursAgent(hugo, 4, { pvParNiveau: 2 }).pvMax], [22, 37]);
+eq("maîtrise", [maitrise(1), maitrise(3), maitrise(4), maitrise(6), maitrise(7), maitrise(10)], [10, 10, 15, 15, 20, 20]);
 eq("fatigue", [malusFatigue(0), malusFatigue(2), malusFatigue(9)], [0, -20, -50]);
 // Jets
 eq("Léa 47 + 70", lireJet(47, 117, 100), { reussi: true, extreme: null });
@@ -83,4 +84,19 @@ eq("portées", [desPortee(8, 10), desPortee(15, 10), desPortee(25, 10), desPorte
 eq("paliers franchis", [paliersFranchis(20, 14, 20), paliersFranchis(20, 4, 20), paliersFranchis(10, 9, 20), paliersFranchis(14, 13, 20)], [[75], [75, 50, 25], [50], []]);
 eq("perdre le contrôle", [risqueControle(15, 20), risqueControle(9, 20), risqueControle(4, 20)], [0, 10, 25]);
 eq("progression", [progresse(41, 20), progresse(40, 20)], [true, false]);
+// L'usage libre des pouvoirs (R131 à R136)
+const feu = { ressource: "endurance", bruit: 3, rang: 2 }, esprit = { ressource: "sm", bruit: 0, rang: 1 };
+eq("prix par taille", [0, 1, 2, 3].map(i => prixLibre(i, "endurance")), [1, 3, 6, 10]);
+eq("moitié prix en santé mentale", [0, 1, 2, 3].map(i => prixLibre(i, "sm")), [1, 2, 3, 5]);
+const voiture = usageLibre({ poids: 3, distance: 2 }, { niveau: 5, ecoles: [feu] });
+eq("une voiture à 5 cases : grande, 6 d'endurance", [voiture.cle, voiture.prix, voiture.rangDemande, voiture.possible, voiture.bruit, voiture.des, voiture.distance],
+  ["grande", [{ ressource: "endurance", n: 6 }], 2, true, 4, null, 5]);
+const flammes = usageLibre({ degats: 2, distance: 2 }, { niveau: 4, ecoles: [feu] });
+eq("un jet de flammes au niveau 4 : 2d8", [flammes.cle, flammes.des], ["moyenne", "2d8"]);
+eq("le dé suit l'aspect dégâts, pas la taille", usageLibre({ degats: 1, zone: 3 }, { niveau: 1, ecoles: [feu] }).des, "1d4");
+eq("rang trop petit", usageLibre({ zone: 4 }, { ecoles: [feu] }).possible, false);
+const brouillard = usageLibre({ zone: 2 }, { ecoles: [feu, esprit] });
+eq("deux écoles : les deux prix, le plus petit rang", [brouillard.prix, brouillard.possible], [[{ ressource: "endurance", n: 3 }, { ressource: "sm", n: 2 }], true]);
+eq("le plus petit des deux rangs décide", usageLibre({ zone: 3 }, { ecoles: [feu, esprit] }).possible, false);
+eq("un geste complexe demande un jet", [usageLibre({ complexite: 1 }, { ecoles: [feu] }).seuil, usageLibre({ complexite: 2 }, { ecoles: [feu] }).seuil, usageLibre({ complexite: 4 }, { ecoles: [feu] }).seuil], [null, 100, 140]);
 console.log(`${ok} réussis, ${ko} échoués`);

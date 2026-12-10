@@ -8,7 +8,9 @@
     "Item": {
       "arme": "Arme",
       "armure": "Armure",
-      "objet": "Objet"
+      "objet": "Objet",
+      "module": "Module",
+      "libre": "Usage libre"
     }
   },
   "ATLAS": {
@@ -43,7 +45,7 @@
       },
       "guide": {
         "nom": "GUIDE",
-        "role": "aide"
+        "role": "règles, aide"
       },
       "suite": {
         "nom": "SUITE",
@@ -55,21 +57,23 @@
       }
     },
     "Statut": {
-      "accueil": "Clique sur une ligne pour lancer un jet. GUIDE : l'aide.",
-      "guide": "Clic sur une ligne : la fenêtre de jet · ↑ ↓ choisir une ligne, Entrée ou ENVOI la lance · Pg↑ Pg↓ changent d'onglet · RÉPÉTITION relance le dernier jet · ANNULATION efface le choix · Sac : glisser pour ranger, R ou clic droit pour tourner.",
       "annule": "Annulé.",
       "rienARelancer": "Rien à relancer pour l'instant.",
       "choisir": "Choisis d'abord une ligne : caractéristique, talent ou arme.",
       "resultat": "{label} : {resultat}. Le détail est dans le chat.",
       "envoye": "{label} : le jet est dans le chat.",
       "secret": "{label} : jet secret, envoyé au MJ.",
-      "recharge": "{arme} rechargé."
+      "recharge": "{arme} rechargé.",
+      "rienARecharger": "Aucune arme à recharger en calibre {calibre}."
     },
     "Fiche": {
       "agent": "Fiche d'agent A.T.L.A.S.",
       "monstre": "Fiche de monstre A.T.L.A.S.",
       "objet": "Fiche d'objet A.T.L.A.S.",
-      "coffre": "Coffre A.T.L.A.S."
+      "coffre": "Coffre A.T.L.A.S.",
+      "module": "Fiche de module A.T.L.A.S.",
+      "libre": "Usage libre A.T.L.A.S.",
+      "moduleCourt": "module"
     },
     "Onglet": {
       "agent": "Agent",
@@ -77,12 +81,15 @@
       "combat": "Combat",
       "corps": "Corps",
       "sac": "Sac",
-      "dossier": "Dossier"
+      "dossier": "Dossier",
+      "modules": "Modules"
     },
     "Nouveau": {
       "arme": "Nouvelle arme",
       "armure": "Nouvelle armure",
-      "objet": "Nouvel objet"
+      "objet": "Nouvel objet",
+      "module": "Nouveau module",
+      "libre": "Nouvel usage libre"
     },
     "Carac": {
       "titre": "Carac.",
@@ -212,7 +219,6 @@
     },
     "Chat": {
       "Appliquer": "Appliquer les dégâts",
-      "EncaisserAppliquer": "Encaisser et appliquer",
       "AideBoutons": "Le MJ (ou le joueur de la cible) clique. Éviter et parer se décident avant d'appliquer les dégâts.",
       "Evite": "{nom} évite : {total} ne dépasse pas son Esquive de {esquive}. Pas de dégâts.",
       "EviteRate": "{nom} essaie d'éviter, mais {total} dépasse encore son Esquive de {esquive}.",
@@ -267,7 +273,12 @@
       "Force": "Jet forcé.",
       "MalusSM": "Santé mentale sous 25 % : 2 dés de désavantage comptés.",
       "Recharge": "{nom} recharge {arme} avec {munition} ({cout} d'endurance) : {balles} balles.",
-      "JaugeDepart": "Jauges de départ (1d50 + Agilité ÷ 2) :"
+      "JaugeDepart": "Jauges de départ (1d50 + Agilité ÷ 2) :",
+      "Niveau": "<b>{nom}</b> passe au niveau {n}. Modules : {modules}.",
+      "Premier": "<b>{nom}</b> : {origine}, {specialite}. Modules : {modules}.",
+      "ModuleAjoute": "<b>{nom}</b> prend un module : {modules}.",
+      "SansCible": "Aucune cible visée",
+      "Zone": "Un seul jet : à comparer à l'Esquive de chacun."
     },
     "Avis": {
       "PasAssezEndurance": "{nom} n'a que {reste} d'endurance : il en faut {cout} pour « {raison} ».",
@@ -277,20 +288,13 @@
       "ChoixAttaquant": "C'est à l'attaquant (ou au MJ) de choisir la zone.",
       "TropLoin": "{arme} : cible à {distance} cases, plus du double de la portée ({portee}).",
       "PasDeMunition": "Pas de munition de calibre {calibre} dans les poches pour {arme}. Range-la d'abord dans les poches.",
-      "ChoisirAgent": "Choisis ton agent : contrôle son jeton, ou associe-le à ton compte."
+      "ChoisirAgent": "Choisis ton agent : contrôle son jeton, ou associe-le à ton compte.",
+      "PasAssez": "{nom} ne peut pas payer {prix} pour « {raison} » : il lui en reste {reste}."
     },
     "Aide": {
-      "Caracs": "Clique sur un nom pour lancer la caractéristique seule (quand aucun talent ne colle).",
-      "Calculs": "Calculé tout seul : Esquive = 50 + Agilité + équipement ; Perception passive = 50 + Esprit + Perception.",
-      "Talents": "Score = caractéristique + bonus : c'est ta chance en % sur un jet normal. Un talent réussi se coche tout seul.",
-      "Reactions": "Celle que donne ta classe, plus celle d'un don (Réactif).",
-      "Familles": "+ maîtrise pour attaquer avec ces armes. La classe en donne deux.",
+      "Reactions": "Celle que donne ta spécialité, plus celle du module Réactif.",
+      "Familles": "+ maîtrise pour attaquer avec ces armes. La spécialité en donne deux, chaque Maîtrise d'armes une de plus.",
       "Armes": "Vise un jeton (touche T), puis clique sur l'arme pour attaquer. Tu peux aussi glisser une arme ici.",
-      "ClasseExemple": "Traqueur",
-      "ClasseTexte": "Pour l'instant, la classe, les dons et les techniques sont écrits ici ; le MJ applique leurs effets à la main.",
-      "DonsExemple": "Secouriste : soigner avec du matériel rend 1d6 PV de plus et coûte 1 d'endurance de moins.",
-      "TechniquesExemple": "Niveau 3 : Savoir des entités…",
-      "Couts": "Attaque légère 2 · normale 3 · lourde 5 · recharger 2 · sortir un objet à portée 1 · fouiller le sac 4 · soigner ou calmer 3 · se déplacer 1 pour 3 m.",
       "BlessuresExemple": "Fêlure : peureux. Phobie : le noir.",
       "Categorie": "Changer la catégorie remplit les valeurs de départ (PV, Esquive, attaque, dégâts, endurance). Tu peux ensuite tout modifier.",
       "ResistancesExemple": "froid (moitié)",
@@ -346,7 +350,6 @@
     "Endurance": "Endurance",
     "Fatigue": "Fatigue",
     "AuxJets": "aux jets",
-    "AuJet": "au jet",
     "Chutes": "Chutes à 0 PV",
     "ChangerImage": "Changer l'image",
     "Nom": "Nom",
@@ -358,7 +361,6 @@
     "Onglets": "Onglets de la fiche",
     "Arme": "Arme",
     "END": "END",
-    "CoutsEndurance": "Coûts en endurance",
     "Caracteristiques": "Caractéristiques",
     "ValeursCalculees": "Valeurs calculées",
     "Esquive": "Esquive",
@@ -387,16 +389,10 @@
     "Supprimer": "Supprimer",
     "AucuneArme": "Aucune arme. Ajoutes-en une, ou glisse-la depuis la liste des objets.",
     "AucuneArmure": "Aucune armure.",
-    "AucunObjet": "Aucun objet.",
     "Equipee": "Portée",
     "Rangee": "Rangée",
-    "Classe": "Classe",
-    "Espece": "Espèce",
-    "Metier": "Ancien métier",
-    "BonusPV": "Bonus de PV (dons)",
+    "BonusPV": "Bonus de PV",
     "BonusEsquive": "Bonus d'Esquive",
-    "Dons": "Dons",
-    "Techniques": "Techniques et améliorations",
     "Blessures": "Fêlures, phobies, manies",
     "Notes": "Notes",
     "Categorie": "Catégorie",
@@ -436,7 +432,6 @@
       "AuChoix": "au choix de l'attaquant",
       "Zone": "Zone",
       "ZoneAucune": "—",
-      "Modifier": "Modifier l'état à la main",
       "Champ": {
         "sonne": "Sonné",
         "fracture": "Fracture",
@@ -521,7 +516,6 @@
       "Mort": "Trois échecs : mort.",
       "Stable": "Trois réussites : stable, toujours inconscient.",
       "Debout": "Debout. À 0 PV : jet de Constitution à chaque tour, contre",
-      "Soins": "Soins",
       "Trousse": "Trousse de soins sur {nom}",
       "AideTrousse": "Jet de Biologie : 1d6 PV, 2d6 sur un critique. Vise le jeton d'un allié pour le soigner, sinon tu te soignes. Une fois par blessé et par scène.",
       "Infections": "Infections",
@@ -534,14 +528,17 @@
       "AideRalentir": "Biologie dure (120)",
       "Aide": "Les coups critiques et les grosses pertes changent ces états tout seuls, depuis le chat. Les saignements coulent au début de chacun de tes tours.",
       "AucuneBlessure": "Aucune blessure.",
-      "VoirDetail": "Le détail dans l'onglet 4 Corps",
       "Drapeau": {
         "sonne": "SONNÉ",
         "saigne": "SAIGNE",
         "aTerre": "À TERRE",
         "mort": "MORT"
       },
-      "Normal": "Normal"
+      "Normal": "Normal",
+      "RienA": {
+        "bandage": "Aucun saignement léger à bander.",
+        "garrot": "Aucun saignement grave à un bras ou une jambe."
+      }
     },
     "Sac": {
       "sacoche": "Sacoche 6×4",
@@ -557,10 +554,6 @@
       "Porte": "porté",
       "ARanger": "à ranger",
       "RienHors": "Rien hors du sac.",
-      "APortee": "À portée (poches)",
-      "PochesVides": "Poches vides.",
-      "Objet": "Objet",
-      "Choisir": "Clique sur un objet pour le voir. Fais-le glisser pour le ranger.",
       "Cases": "{n} case(s)",
       "Kg": "{n} kg",
       "PileDe": "pile de {n}",
@@ -578,7 +571,10 @@
         "demonter": "Démonter",
         "sortir": "Sortir",
         "ranger": "Ranger",
-        "ouvrir": "Fiche"
+        "ouvrir": "Fiche",
+        "porter": "Porter",
+        "enlever": "Enlever",
+        "recharger": "Recharger"
       },
       "Aide": "Glisser pour ranger · R ou clic droit pour tourner, même en portant l'objet · flèches pour déplacer l'objet choisi · un objet posé sur le même s'empile · un accessoire posé sur une arme s'y monte · le glisser marche aussi vers un coffre ouvert.",
       "PoserIci": "Pose l'objet dans les poches, le sac ou un coffre.",
@@ -637,7 +633,8 @@
       "Poches": "Cases dans les poches",
       "Portee": "Portée (cases, 0 : sans limite)",
       "Calibre": "Calibre",
-      "CoutRecharge": "Recharger (endurance)"
+      "CoutRecharge": "Recharger (endurance)",
+      "Accessoires": "Accessoires"
     },
     "Coffre": {
       "Titre": "Coffre",
@@ -645,8 +642,7 @@
       "Colonnes": "Colonnes",
       "Lignes": "Lignes",
       "HorsGrille": "Hors de la grille",
-      "Description": "Où il est, ce qu'il garde…",
-      "Aide": "Fais glisser un objet entre le sac d'un agent et ce coffre. Ce qu'il contient ne compte pas dans le poids de l'agent."
+      "Description": "Où il est, ce qu'il garde…"
     },
     "Effet": {
       "sonne": "{nom} est sonné : 1 dé de désavantage à son prochain jet.",
@@ -754,13 +750,280 @@
       "Reste": "{talent} : 1d100 = {d}, il fallait plus de {seuil}.",
       "RienCoche": "Aucun talent coché.",
       "Repos": "Chutes et jets forcés remis à zéro, PV, endurance et fatigue récupérés.",
-      "Confirmer": "Fin de mission pour {nom} : jets de progression des talents cochés, puis repos complet. Les blessures du corps restent à soigner.",
-      "Aide": "Jets de progression des talents et domaines cochés (au-dessus du double du bonus : +1d6), puis remise à zéro des chutes et des jets forcés, et repos complet. Fractures et membres perdus restent : ils se soignent entre deux missions."
+      "Lancer": "Terminer la mission",
+      "ReserveMJ": "Seul le MJ termine une mission.",
+      "AucunAgent": "Aucun agent dans ce monde.",
+      "Coche0": "aucun talent coché",
+      "Coche1": "1 talent coché",
+      "CocheN": "{n} talents cochés",
+      "Effet": "Jets de progression des talents cochés, puis repos complet. Fractures et membres perdus restent à soigner."
     },
     "Recharger": "Recharger {arme}",
     "RechargerCourt": "RECH.",
     "AideRecharger": "Recharger avec une munition du même calibre, prise dans les poches",
-    "BonusInitiative": "Bonus d'initiative (Vigilant +20)",
-    "SanteMentale": "Santé mentale"
+    "BonusInitiative": "Bonus d'initiative",
+    "SanteMentale": "Santé mentale",
+    "VitesseBase": "Vitesse (origine)",
+    "Module": {
+      "Titre": "Modules",
+      "Origine": "Origine",
+      "Specialite": "Spécialité",
+      "Bonus": "Bonus",
+      "Faiblesse": "Faiblesse",
+      "Corps": "Corps",
+      "Depart": "Départ",
+      "Palier": "Palier",
+      "PalierCourt": "palier",
+      "Evolutif": "évolutif",
+      "Evolutifs": "Modules évolutifs",
+      "Multiple": "plusieurs fois",
+      "Rang": "rang {n}",
+      "RangTitre": "Rang",
+      "Cle": "Clé",
+      "Demande": "demande {liste}",
+      "DemandeTitre": "Ce qu'il demande",
+      "DemandeModules": "Modules demandés",
+      "DemandeExemple": "Tireur posé, Vigilant",
+      "DemandeCarac": "Caractéristique minimum",
+      "Pouvoir": "Pouvoir",
+      "Ecole": "École",
+      "Chemin": "Chemin",
+      "Effets": "Ce qu'il change sur la fiche",
+      "EffetPV": "PV en plus par niveau",
+      "EffetJauge": "Jauge de départ",
+      "AideEffets": "Calculé tout seul. Le reste du texte s'applique à la main, comme une règle.",
+      "Aucun": "Aucun module. L'onglet 6 Dossier a le bouton du niveau 1 : origine et spécialité.",
+      "Ajouter": "Ajouter un module",
+      "AjouterTitre": "Ajouter un module : {nom}",
+      "AjouterBouton": "Ajouter",
+      "Genre": {
+        "titre": "Sorte",
+        "ouvert": "Liste ouverte",
+        "maitrise": "Maîtrise",
+        "specialite": "Spécialité",
+        "origine": "Origine",
+        "pouvoir": "Pouvoir"
+      },
+      "Manque": {
+        "reserve": "réservé",
+        "deja": "déjà pris"
+      },
+      "Utiliser": "Utiliser",
+      "Defaut": "Défaut",
+      "Role": {
+        "titre": "Rôle",
+        "signature": "signature",
+        "sommet": "sommet"
+      },
+      "Maintenant": "À son niveau : {texte}.",
+      "PrisNiveau": "pris au niveau {n}",
+      "Source": {
+        "main": "Ajoutés à la main",
+        "choix": "Au choix",
+        "specialite": "De sa spécialité",
+        "origine": "De son origine"
+      }
+    },
+    "NiveauPassage": {
+      "Titre": "Passage de niveau : {nom}",
+      "Premier": "Niveau 1 : origine et spécialité",
+      "Passer": "Passer au niveau {n}",
+      "Max": "Niveau 10 atteint",
+      "Valider": "Valider",
+      "Annuler": "Annuler",
+      "Choix": "Choix",
+      "AuChoix": "Le module au choix",
+      "DeSaListe": "De sa liste : {nom}",
+      "DeSonOrigine": "De son origine : {nom}",
+      "Signature": "Sa signature : {nom}",
+      "Sommet": "Son sommet : {nom}",
+      "GroupeOuvert": "Liste ouverte, palier {palier}",
+      "GroupeListe": "Liste : {nom}",
+      "GroupePouvoir": "Pouvoir : {nom}",
+      "GroupeOrigine": "Origine : {nom}",
+      "Manque": "manque : {liste}",
+      "RienAPrendre": "Rien à prendre ici pour l'instant.",
+      "BonusMain": "(à reporter sur la fiche)",
+      "DepartAuto": "(familles, réaction et +5 posés sur la fiche en validant)",
+      "Resume": "Ce qui change",
+      "Grandissent": "grandissent à ce niveau",
+      "Tout": "Montrer aussi les modules qu'il ne peut pas prendre",
+      "AidePremier": "Le niveau 1 donne le départ et la signature de la spécialité, le module de l'origine et un module au choix. Le niveau de la fiche ne change pas : pour un agent déjà avancé, ajoute ses autres modules avec « Ajouter un module ».",
+      "AideTout": "Seuls les modules que l'agent peut prendre sont proposés : leur palier est ouvert et il a ce qu'ils demandent.",
+      "AideToutCoche": "Les modules qu'il ne peut pas prendre sont marqués [manque : …]. Le MJ peut quand même les donner.",
+      "Aide": "Le MJ annonce le niveau à la fin des missions importantes. La fenêtre ne propose que les modules possibles.",
+      "ChoisirOrigine": "Choisis d'abord l'origine et la spécialité.",
+      "Choisir": "Choisis un module : {titre}.",
+      "Doublon": "Le même module est choisi deux fois.",
+      "AideMax": "Le dernier niveau est atteint. Un module de plus reste possible avec « Ajouter un module »."
+    },
+    "Talents": "Talents",
+    "Edition": {
+      "Modifier": "Modifier",
+      "Terminer": "Terminer",
+      "Changer": "Changer :",
+      "AideOuvrir": "Fiche verrouillée : on joue sans changer une valeur par erreur. Clique pour ouvrir les champs.",
+      "AideFermer": "Les champs sont ouverts. Clique pour reverrouiller la fiche.",
+      "Actuel": "Maintenant",
+      "Nouveau": "Nouvelle valeur",
+      "Exemple": "12, +5 ou -3"
+    },
+    "Acces": {
+      "Nom": "Accès rapide",
+      "Vide": "Case vide",
+      "Choisir": "Case vide : clique pour choisir, ou fais glisser ici un talent, une arme, un objet ou un module.",
+      "Vider": "Vider la case",
+      "Titre": "Accès rapide, case {n}",
+      "Contenu": "Contenu"
+    },
+    "Court": {
+      "pv": "PV",
+      "sm": "SM",
+      "endurance": "END"
+    },
+    "Prix": {
+      "pv": "{n} PV",
+      "sm": "{n} de santé mentale",
+      "endurance": "{n} d'endurance",
+      "Gratuit": "Sans rien payer",
+      "Combien": "Combien",
+      "DerniersPV": "Payer {n} PV le fait tomber à 0. Continuer ?"
+    },
+    "Libre": {
+      "Titre": "Usage libre",
+      "Usages": "Usages libres",
+      "Nouveau": "Nouvel usage libre",
+      "Aspect": "Aspect",
+      "Aspects": "Ce que ça demande",
+      "NeSertPas": "ne sert pas",
+      "Exemple": "Exemple",
+      "Prix": "Prix",
+      "Demande": "Demande",
+      "Ecole2": "Deuxième école",
+      "Zone": "Zone",
+      "TailleTitre": "Taille",
+      "Taille": {
+        "petite": "Petite",
+        "moyenne": "Moyenne",
+        "grande": "Grande",
+        "enorme": "Énorme"
+      },
+      "Geste": "Geste complexe",
+      "JetContre": "Esprit contre {n}",
+      "JetEsquive": "contre l'Esquive",
+      "SansJet": "aucun",
+      "Description": "Ce qu'il fait",
+      "DescriptionExemple": "Il lève la voiture et la jette sur la porte.",
+      "Lancer": "Lancer",
+      "RangDemande": "Une taille {taille} demande le rang {rang} dans l'école.",
+      "SansEcole": "Choisis d'abord une école sur la fiche de cet usage libre.",
+      "RangTropPetit": "{nom} : une taille {taille} demande le rang {rang} dans l'école."
+    },
+    "Guide": {
+      "Titre": "Guide A.T.L.A.S.",
+      "Chercher": "Chercher",
+      "Exemple": "saignement, R42, recharger…",
+      "Effacer": "Effacer la recherche",
+      "Sommaire": "Sommaire",
+      "Resultats": "{n} résultats pour « {mots} »",
+      "UnResultat": "1 résultat pour « {mots} »",
+      "Rien": "Rien pour « {mots} »."
+    },
+    "Info": {
+      "Acces": "Huit cases pour ce que tu lances souvent. Clique sur une case vide pour choisir, ou fais glisser dessus un talent, une arme, un objet ou un module.",
+      "Poches": "Sortir un objet des poches coûte 1 d'endurance, fouiller le sac 4. On ne recharge qu'avec des munitions dans les poches.",
+      "Endurci": "Après trois pertes de cette famille, elles ne coûtent plus que 1, mais la Présence a perdu 5 (R254).",
+      "Bruit": "bruit {n}",
+      "BruitAide": "Bruit, de 0 à 5. Une arme de bruit 4 ou 5 entendue : 1 point de discrétion en moins (R234).",
+      "Score": "Caractéristique + bonus : ta chance en % de réussir un jet normal.",
+      "Bonus": "De 0 à 50. Il monte en jouant, à la fin des missions.",
+      "Coche": "Réussi pendant cette mission. En fin de mission : 1d100 au-dessus du double du bonus, et il gagne 1d6.",
+      "Attaque": "Ce qui s'ajoute au 1d100 : Force au corps à corps, Agilité à distance, plus la maîtrise si la famille est maîtrisée.",
+      "Equiper": "Porter ou enlever. Portée, elle sort du sac mais pèse toujours.",
+      "Infection": "Un compteur d'heures. Un jet de Biologie dur (120) le ralentit.",
+      "Saigne": "Léger : 1 PV par tour. Grave : 1d6 par tour. Le détail et les soins sont dans l'onglet 4 Corps.",
+      "Survie": "À 0 PV : un jet de Constitution à chaque tour. Trois réussites, il est stable ; trois échecs, il meurt (R96).",
+      "Niveau": "Le MJ annonce le niveau à la fin des missions importantes. Dix niveaux.",
+      "BonusMain": "Un bonus à la main, pour ce que la fiche ne calcule pas : une origine, un objet, un pouvoir.",
+      "Prix": "Ce que coûtent les pouvoirs de cette école (R123). Payer en santé mentale compte comme une perte.",
+      "Defaut": "Toujours là, avec chaque pouvoir de cette école (R128).",
+      "Libre": "Ce que l'agent peut faire avec sa matière, sans technique (R131). Le plus grand cran donne la taille, et la taille donne le prix. Grisé : il faut un rang plus haut.",
+      "NouvelUsage": "Une fiche à remplir une fois : un cran par aspect, elle calcule le prix, les dés et le jet.",
+      "Ecole2": "Mêler deux écoles (R135) : les deux prix se paient, et le plus petit rang décide.",
+      "Crans": "Clique sur un cran pour chaque aspect dont tu te sers. Le plus grand donne la taille.",
+      "Forcer": "Relancer une fois ce jet raté. D'abord 3 d'endurance, ensuite de la santé mentale (R6).",
+      "Barre": {
+        "pv": "Les points de vie : 12 + Constitution ÷ 5, puis un peu à chaque niveau. À 0, il tombe inconscient.",
+        "sm": "La santé mentale : 5 + Esprit ÷ 2, puis 1 par niveau. Les traits sont les paliers 25, 50 et 75 % : en passer un donne une fêlure.",
+        "endurance": "Elle paie chaque geste. Attaque légère 2, normale 3, lourde 5 · recharger 2 · sortir un objet à portée 1 · fouiller le sac 4 · soigner 3 · bouger au-delà de la moitié : 1 pour 2 cases.",
+        "fatigue": "Chaque cran : −10 à tous les jets. À partir de 3, l'endurance revient moins vite. À 5, il s'écroule.",
+        "chutes": "Chaque chute à 0 PV pendant la mission ajoute 10 au jet de survie suivant (R99)."
+      },
+      "Carac": {
+        "force": "Frapper, porter, forcer. Attaque au corps à corps, dégâts (Force ÷ 10), Athlétisme.",
+        "agilite": "Bouger, viser, se cacher. Attaque à distance, Esquive, Discrétion, Adresse, Acrobatie, conduire.",
+        "constitution": "Encaisser. Les PV, les jets de survie, le poison, la maladie, l'alcool.",
+        "stamina": "Tenir. L'endurance, le poids porté, courir longtemps, retenir son souffle.",
+        "intelligence": "Comprendre. Investigation et les six sciences.",
+        "esprit": "Sentir et résister. La santé mentale, les pouvoirs, Perception, Instinct, Survie.",
+        "presence": "Convaincre. Persuasion, Tromperie, donner des ordres."
+      },
+      "Talent": {
+        "athletisme": "Grimper, nager, courir, saisir et plaquer quelqu'un.",
+        "discretion": "Se cacher, marcher sans bruit, surprendre. Contre la Perception passive.",
+        "adresse": "Les mains : crocheter, voler, poser ou désamorcer un piège ou une bombe.",
+        "acrobatie": "Garder l'équilibre, amortir une chute, se faufiler, se libérer d'une prise.",
+        "investigation": "Fouiller, recouper des indices, reconnaître une entité, un rituel ou un symbole.",
+        "perception": "Voir, entendre, repérer un détail ou quelqu'un de caché.",
+        "instinct": "Sentir un mensonge, une intention, un danger. Calmer un allié.",
+        "survie": "Suivre une piste, s'orienter, tenir dans la nature.",
+        "persuasion": "Convaincre, négocier, menacer, interroger, donner des ordres. Calmer un allié.",
+        "tromperie": "Mentir, se déguiser, tenir une couverture."
+      },
+      "Domaine": {
+        "biologie": "Soigner, opérer, autopsier, reconnaître un poison naturel ou une maladie, comprendre une créature.",
+        "chimie": "Analyser une substance, fabriquer un explosif, une drogue de combat ou un acide, neutraliser un gaz.",
+        "physique": "Balistique et trajectoires, radiations, solidité d'une structure, mesure d'un phénomène étrange.",
+        "mecanique": "Réparer un moteur, une arme, une prothèse ; bricoler un piège ; renforcer une porte.",
+        "electronique": "Alarmes, détecteurs, drones, circuits ; couper le courant d'un bâtiment.",
+        "informatique": "Pirater, retrouver des données effacées, prendre une caméra en réseau, casser un code."
+      },
+      "Valeur": {
+        "esquive": "50 + Agilité + équipement. Une attaque doit la dépasser pour toucher.",
+        "perception": "50 + Esprit + bonus de Perception. Sans jet : ce que l'agent remarque tout seul, et ce que doit dépasser quelqu'un qui se cache.",
+        "armure": "Retirée à chaque coup. Elle perd 1 quand un coup la traverse.",
+        "maitrise": "S'ajoute aux attaques avec les armes qu'il maîtrise et à ses pouvoirs. +10, puis +15 au niveau 4 et +20 au niveau 7.",
+        "vitesse": "Elle remplit la jauge de tour : 50 + Vitesse à chaque fois, et à 100 on joue. Après la flèche : ce qu'il en reste avec la surcharge.",
+        "deplacement": "Par tour. La première moitié est gratuite ; au-delà, 1 d'endurance pour 2 cases.",
+        "recuperation": "L'endurance qui revient au début de chaque tour : 4 + Stamina ÷ 20. La fatigue la réduit.",
+        "poids": "10 + Stamina ÷ 2 kg. Chaque tranche de 5 kg en trop : 10 de moins à la jauge de tour."
+      },
+      "Reaction": {
+        "eviter": "2 d'endurance, quand une attaque te touche : +10 en Esquive contre elle. Si elle ne la dépasse plus, elle rate.",
+        "parer": "3 d'endurance, au corps à corps : 1d100 + Force ou Agilité + maîtrise. Plus haut que l'attaque, le coup est paré.",
+        "encaisser": "2 d'endurance : l'armure compte double contre ce coup. Sans armure, Constitution ÷ 10."
+      },
+      "Aspect": {
+        "taille": "Le plus grand cran choisi donne la taille.",
+        "prix": "Payé dans la ressource de l'école. En santé mentale, la moitié (R132).",
+        "demande": "Le rang qu'il faut dans l'école.",
+        "bruit": "Le bruit de l'école, plus 1 pour une grande taille et 2 pour une énorme.",
+        "degats": "Un dé, deux au niveau 4, trois au niveau 7 (R125).",
+        "poids": "Le plus lourd qu'il déplace, soulève ou crée.",
+        "distance": "Jusqu'où il agit.",
+        "zone": "Ce que ça touche. Dans une zone, un seul jet comparé à l'Esquive de chacun.",
+        "complexite": "La finesse du geste. Sans personne en face, un jet d'Esprit contre le nombre entre parenthèses (R136).",
+        "jet": "Contre quelqu'un : 1d100 + Esprit + maîtrise contre l'Esquive. Sinon, un geste simple réussit sans jet."
+      },
+      "Touche": {
+        "sommaire": "Revenir à l'onglet 1.",
+        "annulation": "Effacer la ligne choisie.",
+        "retour": "L'onglet d'avant (Pg↑).",
+        "repetition": "Relancer le dernier jet, avec les mêmes choix.",
+        "guide": "Les règles et le mode d'emploi de la fiche, avec une recherche.",
+        "suite": "L'onglet d'après (Pg↓).",
+        "envoi": "Lancer la ligne choisie (Entrée)."
+      }
+    }
   }
 }

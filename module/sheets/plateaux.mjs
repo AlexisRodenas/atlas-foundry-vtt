@@ -47,9 +47,34 @@ export function plateau(acteur, lieu, choisi = null) {
     const q = (i.type === "objet") ? i.system.quantite : 0;
     return `<div class="obj cat-${i.system.categorieSac ?? "divers"}${i.id === choisi ? " sel" : ""}" data-item-id="${i.id}" tabindex="0" role="button"`
       + ` aria-label="${esc(i.name)}${q > 1 ? `, ${q}` : ""}"`
+      + ` data-tooltip-html="${esc(bulleObjet(i))}"`
       + ` style="left:${pct(o.x, p.cols)};top:${pct(o.y, p.rows)};width:${pct(w, p.cols)};height:${pct(h, p.rows)}">${interieur(cases, i.name, q)}</div>`;
   }).join("");
   return { lieu, cols: p.cols, rows: p.rows, html, acteur: acteur.uuid };
+}
+
+/** La bulle d'un objet : son nom, ce qu'il pèse et ce qu'il fait. */
+export function bulleObjet(item) {
+  const s = item.system;
+  const infos = [
+    ...(item.type === "arme" ? [`${s.degats} ${loc(ATLAS.typesDegats[s.typeDegats] ?? "")}`, fmt("ATLAS.Info.Bruit", { n: s.bruitEffectif ?? s.bruit })] : []),
+    ...((item.type === "arme") && s.distance ? [`${s.distance} ${loc("ATLAS.Cases")}`] : []),
+    ...((item.type === "arme") && s.munitions?.max ? [`${s.munitions.value}/${s.munitions.capacite} ${loc("ATLAS.Balles").toLowerCase()}`] : []),
+    ...(item.type === "armure" ? [`${loc("ATLAS.Armure")} ${s.valeur.value}/${s.valeur.max}`] : []),
+    ...((item.type === "objet") && (s.quantite > 1) ? [`×${s.quantite}`] : []),
+    fmt("ATLAS.Sac.Kg", { n: (s.poidsTotal ?? 0).toLocaleString(game.i18n.lang, { maximumFractionDigits: 2 }) })
+  ];
+  return `<b>${esc(item.name)}</b><br>${esc(infos.join(" · "))}${s.description ? `<br>${esc(s.description)}` : ""}`;
+}
+
+/** Ce que fait le bouton principal d'un objet chez un agent : attaquer, recharger, soigner, porter. */
+function usageDe(item) {
+  if ( item.parent?.type !== "agent" ) return "";
+  if ( item.type === "arme" ) return "ATLAS.Attaquer";
+  if ( item.type === "armure" ) return item.system.equipee ? "ATLAS.Sac.Action.enlever" : "ATLAS.Sac.Action.porter";
+  if ( item.system.usage ) return "ATLAS.Module.Utiliser";
+  if ( item.system.categorie === "munition" ) return "ATLAS.Sac.Action.recharger";
+  return "";
 }
 
 /** La fiche d'un objet choisi dans un plateau : ce qu'il est, où il est, ce qu'on peut en faire. */
@@ -71,6 +96,7 @@ export function detailObjet(item) {
       ...(accessoires.length ? [fmt("ATLAS.Sac.Accessoires", { liste: accessoires.join(", ") })] : [])
     ],
     description: s.description,
+    utiliser: usageDe(item),
     peutTourner: (lieu !== "poches") && !!lieu,
     peutSeparer: (item.type === "objet") && (s.quantite > 1),
     peutDemonter: accessoires.length > 0,

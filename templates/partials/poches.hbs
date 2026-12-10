@@ -1,0 +1,5 @@
+<div class="bloc-poches">
+  <h3 class="titre" data-tooltip="ATLAS.Info.Poches">{{localize "ATLAS.Sac.Poches"}}</h3>
+  <div class="plateau poches" data-plateau="poches" data-acteur="{{sac.poches.acteur}}" style="--cols: {{sac.poches.cols}}; --rows: {{sac.poches.rows}}">{{{sac.poches.html}}}</div>
+  {{#if sac.detail}}{{> "systems/atlas/templates/partials/detail-objet.hbs" detail=sac.detail}}{{/if}}
+</div>

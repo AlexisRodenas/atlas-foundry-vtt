@@ -1,0 +1,8 @@
+<div class="atlas-carte effet">
+  <header>{{#if img}}<img src="{{img}}" alt="">{{/if}}<b>{{nom}}</b><span>{{genre}}</span></header>
+  {{#if (or prix bruit etiquettes.length)}}<p class="des">{{#if prix}}<span class="de prix">{{prix}}</span>{{/if}}{{#each etiquettes}}<span class="de">{{this}}</span>{{/each}}{{#if bruit}}<span class="de bruit" data-tooltip="ATLAS.Info.BruitAide"><i class="fa-solid fa-volume-high" inert></i> {{bruit}}</span>{{/if}}</p>{{/if}}
+  {{#if description}}<div class="texte">{{{description}}}</div>{{/if}}
+  {{#if texte}}<p class="texte">{{{texte}}}</p>{{/if}}
+  {{#if lignes.length}}<dl class="aspects">{{#each lignes}}<dt>{{nom}}</dt><dd>{{valeur}}</dd>{{/each}}</dl>{{/if}}
+  {{#if actuel}}<p class="actuel">{{actuel}}</p>{{/if}}
+</div>

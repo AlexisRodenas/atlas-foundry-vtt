@@ -5,7 +5,7 @@
       <div class="cote"><span>{{localize "ATLAS.Corps.D"}}</span><span>{{localize "ATLAS.Corps.VueDeFace"}}</span><span>{{localize "ATLAS.Corps.G"}}</span></div>
     </div>
     <div>
-      <h3 class="titre">{{localize "ATLAS.Corps.Zones"}}</h3>
+      <h3 class="titre" data-tooltip="ATLAS.Corps.Aide">{{localize "ATLAS.Corps.Zones"}}</h3>
       <div class="lignes">
         {{#each corps.zones}}
         <button type="button" class="ligne{{#if choisie}} zone-choisie{{/if}}" data-action="zone" data-zone="{{k}}">
@@ -20,12 +20,11 @@
         <p class="etiquette">{{corps.detail.d10}} · {{localize corps.detail.label}}</p>
         {{#each corps.detail.lignes}}<p>{{this}}</p>{{/each}}
         {{#if corps.detail.table}}<p class="table-z">{{corps.detail.table}}</p>{{/if}}
-        {{#if corps.detail.actions.length}}
+        {{#if (and peutModifier corps.detail.actions.length)}}
         <div class="actions">{{#each corps.detail.actions}}<button type="button" data-action="soin" data-op="{{op}}">{{localize label}}</button>{{/each}}</div>
         {{/if}}
-        <details class="edition">
-          <summary>{{localize "ATLAS.Corps.Modifier"}}</summary>
-          <div class="lignes">
+        {{#if edition}}
+          <div class="lignes etat-zone">
             {{#if corps.detail.tete}}
             <label class="ligne"><span>{{localize "ATLAS.Corps.Champ.sonne"}}</span><input type="checkbox" name="system.corps.{{corps.detail.k}}.sonne" {{checked corps.detail.etat.sonne}}></label>
             {{/if}}
@@ -41,7 +40,7 @@
             <label class="ligne"><span>{{localize "ATLAS.Corps.Champ.abime"}}</span><input type="checkbox" name="system.corps.{{corps.detail.k}}.abime" {{checked corps.detail.etat.abime}}></label>
             {{/if}}
           </div>
-        </details>
+        {{/if}}
       </div>
     </div>
   </div>
@@ -58,7 +57,7 @@
       </div>
     </div>
     <div>
-      <h3 class="titre">{{localize "ATLAS.Corps.A0PV"}}</h3>
+      <h3 class="titre" data-tooltip="ATLAS.Info.Survie">{{localize "ATLAS.Corps.A0PV"}}</h3>
       <div class="lignes">
         {{#if corps.survie.actif}}
           {{#if corps.survie.mort}}<p class="texte alerte">{{localize "ATLAS.Corps.Mort"}}</p>
@@ -75,26 +74,32 @@
     </div>
   </div>
 
-  <h3 class="titre">{{localize "ATLAS.Corps.Soins"}}</h3>
-  <div class="actions"><button type="button" data-action="soin" data-op="trousse">{{localize "ATLAS.Corps.Action.trousse"}}</button></div>
-  <p class="aide">{{localize "ATLAS.Corps.AideTrousse"}}</p>
+  <div class="cols">
+    <div>
+      {{#if peutModifier}}<div class="actions"><button type="button" data-action="soin" data-op="trousse" data-tooltip="ATLAS.Corps.AideTrousse">{{localize "ATLAS.Corps.Action.trousse"}}</button></div>{{/if}}
 
-  <h3 class="titre">{{localize "ATLAS.Corps.Infections"}}</h3>
-  <div class="tableau infections">
-    {{#each corps.infections}}
-    <div class="ligne">
-      <input type="text" name="system.infections.{{i}}.nom" value="{{nom}}" aria-label="{{localize 'ATLAS.Corps.Infection'}}">
-      <select name="system.infections.{{i}}.zone" aria-label="{{localize 'ATLAS.Corps.Zone'}}">{{selectOptions @root.corps.zonesListe selected=zone localize=true}}</select>
-      <span class="heures"><input type="number" name="system.infections.{{i}}.heures" value="{{heures}}" min="0" aria-label="{{localize 'ATLAS.Corps.Heures'}}"> h</span>
-      <span class="outils">
-        <a data-action="infection" data-op="ralentir" data-i="{{i}}" data-tooltip="{{localize 'ATLAS.Corps.AideRalentir'}}">{{localize "ATLAS.Corps.Action.ralentir"}}</a>
-        <a data-action="infection" data-op="supprimer" data-i="{{i}}" data-tooltip="{{localize 'ATLAS.Supprimer'}}" aria-label="{{localize 'ATLAS.Supprimer'}}"><i class="fa-solid fa-xmark" inert></i></a>
-      </span>
+      <h3 class="titre" data-tooltip="ATLAS.Info.Infection">{{localize "ATLAS.Corps.Infections"}}</h3>
+      <div class="tableau infections">
+        {{#each corps.infections}}
+        <div class="ligne">
+          {{atlasChamp (concat "system.infections." i ".nom") nom label=(localize "ATLAS.Corps.Infection")}}
+          {{atlasListe (concat "system.infections." i ".zone") @root.corps.zonesListe zone label=(localize "ATLAS.Corps.Zone")}}
+          <span class="heures">{{atlasChamp (concat "system.infections." i ".heures") heures type="number" min=0 label=(localize "ATLAS.Corps.Heures")}} h</span>
+          <span class="outils">
+            {{#if @root.peutModifier}}<a data-action="infection" data-op="ralentir" data-i="{{i}}" data-tooltip="{{localize 'ATLAS.Corps.AideRalentir'}}">{{localize "ATLAS.Corps.Action.ralentir"}}</a>{{/if}}
+            {{#if @root.edition}}<a data-action="infection" data-op="supprimer" data-i="{{i}}" data-tooltip="{{localize 'ATLAS.Supprimer'}}" aria-label="{{localize 'ATLAS.Supprimer'}}"><i class="fa-solid fa-xmark" inert></i></a>{{/if}}
+          </span>
+        </div>
+        {{else}}
+        <p class="texte">{{localize "ATLAS.Corps.AucuneInfection"}}</p>
+        {{/each}}
+      </div>
+      {{#if edition}}<div class="actions"><button type="button" data-action="infection" data-op="ajouter">{{localize "ATLAS.Corps.Action.infection"}}</button></div>{{/if}}
+
+      <h3 class="titre">{{localize "ATLAS.Blessures"}}</h3>
+      {{#if peutModifier}}<textarea name="system.blessures" rows="3" placeholder="{{localize 'ATLAS.Aide.BlessuresExemple'}}" aria-label="{{localize 'ATLAS.Blessures'}}">{{system.blessures}}</textarea>
+      {{else}}<p class="texte lignes-libres">{{system.blessures}}</p>{{/if}}
     </div>
-    {{else}}
-    <p class="texte">{{localize "ATLAS.Corps.AucuneInfection"}}</p>
-    {{/each}}
+    {{> "systems/atlas/templates/partials/poches.hbs"}}
   </div>
-  <div class="actions"><button type="button" data-action="infection" data-op="ajouter">{{localize "ATLAS.Corps.Action.infection"}}</button></div>
-  <p class="aide">{{localize "ATLAS.Corps.Aide"}}</p>
 </section>

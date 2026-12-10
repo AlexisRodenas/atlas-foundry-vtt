@@ -1,0 +1,45 @@
+<section class="tab {{tab.cssClass}}" data-group="primary" data-tab="modules">
+  {{#if edition}}<div class="actions"><button type="button" data-action="ajouterModule">{{localize "ATLAS.Module.Ajouter"}}</button></div>{{/if}}
+  {{#unless (or modules.groupes.length modules.ecoles.length)}}<p class="vide">{{localize "ATLAS.Module.Aucun"}}</p>{{/unless}}
+
+  {{#each modules.groupes}}
+  <div class="groupe{{#if plie}} plie{{/if}}">
+    <button type="button" class="tete-groupe" data-action="plier" data-groupe="{{cle}}" aria-expanded="{{not plie}}"><span>{{#if plie}}▸{{else}}▾{{/if}} {{nom}}{{#if detail}} · {{detail}}{{/if}}</span><span>{{total}}</span></button>
+    {{#unless plie}}<div class="liste-modules">{{#each modules}}{{> "systems/atlas/templates/partials/fiche-module.hbs"}}{{/each}}</div>{{/unless}}
+  </div>
+  {{/each}}
+
+  {{#each modules.ecoles}}
+  <div class="groupe ecole{{#if plie}} plie{{/if}}">
+    <button type="button" class="tete-groupe" data-action="plier" data-groupe="{{cle}}" aria-expanded="{{not plie}}"><span>{{#if plie}}▸{{else}}▾{{/if}} {{nom}}{{#if rang}} · {{localize "ATLAS.Module.Rang" n=rang}}{{/if}}</span><span>{{total}}</span></button>
+    {{#unless plie}}
+    {{#if prix}}
+    <dl class="fiche-texte">
+      <dt data-tooltip="ATLAS.Info.Prix">{{localize "ATLAS.Libre.Prix"}}</dt><dd>{{prix}} · {{localize "ATLAS.Bruit"}} {{bruit}}</dd>
+      <dt data-tooltip="ATLAS.Info.Defaut">{{localize "ATLAS.Module.Defaut"}}</dt><dd>{{defaut}}</dd>
+    </dl>
+    {{/if}}
+    <div class="liste-modules">{{#each modules}}{{> "systems/atlas/templates/partials/fiche-module.hbs"}}{{/each}}</div>
+    {{#if tableau}}
+    <button type="button" class="sous-tete" data-action="plier" data-groupe="libre-{{ecole}}" aria-expanded="{{not tablePlie}}" data-tooltip="ATLAS.Info.Libre">{{#if tablePlie}}▸{{else}}▾{{/if}} {{localize "ATLAS.Libre.Titre"}}</button>
+    {{#unless tablePlie}}{{> "systems/atlas/templates/partials/tableau-libre.hbs" tableau=tableau exemples=exemples choix=false}}{{/unless}}
+    {{/if}}
+    {{#if usages.length}}
+    <div class="lignes usages">
+      {{#each usages}}
+      <div class="ligne{{#unless possible}} impossible{{/unless}}" data-item-id="{{id}}" draggable="true" data-raccourci="item:{{id}}"{{#if description}} data-tooltip-text="{{description}}"{{/if}}>
+        <button type="button" class="jet" data-action="lancerUsage" data-ligne="libre-{{id}}">{{nom}} <small>{{taille}}{{#if infos}} · {{infos}}{{/if}} · {{localize "ATLAS.Bruit"}} {{bruit}}</small></button>
+        <span>{{prix}}</span>
+        <span class="outils">
+          <a data-action="editerObjet" data-tooltip="{{localize 'ATLAS.Sac.Action.ouvrir'}}" aria-label="{{localize 'ATLAS.Sac.Action.ouvrir'}}"><i class="fa-solid fa-file-lines" inert></i></a>
+          {{#if @root.edition}}<a data-action="supprimerObjet" data-tooltip="{{localize 'ATLAS.Supprimer'}}" aria-label="{{localize 'ATLAS.Supprimer'}}"><i class="fa-solid fa-xmark" inert></i></a>{{/if}}
+        </span>
+      </div>
+      {{/each}}
+    </div>
+    {{/if}}
+    {{#if (and rang @root.peutModifier)}}<div class="actions"><button type="button" data-action="nouvelUsage" data-ecole="{{ecole}}" data-tooltip="ATLAS.Info.NouvelUsage">{{localize "ATLAS.Libre.Nouveau"}}</button></div>{{/if}}
+    {{/unless}}
+  </div>
+  {{/each}}
+</section>

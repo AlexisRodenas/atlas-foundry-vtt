@@ -1,19 +1,17 @@
 <section class="tab {{tab.cssClass}}" data-group="primary" data-tab="sac">
   <div class="sac-grille">
     <div>
-      <p class="etiquette"><label>{{localize "ATLAS.Sac.Poches"}}
-        <select name="system.equipement.poches">{{selectOptions config.niveauxPoches selected=system.equipement.poches localize=true}}</select></label></p>
+      <p class="etiquette" data-tooltip="ATLAS.Info.Poches">{{atlasListe "system.equipement.poches" config.niveauxPoches system.equipement.poches label=(localize "ATLAS.Sac.Poches")}}</p>
       <div class="plateau poches" data-plateau="poches" data-acteur="{{sac.poches.acteur}}" style="--cols: {{sac.poches.cols}}; --rows: {{sac.poches.rows}}">{{{sac.poches.html}}}</div>
       {{> "systems/atlas/templates/partials/detail-objet.hbs" detail=sac.detail}}
     </div>
     <div>
-      <p class="etiquette"><label>{{localize "ATLAS.Sac.Sac"}}
-        <select name="system.equipement.sac">{{selectOptions config.modelesSac selected=system.equipement.sac localize=true}}</select></label></p>
+      <p class="etiquette" data-tooltip="ATLAS.Sac.Aide">{{atlasListe "system.equipement.sac" config.modelesSac system.equipement.sac label=(localize "ATLAS.Sac.Sac")}}</p>
       <div class="plateau" data-plateau="sac" data-acteur="{{sac.sac.acteur}}" style="--cols: {{sac.sac.cols}}; --rows: {{sac.sac.rows}}">{{{sac.sac.html}}}</div>
     </div>
   </div>
 
-  <div class="poids{{#if sac.poids.malus}} trop{{/if}}">
+  <div class="poids{{#if sac.poids.malus}} trop{{/if}}" data-tooltip="ATLAS.Info.Valeur.poids">
     <span>{{localize "ATLAS.Sac.Poids"}}</span>
     <span class="piste"><i style="width: {{sac.poids.pct}}%"></i></span>
     <b>{{sac.poids.total}} / {{sac.poids.max}} kg</b>
@@ -33,6 +31,5 @@
   </div>
 
   <div class="legende">{{#each sac.legende}}<span class="cat-{{k}}"><i></i>{{localize label}}</span>{{/each}}</div>
-  <div class="actions"><button type="button" data-action="creerObjet" data-type="objet">{{localize "ATLAS.Nouveau.objet"}}</button></div>
-  <p class="aide">{{localize "ATLAS.Sac.Aide"}}</p>
+  {{#if edition}}<div class="actions"><button type="button" data-action="creerObjet" data-type="objet">{{localize "ATLAS.Nouveau.objet"}}</button></div>{{/if}}
 </section>

@@ -28,7 +28,9 @@
     "Item": {
       "arme": {},
       "armure": {},
-      "objet": {}
+      "objet": {},
+      "module": { "htmlFields": ["description"] },
+      "libre": {}
     }
   },
   "grid": {

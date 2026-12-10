@@ -2,7 +2,7 @@
   <p class="statut" role="status" aria-live="polite"></p>
   <div class="touches">
     {{#each touches}}
-    <button type="button" data-action="touche" data-touche="{{k}}"><b>{{localize nom}}</b><span>{{localize role}}</span></button>
+    <button type="button" data-action="touche" data-touche="{{k}}" data-tooltip="ATLAS.Info.Touche.{{k}}"><b>{{localize nom}}</b><span>{{localize role}}</span></button>
     {{/each}}
   </div>
 </footer>

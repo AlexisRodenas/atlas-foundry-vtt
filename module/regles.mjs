@@ -29,23 +29,24 @@ export const CATEGORIES = {
 
 const bas = (n, d) => Math.floor(n / d);
 
-/** Maîtrise d'une famille d'armes : +10, +15 au niveau 10, +20 au niveau 20. */
+/** Maîtrise d'une famille d'armes : +10, +15 au niveau 4, +20 au niveau 7 (R40, R113). */
 export function maitrise(niveau) {
-  if ( niveau >= 20 ) return 20;
-  if ( niveau >= 10 ) return 15;
+  if ( niveau >= 7 ) return 20;
+  if ( niveau >= 4 ) return 15;
   return 10;
 }
 
 /**
  * Les valeurs calculées d'un agent.
  * @param {object} c       Les caractéristiques (force, agilite, constitution, stamina, intelligence, esprit, presence)
- * @param {number} niveau  De 1 à 20
- * @param {object} [extra] vitesse, bonus d'Esquive de l'équipement, bonus de Perception
+ * @param {number} niveau  De 1 à 10
+ * @param {object} [extra] vitesse, bonus d'Esquive de l'équipement, bonus de Perception, bonus de PV,
+ *                         PV en plus par niveau (Coriace)
  */
-export function valeursAgent(c, niveau, { vitesse = 30, esquiveEquipement = 0, perception = 0, pvBonus = 0 } = {}) {
+export function valeursAgent(c, niveau, { vitesse = 30, esquiveEquipement = 0, perception = 0, pvBonus = 0, pvParNiveau = 0 } = {}) {
   const n = Math.max(1, niveau) - 1;
   return {
-    pvMax: 12 + bas(c.constitution, 5) + n * (1 + bas(c.constitution, 20)) + pvBonus,
+    pvMax: 12 + bas(c.constitution, 5) + n * (1 + bas(c.constitution, 20)) + pvBonus + (pvParNiveau * Math.max(1, niveau)),
     smMax: 5 + bas(c.esprit, 2) + n,
     enduranceMax: 6 + bas(c.stamina, 10),
     recuperation: 4 + bas(c.stamina, 20),
@@ -304,4 +305,54 @@ export function risqueControle(valeur, max) {
 /** Le jet de progression d'un talent coché (R19) : au-dessus du double du bonus, il monte de 1d6. */
 export function progresse(d100, bonus) {
   return d100 > (2 * bonus);
+}
+
+/* -------------------------------------------- */
+/*  L'usage libre des pouvoirs (R131 à R136)    */
+/* -------------------------------------------- */
+
+/** Les quatre tailles (R132) : le prix, le rang demandé, le bruit en plus et le dé de dégâts. */
+export const TAILLES_LIBRES = [
+  { cle: "petite", prix: 1, rang: 1, bruit: 0, de: 4 },
+  { cle: "moyenne", prix: 3, rang: 1, bruit: 0, de: 8 },
+  { cle: "grande", prix: 6, rang: 2, bruit: 1, de: 10 },
+  { cle: "enorme", prix: 10, rang: 3, bruit: 2, de: 12 }
+];
+
+/** Les cinq aspects d'un usage libre, dans l'ordre du tableau. */
+export const ASPECTS_LIBRES = ["degats", "poids", "distance", "zone", "complexite"];
+
+/** La distance de chaque cran, en cases, et le seuil du jet d'Esprit d'un geste complexe (R136). */
+const DISTANCES_LIBRES = [1, 5, 10, 30];
+const COMPLEXITES_LIBRES = [0, 100, 120, 140];
+
+/** Le prix d'une taille dans une ressource : moitié moins en santé mentale, arrondi au-dessus (1, 2, 3, 5). */
+export function prixLibre(taille, ressource) {
+  const n = TAILLES_LIBRES[taille].prix;
+  return (ressource === "sm") ? Math.ceil(n / 2) : n;
+}
+
+/**
+ * Un usage libre : sa taille, son prix, ses dés, son bruit et le jet qu'il demande.
+ * @param {object} crans   degats, poids, distance, zone, complexite : 0 s'il ne sert pas, sinon 1 (petite) à 4 (énorme)
+ * @param {object} o
+ * @param {number} [o.niveau]
+ * @param {{ressource: string, bruit: number, rang: number}[]} o.ecoles  Une école, ou deux qu'on mêle (R135)
+ * @returns {object} taille (0 à 3), cle, prix [{ressource, n}], rangDemande, possible, bruit, des, distance, seuil
+ */
+export function usageLibre(crans, { niveau = 1, ecoles = [] } = {}) {
+  const valeurs = ASPECTS_LIBRES.map(k => Math.max(0, Math.min(4, Number(crans?.[k]) || 0)));
+  const taille = Math.max(0, Math.max(...valeurs) - 1);
+  const t = TAILLES_LIBRES[taille];
+  const rang = ecoles.length ? Math.min(...ecoles.map(e => e.rang || 0)) : 0;
+  const complexite = Number(crans?.complexite) || 0;
+  return {
+    taille, cle: t.cle,
+    prix: ecoles.map(e => ({ ressource: e.ressource, n: prixLibre(taille, e.ressource) })),
+    rangDemande: t.rang, possible: rang >= t.rang,
+    bruit: Math.min(5, Math.max(0, ...ecoles.map(e => e.bruit || 0)) + t.bruit),
+    des: crans?.degats ? `${niveau >= 7 ? 3 : niveau >= 4 ? 2 : 1}d${TAILLES_LIBRES[crans.degats - 1].de}` : null,
+    distance: crans?.distance ? DISTANCES_LIBRES[crans.distance - 1] : 1,
+    seuil: complexite > 1 ? COMPLEXITES_LIBRES[complexite - 1] : null
+  };
 }

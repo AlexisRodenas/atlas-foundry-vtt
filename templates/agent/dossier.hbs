@@ -3,29 +3,37 @@
     <div>
       <h3 class="titre">{{localize "ATLAS.Identite"}}</h3>
       <div class="lignes">
-        <label class="ligne"><span>{{localize "ATLAS.Matricule"}}</span><input type="text" name="system.matricule" value="{{system.matricule}}" placeholder="{{matricule}}"></label>
-        <label class="ligne"><span>{{localize "ATLAS.Espece"}}</span><input type="text" name="system.espece" value="{{system.espece}}"></label>
-        <label class="ligne"><span>{{localize "ATLAS.Metier"}}</span><input type="text" name="system.metier" value="{{system.metier}}"></label>
-        <label class="ligne"><span>{{localize "ATLAS.Classe"}}</span><input type="text" name="system.classe" value="{{system.classe}}" placeholder="{{localize 'ATLAS.Aide.ClasseExemple'}}"></label>
-        <label class="ligne"><span>{{localize "ATLAS.NiveauTitre"}}</span><input type="number" name="system.niveau" value="{{system.niveau}}" min="1" max="20"></label>
-        <label class="ligne"><span>{{localize "ATLAS.Vitesse"}}</span><input type="number" name="system.vitesse" value="{{system.vitesse}}" min="0" max="300"></label>
-        <label class="ligne"><span>{{localize "ATLAS.BonusPV"}}</span><input type="number" name="system.bonus.pv" value="{{system.bonus.pv}}"></label>
-        <label class="ligne"><span>{{localize "ATLAS.BonusEsquive"}}</span><input type="number" name="system.bonus.esquive" value="{{system.bonus.esquive}}"></label>
-        <label class="ligne"><span>{{localize "ATLAS.BonusInitiative"}}</span><input type="number" name="system.bonus.initiative" value="{{system.bonus.initiative}}" min="0" max="100"></label>
+        <div class="ligne"><span>{{localize "ATLAS.Matricule"}}</span>{{atlasChamp "system.matricule" system.matricule placeholder=matricule vide=matricule label=(localize "ATLAS.Matricule")}}</div>
+        <div class="ligne"><span>{{localize "ATLAS.Module.Origine"}}</span><span>{{#if identite.origine}}{{identite.origine}}{{else}}—{{/if}}</span></div>
+        <div class="ligne"><span>{{localize "ATLAS.Module.Specialite"}}</span><span>{{#if identite.specialite}}{{identite.specialite}}{{else}}—{{/if}}</span></div>
+        <div class="ligne" data-tooltip="ATLAS.Info.Niveau"><span>{{localize "ATLAS.NiveauTitre"}}</span>{{atlasChamp "system.niveau" system.niveau type="number" min=1 max=10 label=(localize "ATLAS.NiveauTitre")}}</div>
+        <div class="ligne" data-tooltip="ATLAS.Info.Valeur.vitesse"><span>{{localize "ATLAS.VitesseBase"}}</span>{{atlasChamp "system.vitesse" system.vitesse type="number" min=0 max=300 label=(localize "ATLAS.VitesseBase")}}</div>
+        {{#if (or edition system.bonus.pv)}}<div class="ligne" data-tooltip="ATLAS.Info.BonusMain"><span>{{localize "ATLAS.BonusPV"}}</span>{{atlasChamp "system.bonus.pv" system.bonus.pv type="number" label=(localize "ATLAS.BonusPV")}}</div>{{/if}}
+        {{#if (or edition system.bonus.esquive)}}<div class="ligne" data-tooltip="ATLAS.Info.BonusMain"><span>{{localize "ATLAS.BonusEsquive"}}</span>{{atlasChamp "system.bonus.esquive" system.bonus.esquive type="number" label=(localize "ATLAS.BonusEsquive")}}</div>{{/if}}
+        {{#if (or edition system.bonus.initiative)}}<div class="ligne" data-tooltip="ATLAS.Info.BonusMain"><span>{{localize "ATLAS.BonusInitiative"}}</span>{{atlasChamp "system.bonus.initiative" system.bonus.initiative type="number" min=0 max=100 label=(localize "ATLAS.BonusInitiative")}}</div>{{/if}}
       </div>
+      {{#if peutModifier}}<div class="actions"><button type="button" data-action="niveau" data-tooltip="ATLAS.NiveauPassage.Aide"{{#unless niveau.possible}} disabled{{/unless}}>{{niveau.bouton}}</button></div>{{/if}}
     </div>
     <div>
-      <h3 class="titre">{{localize "ATLAS.Dons"}}</h3>
-      <textarea name="system.dons" rows="5" placeholder="{{localize 'ATLAS.Aide.DonsExemple'}}" aria-label="{{localize 'ATLAS.Dons'}}">{{system.dons}}</textarea>
-      <h3 class="titre">{{localize "ATLAS.Techniques"}}</h3>
-      <textarea name="system.techniques" rows="5" placeholder="{{localize 'ATLAS.Aide.TechniquesExemple'}}" aria-label="{{localize 'ATLAS.Techniques'}}">{{system.techniques}}</textarea>
+      {{#if origine}}
+      <h3 class="titre">{{origine.nom}}</h3>
+      <dl class="fiche-texte">
+        <dt>{{localize "ATLAS.Module.Bonus"}}</dt><dd>{{{origine.bonus}}}</dd>
+        <dt>{{localize "ATLAS.Module.Faiblesse"}}</dt><dd>{{{origine.faiblesse}}}</dd>
+        <dt>{{localize "ATLAS.Module.Corps"}}</dt><dd>{{{origine.corps}}}</dd>
+      </dl>
+      {{/if}}
+      {{#if specialite}}
+      <h3 class="titre">{{specialite.nom}}</h3>
+      <dl class="fiche-texte">
+        <dt>{{localize "ATLAS.Module.Role.titre"}}</dt><dd>{{{specialite.resume}}}</dd>
+        <dt>{{localize "ATLAS.Module.Depart"}}</dt><dd>{{{specialite.depart.texte}}}</dd>
+      </dl>
+      {{/if}}
     </div>
   </div>
-  <h3 class="titre">{{localize "ATLAS.Notes"}}</h3>
-  <textarea name="system.notes" rows="6" aria-label="{{localize 'ATLAS.Notes'}}">{{system.notes}}</textarea>
-  <p class="aide">{{localize "ATLAS.Aide.ClasseTexte"}}</p>
 
-  <h3 class="titre">{{localize "ATLAS.FinMission.Bouton"}}</h3>
-  <div class="actions"><button type="button" data-action="finMission">{{localize "ATLAS.FinMission.Bouton"}}</button></div>
-  <p class="aide">{{localize "ATLAS.FinMission.Aide"}}</p>
+  <h3 class="titre">{{localize "ATLAS.Notes"}}</h3>
+  {{#if peutModifier}}<textarea name="system.notes" rows="10" aria-label="{{localize 'ATLAS.Notes'}}">{{system.notes}}</textarea>
+  {{else}}<p class="texte lignes-libres">{{system.notes}}</p>{{/if}}
 </section>

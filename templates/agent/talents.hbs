@@ -1,26 +1,29 @@
 <section class="tab {{tab.cssClass}}" data-group="primary" data-tab="talents">
-  <div class="tableau talents">
-    <div class="ligne entete"><span>{{localize "ATLAS.Talent.titre"}}</span><span>{{localize "ATLAS.Carac.titre"}}</span><span>{{localize "ATLAS.Bonus"}}</span><span>{{localize "ATLAS.Score"}}</span><span data-tooltip="{{localize 'ATLAS.Coche'}}">✓</span></div>
-    {{#each talents}}
-    <div class="ligne">
-      <button type="button" class="jet" data-action="jetTalent" data-talent="{{k}}" data-ligne="talent-{{k}}">{{localize label}}</button>
-      <small>{{localize carac}}</small>
-      <input type="number" name="system.talents.{{k}}.bonus" value="{{bonus}}" min="0" max="100" step="1" aria-label="{{localize 'ATLAS.Bonus'}} {{localize label}}">
-      <b class="score">{{score}}</b>
-      <input type="checkbox" name="system.talents.{{k}}.coche" {{checked coche}} aria-label="{{localize 'ATLAS.Coche'}} {{localize label}}">
+  <div class="cols">
+    <div class="tableau talents">
+      <div class="ligne entete"><span>{{localize "ATLAS.Talent.titre"}}</span><span>{{localize "ATLAS.Carac.titre"}}</span><span data-tooltip="ATLAS.Info.Bonus">{{localize "ATLAS.Bonus"}}</span><span data-tooltip="ATLAS.Info.Score">{{localize "ATLAS.Score"}}</span><span data-tooltip="ATLAS.Info.Coche">✓</span></div>
+      {{#each talents}}
+      <div class="ligne" draggable="true" data-raccourci="talent:{{k}}" data-tooltip="ATLAS.Info.Talent.{{k}}">
+        <button type="button" class="jet" data-action="jetTalent" data-talent="{{k}}" data-ligne="talent-{{k}}">{{localize label}}</button>
+        <small>{{localize carac}}</small>
+        {{atlasChamp (concat "system.talents." k ".bonus") bonus type="number" min=0 max=100 step=1 prefixe="+" label=(localize label)}}
+        <b class="score">{{score}}</b>
+        {{atlasCase (concat "system.talents." k ".coche") coche label=(localize "ATLAS.Coche")}}
+      </div>
+      {{/each}}
     </div>
-    {{/each}}
 
-    <div class="ligne entete"><span>{{localize "ATLAS.Sciences"}}</span><span>{{localize "ATLAS.Carac.titre"}}</span><span>{{localize "ATLAS.Bonus"}}</span><span>{{localize "ATLAS.Score"}}</span><span data-tooltip="{{localize 'ATLAS.Coche'}}">✓</span></div>
-    {{#each domaines}}
-    <div class="ligne">
-      <button type="button" class="jet" data-action="jetDomaine" data-domaine="{{k}}" data-ligne="domaine-{{k}}">{{localize label}}</button>
-      <small>{{localize "ATLAS.Carac.intelligence"}}</small>
-      <input type="number" name="system.domaines.{{k}}.bonus" value="{{bonus}}" min="0" max="100" step="1" aria-label="{{localize 'ATLAS.Bonus'}} {{localize label}}">
-      <b class="score">{{score}}</b>
-      <input type="checkbox" name="system.domaines.{{k}}.coche" {{checked coche}} aria-label="{{localize 'ATLAS.Coche'}} {{localize label}}">
+    <div class="tableau talents">
+      <div class="ligne entete"><span>{{localize "ATLAS.Sciences"}}</span><span>{{localize "ATLAS.Carac.titre"}}</span><span data-tooltip="ATLAS.Info.Bonus">{{localize "ATLAS.Bonus"}}</span><span data-tooltip="ATLAS.Info.Score">{{localize "ATLAS.Score"}}</span><span data-tooltip="ATLAS.Info.Coche">✓</span></div>
+      {{#each domaines}}
+      <div class="ligne" draggable="true" data-raccourci="domaine:{{k}}" data-tooltip="ATLAS.Info.Domaine.{{k}}">
+        <button type="button" class="jet" data-action="jetDomaine" data-domaine="{{k}}" data-ligne="domaine-{{k}}">{{localize label}}</button>
+        <small>{{localize "ATLAS.Carac.intelligence"}}</small>
+        {{atlasChamp (concat "system.domaines." k ".bonus") bonus type="number" min=0 max=100 step=1 prefixe="+" label=(localize label)}}
+        <b class="score">{{score}}</b>
+        {{atlasCase (concat "system.domaines." k ".coche") coche label=(localize "ATLAS.Coche")}}
+      </div>
+      {{/each}}
     </div>
-    {{/each}}
   </div>
-  <p class="aide">{{localize "ATLAS.Aide.Talents"}}</p>
 </section>

@@ -1,0 +1,42 @@
+<div class="atlas-niveau-ecran">
+  <p class="bandeau"><span>A.T.L.A.S. · {{bandeau}}</span><span>{{actor.name}}</span></p>
+  <div class="pages">
+    {{#each etapes}}
+    <section class="etape">
+      <h3 class="titre">{{titre}}</h3>
+      {{#if select}}
+      <label class="ligne choix"><span>{{localize "ATLAS.NiveauPassage.Choix"}}</span>
+        <select name="{{select.name}}">
+          {{#if select.vide}}<option value="">—</option>{{/if}}
+          {{#each select.groupes}}
+          {{#if label}}<optgroup label="{{label}}">{{/if}}
+          {{#each options}}<option value="{{value}}"{{#if selected}} selected{{/if}}>{{label}}</option>{{/each}}
+          {{#if label}}</optgroup>{{/if}}
+          {{/each}}
+        </select>
+      </label>
+      {{/if}}
+      {{#each lignes}}<p class="texte">{{{this}}}</p>{{/each}}
+      {{#if module}}
+      <div class="module-detail">
+        <p><b>{{module.nom}}</b> <small>{{module.infos}}</small></p>
+        <div class="desc">{{{module.description}}}</div>
+      </div>
+      {{/if}}
+    </section>
+    {{/each}}
+
+    {{#if resume.length}}
+    <h3 class="titre">{{localize "ATLAS.NiveauPassage.Resume"}}</h3>
+    <dl class="lignes">
+      {{#each resume}}<div class="ligne"><dt>{{label}}</dt><dd>{{valeur}}</dd></div>{{/each}}
+    </dl>
+    {{/if}}
+
+    {{#unless max}}<label class="ligne tout" data-tooltip="{{aide}}"><span><input type="checkbox" name="tout"{{#if tout}} checked{{/if}}> {{localize "ATLAS.NiveauPassage.Tout"}}</span></label>{{/unless}}
+  </div>
+  <div class="actions">
+    {{#unless max}}<button type="submit">{{bouton}}</button>{{/unless}}
+    <button type="button" data-action="fermer">{{localize "ATLAS.NiveauPassage.Annuler"}}</button>
+  </div>
+</div>

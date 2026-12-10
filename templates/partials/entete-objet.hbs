@@ -1,0 +1,12 @@
+<header class="atlas-entete">
+  <p class="bandeau"><span>{{bandeau}}</span>
+    {{#if peutVerrouiller}}<button type="button" class="verrou" data-action="verrou" aria-pressed="{{edition}}" data-tooltip="{{#if edition}}ATLAS.Edition.AideFermer{{else}}ATLAS.Edition.AideOuvrir{{/if}}"><i class="case{{#if edition}} on{{/if}}"></i>{{#if edition}}{{localize "ATLAS.Edition.Terminer"}}{{else}}{{localize "ATLAS.Edition.Modifier"}}{{/if}}</button>{{/if}}</p>
+  <div class="tete petite">
+    <div class="photo"><img src="{{item.img}}" alt="{{item.name}}"{{#if modifiable}} data-action="editImage" data-edit="img" data-tooltip="{{localize 'ATLAS.ChangerImage'}}"{{/if}}></div>
+    <div class="identite">
+      {{#if modifiable}}<input class="nom" type="text" name="name" value="{{item.name}}" placeholder="{{localize 'ATLAS.Nom'}}" aria-label="{{localize 'ATLAS.Nom'}}">
+      {{else}}<p class="nom">{{item.name}}</p>{{/if}}
+      {{#if sous}}<p class="sous"><span>{{sous}}</span></p>{{/if}}
+    </div>
+  </div>
+</header>

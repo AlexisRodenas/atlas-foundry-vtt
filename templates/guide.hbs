@@ -1,0 +1,14 @@
+<div class="guide-ecran">
+  <div class="guide-recherche">
+    <span>{{localize "ATLAS.Guide.Chercher"}}</span>
+    <input type="text" name="recherche" value="" placeholder="{{localize 'ATLAS.Guide.Exemple'}}" aria-label="{{localize 'ATLAS.Guide.Chercher'}}" autocomplete="off" spellcheck="false">
+    <button type="button" data-action="effacer" aria-label="{{localize 'ATLAS.Guide.Effacer'}}">×</button>
+  </div>
+  <nav class="sommaire" aria-label="{{localize 'ATLAS.Guide.Sommaire'}}">
+    {{#each livres}}
+    <p class="titre">{{nom}}</p>
+    {{#each sections}}<button type="button" data-action="page" data-page="{{cle}}">{{titre}}</button>{{/each}}
+    {{/each}}
+  </nav>
+  <article class="guide-page" tabindex="-1"></article>
+</div>

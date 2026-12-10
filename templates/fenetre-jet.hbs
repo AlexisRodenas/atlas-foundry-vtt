@@ -7,7 +7,7 @@
   <div class="champ"><span>{{localize "ATLAS.Score"}}</span><span><b>{{score}}</b>{{#if detail}} <small>{{detail}}</small>{{/if}}</span></div>
   {{#if seuil}}<div class="champ"><span>{{localize "ATLAS.Difficulte.titre"}}</span><span>{{seuilNom}} · {{seuil}}</span></div>{{/if}}
   {{#each champs}}
-  <div class="champ pas" data-valeurs="{{valeurs}}"{{#if borne}} data-borne="1"{{/if}}>
+  <div class="champ pas" data-valeurs="{{valeurs}}"{{#if borne}} data-borne="1"{{/if}}{{#if aide}} data-tooltip="{{aide}}" data-tooltip-class="atlas-bulle"{{/if}}>
     <span>{{label}}</span>
     <span class="fleches"><button type="button" data-pas="-1" aria-label="{{label}} −">◄</button><b></b><button type="button" data-pas="1" aria-label="{{label}} +">►</button></span>
     <input type="hidden" name="{{k}}" value="{{valeur}}">

@@ -1,6 +1,7 @@
 import { ATLAS } from "./config.mjs";
 import { COUTS_REACTION, degatsSubis, formuleJet, genreZone, lireJet, zoneHumaine } from "./regles.mjs";
 import { forcerJet, jetCrise, jetVue } from "./jet.mjs";
+import { annoncer } from "./annonce.mjs";
 
 const { renderTemplate } = foundry.applications.handlebars;
 const loc = k => game.i18n.localize(k);
@@ -59,14 +60,6 @@ async function surVue(vue) {
   return jetVue(actor, vue);
 }
 
-/** Un message court dans le chat, au nom de l'acteur. */
-export async function annoncer(actor, texte, rolls = [], flags = {}) {
-  const content = await renderTemplate("systems/atlas/templates/chat/annonce.hbs", { texte });
-  return foundry.documents.ChatMessage.create({
-    speaker: foundry.documents.ChatMessage.getSpeaker({ actor }), content, rolls, flags: { atlas: flags }
-  });
-}
-
 /** La cible d'une carte : un jeton (son acteur) ou directement un acteur. */
 function acteurDe(uuid) {
   const doc = uuid ? fromUuidSync(uuid) : null;
@@ -92,7 +85,7 @@ async function surBouton(action, data) {
       if ( !(await cible.payerEndurance(COUTS_REACTION.eviter, loc("ATLAS.Reaction.eviter"))) ) return;
       const nouvelle = (data.esquive ?? 0) + 10;
       const evite = data.total <= nouvelle;
-      return annoncer(cible, fmt(evite ? "ATLAS.Chat.Evite" : "ATLAS.Chat.EviteRate", { nom: nom(cible), total: data.total, esquive: nouvelle }));
+      return annoncer(cible, fmt(evite ? "ATLAS.Chat.Evite" : "ATLAS.Chat.EviteRate", { nom: nom(cible), total: data.total, esquive: nouvelle }), [], {}, { icone: "fa-person-running", ton: evite ? "ok" : "ko" });
     }
 
     // Parer : 1d100 + Force ou Agilité + maîtrise ; plus haut que le jet de l'attaquant, le coup est paré.
@@ -102,7 +95,7 @@ async function surBouton(action, data) {
       const score = cible.type === "agent" ? Math.max(s.caracs.force, s.caracs.agilite) + s.maitrise : s.attaque;
       const roll = await new foundry.dice.Roll(formuleJet(score)).evaluate();
       const r = lireJet(roll.dice[0].total, roll.total, data.total);
-      return annoncer(cible, fmt(r.reussi ? "ATLAS.Chat.Pare" : "ATLAS.Chat.PareRate", { nom: nom(cible), total: roll.total, attaque: data.total }), [roll]);
+      return annoncer(cible, fmt(r.reussi ? "ATLAS.Chat.Pare" : "ATLAS.Chat.PareRate", { nom: nom(cible), total: roll.total, attaque: data.total }), [roll], {}, { icone: "fa-shield-halved", ton: r.reussi ? "ok" : "ko" });
     }
   }
 }
@@ -154,7 +147,7 @@ async function appliquerDegats(cible, data, { encaisser }) {
     lignes.push(cible.type === "agent" ? fmt("ATLAS.Chat.ZeroPVAgent", { nom: nom(cible), seuil: cible.system.survie.seuil })
       : fmt("ATLAS.Chat.ZeroPV", { nom: nom(cible) }));
   }
-  await annoncer(cible, lignes.join("<br>"));
+  await annoncer(cible, lignes, [], {}, { icone: "fa-heart-crack", ton: "ko" });
 
   // La table du corps.
   const tiers = (r.pertes > 0) && ((r.pertes * 3) >= s.pv.max);
@@ -205,5 +198,5 @@ async function appliquerZone(cible, zone, grave, entete, rolls = []) {
   let effet;
   if ( cible.type === "agent" ) effet = fmt(`ATLAS.Effet.${await cible.blesser(zone, grave)}`, { nom: n, zone: z });
   else effet = fmt(`ATLAS.EffetCible.${genreZone(zone)}.${grave ? "grave" : "leger"}`, { nom: n, zone: z });
-  return annoncer(cible, `${entete}<br>${fmt(grave ? "ATLAS.Chat.EffetGrave" : "ATLAS.Chat.EffetLeger", { effet })}`, rolls);
+  return annoncer(cible, `${entete}<br>${fmt(grave ? "ATLAS.Chat.EffetGrave" : "ATLAS.Chat.EffetLeger", { effet })}`, rolls, {}, { icone: "fa-bone", ton: "ko" });
 }

@@ -1,22 +1,21 @@
 <div class="detail-objet">
   {{#if detail}}
   <p class="etiquette">{{detail.categorie}} · {{detail.lieu}}</p>
-  <p>{{detail.nom}}{{#if (gt detail.quantite 1)}} ×{{detail.quantite}}{{/if}}</p>
+  <p class="nom-objet">{{detail.nom}}{{#if (gt detail.quantite 1)}} ×{{detail.quantite}}{{/if}}</p>
   <p class="infos">{{#each detail.infos}}{{this}}{{#unless @last}} · {{/unless}}{{/each}}</p>
   {{#if detail.description}}<p class="texte">{{detail.description}}</p>{{/if}}
   <div class="actions">
-    <button type="button" data-action="objet" data-op="tourner" data-item-id="{{detail.id}}" {{disabled (not detail.peutTourner)}}>{{localize "ATLAS.Sac.Action.tourner"}}</button>
-    <button type="button" data-action="objet" data-op="separer" data-item-id="{{detail.id}}" {{disabled (not detail.peutSeparer)}}>{{localize "ATLAS.Sac.Action.separer"}}</button>
-    <button type="button" data-action="objet" data-op="demonter" data-item-id="{{detail.id}}" {{disabled (not detail.peutDemonter)}}>{{localize "ATLAS.Sac.Action.demonter"}}</button>
+    {{#if detail.utiliser}}<button type="button" data-action="objet" data-op="utiliser" data-item-id="{{detail.id}}">{{localize detail.utiliser}}</button>{{/if}}
+    {{#if detail.peutTourner}}<button type="button" data-action="objet" data-op="tourner" data-item-id="{{detail.id}}">{{localize "ATLAS.Sac.Action.tourner"}}</button>{{/if}}
+    {{#if detail.peutSeparer}}<button type="button" data-action="objet" data-op="separer" data-item-id="{{detail.id}}">{{localize "ATLAS.Sac.Action.separer"}}</button>{{/if}}
+    {{#if detail.peutDemonter}}<button type="button" data-action="objet" data-op="demonter" data-item-id="{{detail.id}}">{{localize "ATLAS.Sac.Action.demonter"}}</button>{{/if}}
     {{#if detail.range}}
     <button type="button" data-action="objet" data-op="sortir" data-item-id="{{detail.id}}">{{localize "ATLAS.Sac.Action.sortir"}}</button>
     {{else}}
     <button type="button" data-action="objet" data-op="ranger" data-item-id="{{detail.id}}">{{localize "ATLAS.Sac.Action.ranger"}}</button>
     {{/if}}
     <button type="button" data-action="objet" data-op="ouvrir" data-item-id="{{detail.id}}">{{localize "ATLAS.Sac.Action.ouvrir"}}</button>
+    {{#if @root.edition}}<button type="button" data-action="objet" data-op="supprimer" data-item-id="{{detail.id}}">{{localize "ATLAS.Supprimer"}}</button>{{/if}}
   </div>
-  {{else}}
-  <p class="etiquette">{{localize "ATLAS.Sac.Objet"}}</p>
-  <p>{{localize "ATLAS.Sac.Choisir"}}</p>
   {{/if}}
 </div>

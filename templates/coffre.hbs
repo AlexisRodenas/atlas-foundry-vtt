@@ -2,7 +2,7 @@
   <p class="bandeau"><span>{{localize "ATLAS.Coffre.Titre"}} · {{actor.name}}</span><span>{{localize "ATLAS.Coffre.HorsFiche"}}</span></p>
   <div class="coffre-corps">
     <div>
-      <div class="plateau" data-plateau="coffre" data-acteur="{{plateau.acteur}}" style="--cols: {{plateau.cols}}; --rows: {{plateau.rows}}">{{{plateau.html}}}</div>
+      <div class="plateau" data-tooltip-class="atlas-bulle" data-plateau="coffre" data-acteur="{{plateau.acteur}}" style="--cols: {{plateau.cols}}; --rows: {{plateau.rows}}">{{{plateau.html}}}</div>
       {{#if isGM}}
       <p class="taille">
         <label>{{localize "ATLAS.Coffre.Colonnes"}} <input type="number" name="system.cols" value="{{system.cols}}" min="1" max="20"></label>
@@ -21,8 +21,8 @@
         {{/each}}
       </div>
       {{/if}}
-      <textarea name="system.description" rows="3" placeholder="{{localize 'ATLAS.Coffre.Description'}}" aria-label="{{localize 'ATLAS.Description'}}">{{system.description}}</textarea>
     </div>
   </div>
+  <textarea name="system.description" rows="2" placeholder="{{localize 'ATLAS.Coffre.Description'}}" aria-label="{{localize 'ATLAS.Description'}}">{{system.description}}</textarea>
   <p class="statut" role="status" aria-live="polite"></p>
 </div>
